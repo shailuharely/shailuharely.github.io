@@ -441,3 +441,5 @@ dialog[open]{animation:zoomin .3s var(--ease)}
   .thought-game:nth-child(5){--x:12%}
   .thought-game:nth-child(6){--x:88%}
 }
+
+.ai-game-description{flex:1;color:var(--muted);font-size:.84rem;line-height:1.45;text-align:center}
