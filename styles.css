@@ -50,11 +50,15 @@ h3{font-size:1.2rem;margin-bottom:.5rem}
 .hero-portrait{
   position:absolute;bottom:0;left:50%;width:min(82%,360px);aspect-ratio:480/540;
   transform:translateX(-50%);filter:drop-shadow(0 18px 23px #13102766);
-  background:url("assets/hero-expression-60.webp") no-repeat 0 0 / 1200% 500%;
-  animation:portrait-frame 1.2s steps(12,jump-none) infinite,portrait-expression 6s steps(5,jump-none) infinite;
+  background:url("assets/hero-expression-pause.webp") no-repeat 100% 0 / 1200% 500%;
+  animation:portrait-frame 6.2s linear infinite,portrait-expression 31s steps(5,jump-none) infinite;
 }
 /* Twelve frame columns per expression, followed by the next of five rows. */
-@keyframes portrait-frame{to{background-position-x:100%}}
+@keyframes portrait-frame{
+  0%{background-position-x:0;animation-timing-function:steps(12,jump-none)}
+  /* 1.2s of playback, followed by a 5s hold on the finished expression. */
+  19.35483871%,100%{background-position-x:100%}
+}
 @keyframes portrait-expression{to{background-position-y:100%}}
 
 
