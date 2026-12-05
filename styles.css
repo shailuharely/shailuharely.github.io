@@ -50,7 +50,7 @@ h3{font-size:1.2rem;margin-bottom:.5rem}
 .hero-portrait{
   position:absolute;bottom:0;left:50%;width:min(82%,360px);aspect-ratio:480/540;
   transform:translateX(-50%);filter:drop-shadow(0 18px 23px #13102766);
-  background:url("assets/cartoon-mascot-sprite.webp") no-repeat 0 0 / 400% 100%;
+  background:url("assets/cartoon-mascot-young-sprite.webp") no-repeat 0 0 / 400% 100%;
   animation:portrait-nod .54s steps(3,end) .16s both;
 }
 @keyframes portrait-nod{to{background-position:100% 0}}
