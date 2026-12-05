@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Pencil Escape</title>
+<style>
+  :root{
+    --bg-top:#07194f;--bg-mid:#1646a4;--bg-bottom:#071b5c;
+    --panel:#3825a0;--panel-dark:#17216f;
+    --gold:#ffc928;--gold-hi:#fff07a;--gold-edge:#aa5700;
+    --white:#fffafa;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  html,body{margin:0;height:100%;background:#07194f;font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow:hidden}
+  #app{position:relative;height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;
+    background:radial-gradient(ellipse at 50% 38%,#2a63c9 0%,transparent 62%),linear-gradient(180deg,var(--bg-top),var(--bg-mid) 48%,var(--bg-bottom))}
+  #top{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 6px;z-index:2}
+  #lvl.hardlvl{background:linear-gradient(#ff7471,#c4151f);border-color:#ffd0cf}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 15px;border:2px solid #b7b6ff;border-radius:999px;color:#fff;font-weight:800;font-size:16px;
+    text-shadow:0 2px 2px #171353;background:linear-gradient(#466ed6,#202c87);box-shadow:inset 0 2px 0 #ffffff83,0 4px 0 #10145e,0 6px 8px #090d4c88}
+  #timer{font-size:20px;min-width:96px;justify-content:center;font-variant-numeric:tabular-nums}
+  #timer.low{background:linear-gradient(#ff7471,#c4151f);border-color:#ffd0cf;animation:pulse .6s infinite alternate}
+  @keyframes pulse{to{transform:scale(1.08)}}
+  #stage{flex:1;position:relative;min-height:0;z-index:1}
+  #bg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+  #top,#bottom,#prog{position:relative}
+  #prog{margin:0 14px 4px;z-index:2;display:flex;flex-direction:column;gap:3px}
+  #prog .bar{height:10px;border-radius:99px;background:#0006;border:2px solid #ffffff55;overflow:hidden;box-shadow:inset 0 2px 3px #0008}
+  #prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(#fff6a8,var(--acc) 55%,#c9801a);box-shadow:0 0 8px var(--acc);transition:width .5s}
+  #prog .cap{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#fff;text-shadow:0 1px 2px #000a;letter-spacing:.5px}
+  #sel{position:absolute;inset:0;background:#030b2fd9;display:none;align-items:center;justify-content:center;padding:18px;z-index:6}
+  #sel.show{display:flex}
+  #sel .dialog{max-height:100%;padding:40px 12px 14px;max-width:420px}
+  #grid{overflow-y:auto;width:100%;max-height:62vh;padding:2px 4px}
+  #grid h4{margin:10px 0 6px;font-size:14px;letter-spacing:1px;color:var(--gold-hi);text-shadow:0 2px 2px #0008;text-align:left}
+  .row5{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+  .tile{aspect-ratio:1;border-radius:14px;border:3px solid #b7b6ff;background:linear-gradient(#5b7ee6,#2a3aa0);color:#fff;font-weight:900;font-size:18px;cursor:pointer;position:relative;
+    box-shadow:inset 0 2px 0 #ffffff88,0 3px 0 #10145e;text-shadow:0 2px 2px #171353;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+  .tile small{font-size:10px;color:#ffcf19;letter-spacing:-1px;margin-top:2px;text-shadow:0 1px 1px #7c3500}
+  .tile.cur{border-color:var(--gold);box-shadow:0 0 0 3px #ffc92899,inset 0 2px 0 #ffffff88,0 3px 0 #10145e}
+  .tile.lock{filter:grayscale(1) brightness(.6);cursor:default}
+  .tile.hard{background:linear-gradient(#ff7471,#a3121c)}
+  .conf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.4s ease-in forwards;z-index:7}
+  @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(720deg);opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.conf{display:none}}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+  #bottom{display:flex;justify-content:center;gap:22px;padding:8px 0 18px;z-index:2}
+  .btn{width:62px;height:62px;border-radius:20px;border:3px solid var(--gold);background:linear-gradient(#80c6ff,#256de1 50%,#2333a2);color:#fff;font-size:28px;position:relative;cursor:pointer;
+    box-shadow:inset 0 2px 0 #ffffffaa,0 5px 0 var(--gold-edge),0 9px 10px #080e5077;transition:transform .08s}
+  .btn:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffffff88,0 1px 0 var(--gold-edge)}
+  .btn.on{outline:4px solid #7dff6a}
+  .btn .n{position:absolute;right:-8px;top:-8px;background:linear-gradient(#bcff50,#13c91b);border:2px solid #fff;color:#fff;border-radius:50%;width:26px;height:26px;font-size:14px;line-height:22px;font-weight:900;text-shadow:0 1px 1px #075d15}
+  .btn:disabled{filter:grayscale(1);opacity:.6}
+  #modal{position:absolute;inset:0;background:#030b2fcc;display:none;align-items:center;justify-content:center;padding:28px;z-index:5}
+  #modal.show{display:flex}
+  .dialog{position:relative;width:100%;max-width:340px;padding:44px 20px 22px;border:5px solid var(--gold);border-radius:36px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:14px;
+    background:radial-gradient(ellipse at 50% 15%,#5942c7 0%,var(--panel) 42%,var(--panel-dark) 100%);
+    box-shadow:inset 0 0 0 3px var(--gold-hi),inset 0 8px 20px #ffffff35,inset 0 -14px 25px #090d5266,0 9px 0 #10175d,0 20px 36px #050e46aa;animation:pop .25s ease-out}
+  @keyframes pop{from{transform:scale(.8);opacity:0}}
+  .panel-title{position:absolute;top:-26px;left:50%;transform:translateX(-50%);min-width:60%;padding:8px 22px;border:3px solid var(--gold);border-radius:999px;white-space:nowrap;
+    color:var(--white);font-weight:900;font-size:24px;line-height:1.1;text-shadow:0 2px 2px #1c1659;
+    background:linear-gradient(#8760f0,#552bc8 48%,#30218e);box-shadow:inset 0 2px 0 #ffffff9c,0 5px 0 var(--gold-edge),0 8px 10px #080e5077}
+  #logo{display:none;font-weight:900;font-size:52px;line-height:.95;letter-spacing:1px;color:#ffd21f;-webkit-text-stroke:2px #fff;paint-order:stroke fill;
+    text-shadow:0 4px 0 #b65a00,0 8px 0 #7a3300,0 12px 14px #0007;transform:rotate(-3deg);margin-top:-8px}
+  .dialog.home #logo{display:block}.dialog.home .panel-title{display:none}.dialog.home{padding-top:30px}
+  #mimg{display:none!important;height:190px;filter:drop-shadow(0 8px 8px #0006)}
+  #stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;min-height:0}
+  #stars span{color:#ffcf19;font-size:46px;line-height:1;-webkit-text-stroke:2px #b65a00;filter:drop-shadow(0 4px 1px #7c3500)}
+  #stars span:nth-child(2){font-size:70px}
+  #stars span.off{color:#5a4aa8;-webkit-text-stroke-color:#2a1d77}
+  #msg{font-size:17px;line-height:1.35;opacity:.95;text-shadow:0 2px 2px #1c1659}
+  .go{border:3px solid var(--gold-hi);border-radius:20px;padding:12px 34px;font-weight:900;font-size:26px;color:#fff;cursor:pointer;text-shadow:0 3px 2px #075d15;
+    background:linear-gradient(#bcff50,#4ff31a 25%,#13c91b 65%,#079b19);box-shadow:inset 0 2px 0 #ffffffb8,inset 0 -3px 0 #056e19,0 6px 0 var(--gold-edge),0 10px 14px #07134eaa;margin-top:4px}
+  .go:active{transform:translateY(4px);box-shadow:inset 0 2px 0 #ffffff88,0 2px 0 var(--gold-edge)}
+  .go small{display:block;font-size:13px;letter-spacing:1px;opacity:.9}
+</style>
+</head>
+<body>
+<div id="app" style="--acc:#ffd166">
+  <div id="top">
+    <div class="pill" id="lvl">Level 1</div>
+    <div class="pill" id="timer">1:00</div>
+    <div class="pill" id="left">✏️ 0</div>
+  </div>
+  <div id="prog"><div class="bar"><i id="pfill"></i></div><div class="cap"><span id="wname"></span><span id="pnum"></span></div></div>
+  <canvas id="bg"></canvas>
+  <div id="stage"><canvas id="c"></canvas></div>
+  <div id="bottom">
+    <button class="btn" id="hammer" title="Remove any snake">🔨<span class="n" id="hcount">2</span></button>
+    <button class="btn" id="restart" title="Restart level">↻</button>
+    <button class="btn" id="menu" title="Levels">☰</button>
+  </div>
+  <div id="sel"><div class="dialog"><div class="panel-title">Levels</div><div id="grid"></div><button class="go" id="selclose">Close</button></div></div>
+  <div id="modal">
+    <div class="dialog" id="dialog">
+      <div class="panel-title" id="mtitle">Pencil Escape</div>
+      <div id="logo">Pencil<br>Escape</div>
+      <img id="mimg" src="assets/snake-stick.png" alt="">
+      <div id="stars"></div>
+      <div id="msg"></div>
+      <button class="go" id="mbtn">Play</button>
+    </div>
+  </div>
+</div>
+<script>
+(() => {
+let W = 400, H = 620; const K = 40;       // 2D layout space (px) and px-per-world-unit
+const cv = document.getElementById('c');
+const $ = id => document.getElementById(id);
+const COLORS = [
+  {b:'#1e6ff0', d:'#0d3d96'},
+  {b:'#e63946', d:'#8f1620'},
+  {b:'#2fb344', d:'#176b25'},
+  {b:'#f5b700', d:'#9a6f00'},
+  {b:'#9b59d0', d:'#5a2a85'},
+];
+const SL = 66;          // stick length (px) one snake slot takes
+const BODY_SPAN = SL - 18; // the snake itself; the rest is a clear gap to the next snake
+const HIT = 24;         // collision radius (px)
+// 3D coil parameters (world units)
+
+const WORLDS = [
+  {name: 'Garden', top: '#0a3f33', mid: '#1f8a5c', bot: '#07281f', panel: '#2d7a63', panelD: '#12403a', acc: '#ffd166', b1: '#3a9a72', b2: '#1c5f48', motif: 'leaf', fx: 'firefly'},
+  {name: 'Timber', top: '#3d2210', mid: '#9a5a2c', bot: '#2c1709', panel: '#8a5230', panelD: '#4a2a14', acc: '#ffe09a', b1: '#9a6a44', b2: '#62402a', motif: 'wood', fx: 'dust'},
+  {name: 'Lagoon', top: '#06324f', mid: '#1a8ab0', bot: '#05233b', panel: '#237f9e', panelD: '#0d3f5c', acc: '#ffcb77', b1: '#2f8fb0', b2: '#17566f', motif: 'bubble', fx: 'bubble'},
+  {name: 'Sunset', top: '#4a1530', mid: '#d4602e', bot: '#2e0e1c', panel: '#b5485a', panelD: '#5a1f38', acc: '#ffe08a', b1: '#d4955a', b2: '#9a5a38', motif: 'dune', fx: 'ember'},
+  {name: 'Starlight', top: '#060824', mid: '#1d2a78', bot: '#04051a', panel: '#3b3aa8', panelD: '#15154f', acc: '#f6d987', b1: '#4040a8', b2: '#1e1c66', motif: 'star', fx: 'twinkle'},
+];
+const worldOf = n => Math.min(4, Math.floor((n - 1) / 10));
+const store = {get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }};
+let level = Math.min(5, Math.max(1, +(store.get('portfolio.snake.level') || 1)));
+let maxLevel = Math.max(level, Math.min(5, +(store.get('portfolio.snake.max') || 1)));
+let starMap = {}; try { starMap = JSON.parse(store.get('portfolio.snake.stars') || '{}') || {}; } catch (e) {}
+let paused = null;
+function applyWorld(){
+  const w = WORLDS[worldOf(level)], a = $('app').style;
+  a.setProperty('--bg-top', w.top); a.setProperty('--bg-mid', w.mid); a.setProperty('--bg-bottom', w.bot);
+  a.setProperty('--panel', w.panel); a.setProperty('--panel-dark', w.panelD); a.setProperty('--acc', w.acc);
+}
+let sticks = [], snakes = [], timeLeft = 0, totalTime = 60, state = 'menu', hammers = 2, hammerMode = false, last = 0, clock = 0;
+
+function rng(seed){ let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- 2D stick geometry (layout + game rules) ----------
+function makeStick(x, y, ang, len, curve){
+  const n = Math.max(12, Math.round(len / 6)), pts = [{x, y, s: 0}];
+  const step = len / n; let a = ang, cx = x, cy = y;
+  for (let i = 1; i <= n; i++){
+    a = ang + curve * (i / n);
+    cx += Math.cos(a) * step; cy += Math.sin(a) * step;
+    pts.push({x: cx, y: cy, s: i * step});
+  }
+  return {pts, len, snakes: []};
+}
+function tan(a, b){ const dx = b.x - a.x, dy = b.y - a.y, l = Math.hypot(dx, dy) || 1; return {x: dx / l, y: dy / l}; }
+function at(st, s){
+  const p = st.pts;
+  if (s <= 0){ const t = tan(p[0], p[1]); return {x: p[0].x + t.x * s, y: p[0].y + t.y * s, tx: t.x, ty: t.y}; }
+  if (s >= st.len){ const a = p[p.length-2], b = p[p.length-1], t = tan(a, b); const d = s - st.len; return {x: b.x + t.x * d, y: b.y + t.y * d, tx: t.x, ty: t.y}; }
+  const step = st.len / (p.length - 1), i = Math.min(p.length - 2, Math.floor(s / step)), f = (s - p[i].s) / step;
+  const t = tan(p[i], p[i+1]);
+  return {x: p[i].x + (p[i+1].x - p[i].x) * f, y: p[i].y + (p[i+1].y - p[i].y) * f, tx: t.x, ty: t.y};
+}
+
+// ---------- 50-level campaign ----------
+// Pacing follows the original design: a new element every few levels, a tiny breather
+// level right after each new element (14, 21, 31, 41), and difficulty spikes at 24, 29, 34, 39, 44, 49.
+const TOTAL_LEVELS = 5, INTRO = [14, 21, 31, 41], HARD = [24, 29, 34, 39, 44, 49];
+function levelSpec(n){
+  const intro = INTRO.includes(n), hard = HARD.includes(n), t = (n - 1) / 49;
+  const sp = {
+    sticks: n <= 10 ? Math.min(2 + Math.floor(n / 5), 9) : n <= 20 ? 3 + Math.floor((n - 11) / 4.5) : n <= 30 ? 5 + Math.floor((n - 21) / 3) : n <= 40 ? 8 + Math.floor((n - 31) / 3.4) : 10 + Math.floor((n - 41) / 2.5),
+    minPer: n < 15 ? 1 : 2, maxPer: n < 5 ? 2 : n < 15 ? 3 : n < 41 ? 4 : 4,
+    colors: n < 3 ? 2 : n < 9 ? 3 : n < 14 ? 4 : 5,
+    curve: n < 6 ? 0 : Math.min(.65, .1 + (n - 6) * .015),
+    open: n < 5 ? .8 : .7 - t * .3,
+    hard, intro,
+  };
+  if (n === 1){ sp.sticks = 2; sp.maxPer = 2; }
+  if (hard){ sp.sticks = Math.min(sp.sticks + (n > 10 ? 1 : 2), 13); sp.open -= .1; }
+  if (sp.sticks >= 9) sp.maxPer = 3;
+  if (intro){ sp.sticks = 3; sp.minPer = 1; sp.maxPer = 2; sp.open = .9; sp.curve = n === 14 ? .9 : sp.curve; }
+  sp.time = Math.max(25, Math.round((18 + 3.6 * 0) ));
+  return sp;
+}
+// ---------- hand-designed levels 1-10 ----------
+// [x, y, direction (deg), curve (rad, turn along the stick), snakes from stopper end to open end (color ids)]
+const DESIGNS = {
+  1: [[100,230,90,0,[0]], [200,170,90,0,[1,0]], [300,250,90,0,[1]]],
+  2: [[50,207,32,0,[0,1]],[206,196,80,0,[1]]],
+
+  3: [[45,182,32,0,[0,2]],[350,157,157,0,[1,0]],[195,330,95,0,[2]],[117,473,-6,0,[1]]],
+
+  4: [[32,480,-74,0,[0,1]],[344,430,-100,0,[1,2]],[107,321,-2,0,[2,0]]],
+
+  5: [[65,310,8,0,[0,1,2]],[190,44,94,0,[2,1,0]]],
+
+  6: [[50,212,1,1.6,[0,1]],[313,427,182,1.6,[1,2]],[194,157,95,0,[2,0]]],
+
+  7: [[53,216,31,0,[0,1,2]],[105,333,11,0,[2,0,1]],[146,108,58,0,[1,0,2]]],
+
+  8: [[31,226,17,0,[0,1]],[353,281,195,0,[1,2]],[147,61,87,0,[2,0]],[240,457,-94,0,[0,1]]],
+
+  9: [[63,150,1,2,[0,1,2]],[340,302,173,2,[3,0,1]],[199,441,-89,0,[2,3]]],
+
+  10: [[49,109,4,0,[0,1,2]],[338,194,176,0,[3,2,1]],[57,428,-28,-0.8,[1,3,0]],[196,465,-79,0,[2,0]],[337,410,-116,0,[3,1]]],
+
+};
+function buildDesign(lv){
+  const ss = DESIGNS[lv].map(([x, y, deg, curve, cols]) => {
+    const st = makeStick(x, y, deg * Math.PI / 180, cols.length * SL + 50, curve);
+    st.n = cols.length;
+    cols.forEach((c, i) => st.snakes.push({st, slot: i, color: c, s: 14 + i * SL, state: 'idle', alpha: 1, shake: 0}));
+    return st;
+  });
+  const all = ss.flatMap(s => s.snakes), removed = new Set();
+  let p = true; while (p){ p = false; for (const s of all) if (!removed.has(s) && canExit(s, all, removed)){ removed.add(s); p = true; } }
+  return removed.size === all.length && layoutClear(ss, 1) ? ss : null;   // only accept a design that can be cleared
+}
+function generate(lv){
+  for (let drop = 0; drop < 7; drop++){ const r = generateTry(lv, drop); if (r) return r; }   // if a crowded board will not fit, use one stick fewer
+  return null;
+}
+function generateTry(lv, drop){
+  const bk = lv <= 10 ? 1 : Math.min(1.75, Math.max(1.05, Math.sqrt(levelSpec(lv).sticks / 3.6))); W = Math.round(400 * bk); H = Math.round(620 * bk);   // later levels get a roomier board
+  if (DESIGNS[lv]){ const ds = buildDesign(lv); if (ds) return ds; }
+  const sp = levelSpec(lv), nSticks = sp.sticks - drop, maxPer = sp.maxPer;
+  for (let attempt = 0; attempt < 1400; attempt++){
+    const R = rng(lv * 7919 + attempt * 104729 + 13);
+    const ss = [];
+    let ok = true;
+    for (let i = 0; i < nSticks && ok; i++){
+      const n = sp.minPer + Math.floor(R() * (maxPer - sp.minPer + 1));
+      const len = n * SL + 50;
+      let placed = false;
+      for (let t = 0; t < 40 && !placed; t++){
+        const curve = R() < sp.curve ? (R() < .5 ? -1 : 1) * (.7 + R() * 1.6) : 0;
+        const x = 40 + R() * (W - 80), y = 40 + R() * (H - 80), ang = R() * Math.PI * 2;
+        const st = makeStick(x, y, ang, len, curve);
+        if (st.pts.every(p => p.x > 34 && p.x < W - 34 && p.y > 34 && p.y < H - 34)){ st.n = n; ss.push(st); placed = true; }
+      }
+      if (!placed) ok = false;
+    }
+    if (!ok) continue;
+    const nc = sp.colors;
+    ss.forEach(st => {
+      for (let i = 0; i < st.n; i++) st.snakes.push({st, slot: i, color: Math.floor(R() * nc), s: 14 + i * SL, state: 'idle', alpha: 1, shake: 0});
+    });
+    const all = ss.flatMap(s => s.snakes), total = all.length;
+    let removed = new Set(), progress = true;
+    const firstMovable = all.filter(s => canExit(s, all, removed)).length;
+    while (progress){
+      progress = false;
+      for (const s of all){ if (!removed.has(s) && canExit(s, all, removed)){ removed.add(s); progress = true; } }
+    }
+    if (layoutClear(ss, attempt < 400 ? 1 : attempt < 900 ? .85 : .7) && removed.size === total && firstMovable <= Math.max(2, Math.ceil(total * Math.min(.95, sp.open + Math.floor(attempt / 150) * .1)))) return ss;
+  }
+  return null;
+}
+// at rest, snakes on different sticks stay clear of each other and of other sticks' poles
+function layoutClear(ss, f){
+  const all = ss.flatMap(s => s.snakes), bp = new Map(all.map(s => [s, bodyPts(s)]));
+  const near = (A, B, d) => { for (const a of A) for (const b of B) if ((a.x-b.x)**2 + (a.y-b.y)**2 < d * d) return true; return false; };
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++)
+    if (all[i].st !== all[j].st && near(bp.get(all[i]), bp.get(all[j]), 28 * f)) return false;
+  for (const s of all) for (const st of ss) if (st !== s.st && near(bp.get(s), st.pts, 16 * f)) return false;
+  for (let i = 0; i < ss.length; i++) for (let j = i + 1; j < ss.length; j++) if (near(ss[i].pts, ss[j].pts, 20 * f)) return false;   // poles keep clear of each other
+  return true;
+}
+function bodyPts(s){ const out = []; for (let d = 0; d <= BODY_SPAN; d += 8) out.push(at(s.st, s.s + d)); return out; }
+function canExit(s, all, removed){
+  for (const o of s.st.snakes) if (o !== s && !removed.has(o) && o.s > s.s) return false;
+  const probes = [];
+  for (let d = s.s; d <= s.st.len + 30; d += 8) probes.push(at(s.st, d + BODY_SPAN));
+  for (const o of all){
+    if (o === s || o.st === s.st || removed.has(o)) continue;
+    const bp = bodyPts(o);
+    for (const a of probes) for (const b of bp) if ((a.x-b.x)**2 + (a.y-b.y)**2 < HIT*HIT) return false;
+  }
+  return true;
+}
+
+// ---------- 2D renderer: snakes wrapped around sticks with a projected helix ----------
+const ctx = cv.getContext('2d');
+const R_COIL = 7, BODY_W = 11, POLE_W = 8, PITCH = 30, EXIT = 26, VMAX = 300;
+const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const easeOut3 = t => 1 - Math.pow(1 - Math.min(1, Math.max(0, t)), 3);
+let view = {sc: 1, ox: 0, oy: 0, w: 0, h: 0, dpr: 1}, bbox = {x0: 0, y0: 0, x1: W, y1: H}, shakeT = 0, parts = [];
+
+function mixHex(a, b, t){
+  const p = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = p(a), B = p(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+function makePal(c, front, dim){
+  const m = x => dim ? mixHex(x, '#8a7fa8', .18) : x;
+  const body = m(front ? mixHex(c.b, '#ffffff', .08) : mixHex(c.b, c.d, .4));
+  return {body, band: mixHex(body, c.d, .2), dark: front ? c.d : mixHex(c.d, '#000000', .2), core: mixHex(body, c.d, .5), light: mixHex(body, '#ffffff', front ? .32 : .14), rim: mixHex(body, '#ffffff', .6)};
+}
+for (const c of COLORS){ c.back = mixHex(c.b, c.d, .5); c.band = mixHex(c.b, c.d, .3); c.backBand = mixHex(c.b, c.d, .7); c.hi = mixHex(c.b, '#ffffff', .55);
+  const dm = x => mixHex(x, '#8a7fa8', .18); c.P = {f: makePal(c, true, false), b: makePal(c, false, false), fd: makePal(c, true, true), bd: makePal(c, false, true)};
+  c.dim = {b: dm(c.b), band: dm(c.band), back: dm(c.back), backBand: dm(c.backBand)}; }
+
+// per-stick table: stick parameter s (px) <-> true body arclength a of the coil, so a snake keeps its length while it unwinds
+function buildTable(st){
+  const N = Math.ceil(st.len + EXIT + 340) + 1, t = {N, a: new Float32Array(N), rad: new Float32Array(N)};
+  let pl = 0, pd = R_COIL;
+  for (let i = 0; i < N; i++){
+    const rad = R_COIL * (1 - smooth((i - st.len) / EXIT)), th = 2 * Math.PI * i / PITCH, lat = rad * Math.sin(th), dep = rad * Math.cos(th);
+    t.rad[i] = rad;
+    t.a[i] = i ? t.a[i-1] + Math.hypot(1, lat - pl, dep - pd) : 0;
+    pl = lat; pd = dep;
+  }
+  t.arcAtS = s => { const f = Math.min(N - 1.001, Math.max(0, s)), i = Math.floor(f); return t.a[i] + (t.a[i+1] - t.a[i]) * (f - i); };
+  t.aEnd = t.arcAtS(st.len);
+  return t;
+}
+function posAt(tb, st, a, phi, o){
+  a = Math.min(tb.a[tb.N - 2], Math.max(0, a));
+  let lo = 0, hi = tb.N - 1;
+  while (hi - lo > 1){ const m = (lo + hi) >> 1; if (tb.a[m] <= a) lo = m; else hi = m; }
+  const u = (a - tb.a[lo]) / ((tb.a[hi] - tb.a[lo]) || 1), s = lo + u, rad = tb.rad[lo] + (tb.rad[hi] - tb.rad[lo]) * u;
+  const c = at(st, s), th = 2 * Math.PI * s / (PITCH * (o.pk || 1)) + phi, lat = rad * Math.sin(th);
+  o.x = c.x - c.ty * lat; o.y = c.y + c.tx * lat; o.d = rad < 2 ? 1 : Math.cos(th); o.rad = rad; o.a = a; o.s = s;
+}
+
+// ---------- level setup ----------
+function setupLevel(){
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  sticks.forEach(st => {
+    st.table = buildTable(st); st.rm = null; st.removed = false;
+    for (const p of st.pts){ x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
+  });
+  sticks.forEach((st, i) => {
+    st.poleS = [];
+    for (let s = 0; s <= st.len; s += 2){
+      const p = at(st, s); let cut = false;
+      for (let j = i + 1; j < sticks.length && !cut; j++) for (const q of sticks[j].pts) if ((p.x-q.x)**2 + (p.y-q.y)**2 < 8.5 * 8.5){ cut = true; break; }
+      st.poleS.push({x: p.x, y: p.y, cut});
+    }
+  });
+  const m = 22; bbox = {x0: x0 - m, y0: y0 - m, x1: x1 + m, y1: y1 + m};
+  let id = 0; const tmp = {};
+  for (const st of sticks) for (const sn of st.snakes){
+    sn.id = id++; sn.fade = 1; sn.off = 0; sn.t = 0; sn.bump = null; sn.jig = 0; sn.scaleW = 1;
+    const tb = st.table;
+    sn.aHead0 = tb.arcAtS(sn.s + BODY_SPAN); sn.sHead0 = sn.s + BODY_SPAN; sn.Lb = sn.aHead0 - tb.arcAtS(sn.s);
+    const M = Math.max(14, Math.round(sn.Lb / 3)); sn.M = M;
+    sn.X = new Float32Array(M + 1); sn.Y = new Float32Array(M + 1); sn.D = new Float32Array(M + 1);
+    poseSnake(sn, 0);
+  }
+  parts = []; refreshBlocked(); buildArt(); layoutView(true);
+}
+function layoutView(force){
+  const r = cv.parentElement.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (!force && Math.abs(r.width - view.w) < 1 && Math.abs(r.height - view.h) < 1) return;
+  view.w = r.width; view.h = r.height; view.dpr = dpr;
+  cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr);
+  const bw = Math.max(170, bbox.x1 - bbox.x0), bh = Math.max(170, bbox.y1 - bbox.y0), pad = 8;
+  view.sc = Math.min((r.width - pad * 2) / bw, (r.height - pad * 2) / bh, 3.6);
+  const cx = (bbox.x0 + bbox.x1) / 2, cy = (bbox.y0 + bbox.y1) / 2;
+  view.ox = r.width / 2 - cx * view.sc; view.oy = r.height / 2 - cy * view.sc;
+}
+
+// ---------- animation helpers ----------
+function bumpOffset(ms, d){
+  if (ms < 160) return d * sstep(ms / 160);
+  if (ms < 400) return d * (1 - sstep((ms - 160) / 240));
+  return 0;
+}
+// what is in the way of a tapped snake: the nearest blocker and how far it can travel first (px along the stick)
+function firstBlock(s, all){
+  let best = null;
+  for (const o of s.st.snakes) if (o !== s && o.state === 'idle' && o.s > s.s){ const free = o.s - (s.s + BODY_SPAN); if (!best || free < best.free) best = {o, free}; }
+  if (best) return best;
+  for (let d = 0; d <= s.st.len + 30 - s.s; d += 3){
+    const a = at(s.st, s.s + d + BODY_SPAN);
+    for (const o of all){
+      if (o === s || o.st === s.st || o.state === 'gone' || o.state === 'leaving' || o.state === 'poof') continue;
+      for (const b of bodyPts(o)) if ((a.x-b.x)**2 + (a.y-b.y)**2 < HIT*HIT) return {o, free: d};
+    }
+  }
+  return null;
+}
+function puff(x, y, n, col){
+  for (let i = 0; i < n; i++){ const a = Math.random() * 6.28, v = 20 + Math.random() * 40; parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: .3 + Math.random() * .2, r: 2 + Math.random() * 2, col}); }
+}
+function sparkle(x, y){
+  for (let i = 0; i < 6; i++){ const a = Math.random() * 6.28, v = 25 + Math.random() * 45; parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 15, life: -i * .025, max: .45, r: 3, col: '#ffe27a', star: true}); }
+}
+
+const sstep = x => { x = Math.min(1, Math.max(0, x)); return x * x * x * (x * (6 * x - 15) + 10); };   // quintic smootherstep
+const sstepInt = x => { x = Math.min(1, Math.max(0, x)); return x ** 6 - 3 * x ** 5 + 2.5 * x ** 4; };            // its integral
+const VARIANT = 'B';   // A corkscrew | B follow-the-leader | C loosening spring | D minimal glide
+const sm2 = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+// per-style motion: screw = how much the coil pattern rides with the body (0 = body flows through a fixed helix, 1 = rigid slide)
+const VAR = {
+  A: {screw: 0,  dur: 0,   v: 140, amp: (q, t, L) => (.85 + .15 * Math.exp(-q / 45)) * (.35 + .65 * sm2((L - q) / 25)), pk: () => 1},
+  B: {screw: 0,  dur: 1.8, amp: (q, t, L) => 1, pk: () => 1},
+  C: {screw: 1,  dur: 2.6, amp: (q, t, L) => { const F = sm2((t - q / 90) / 1.4); return (1 - .45 * F) * (.72 + .28 * Math.exp(-q / 45)) * (.35 + .65 * sm2((L - q) / 25)); }, pk: (q, t) => 1 + .6 * sm2((t - q / 90) / 1.4)},
+  D: {screw: .2, dur: 1.5, amp: (q, t, L) => (7 - 4.8 * sm2(t / .12)) / 7 * (.55 + .45 * Math.exp(-q / 70)), pk: () => 1},
+}[VARIANT];
+// head travel along the stick (px): eased, no jolts
+function leaveOff(s, t){
+  if (t <= 0) return 0;
+  if (VAR.dur) return s.D * sstep(t / VAR.dur);
+  return Math.min(s.D, VAR.v * (t - .22 * (1 - Math.exp(-t / .22))));
+}
+function planLeave(s){
+  s.D = s.st.table.aEnd - s.aHead0 + 1.8 * s.Lb;
+  s.dur = VAR.dur || (s.D / VAR.v + .22);
+}
+function poseSnake(sn, t){
+  const tb = sn.st.table, o = {x: 0, y: 0, d: 0, pk: 1}, M = sn.M, lv = sn.state === 'leaving' && !sn.bump, tt = lv ? sn.t : 0;
+  o.pk = 1; posAt(tb, sn.st, sn.aHead0 + sn.off, 0, o);
+  const phi = VAR.screw * 2 * Math.PI * (sn.sHead0 - o.s) / PITCH, mv = sm2(tt / .15);
+  for (let i = 0; i <= M; i++){
+    const q = sn.Lb * (M - i) / M;
+    o.pk = 1 + (VAR.pk(q, tt) - 1) * mv;
+    posAt(tb, sn.st, sn.aHead0 + sn.off - q, phi, o);
+    const f = 1 + (VAR.amp(q, tt, sn.Lb) - 1) * mv;
+    { const c = at(sn.st, o.s); o.x = c.x; o.y = c.y; }
+    const w = 1 - sm2(q / 18);   // the neck right behind the head always sits on top of the stick
+    sn.X[i] = o.x; sn.Y[i] = o.y; sn.D[i] = 1;
+  }
+}
+
+function drawPole(st){
+  const rm = st.rm, S = st.poleS;
+  let slide = 0, alpha = 1;
+  if (rm){ const k = Math.max(0, rm.t) / .26; slide = 26 * k * k * k; alpha = 1 - k * k * k; }
+  ctx.save(); ctx.globalAlpha = Math.max(0, alpha);
+  const e = at(st, st.len), a = at(st, 0);
+  ctx.translate(e.tx * slide, e.ty * slide);
+  const path = () => { ctx.beginPath(); let on = false; for (const q of S){ if (q.cut){ on = false; continue; } if (on) ctx.lineTo(q.x, q.y); else { ctx.moveTo(q.x, q.y); on = true; } } };
+  ctx.lineCap = 'butt'; ctx.lineJoin = 'round';
+  ctx.save(); ctx.translate(2.5, 4); path(); ctx.strokeStyle = 'rgba(20,8,70,.38)'; ctx.lineWidth = POLE_W; ctx.stroke(); ctx.restore();
+  path(); ctx.strokeStyle = '#8f5f26'; ctx.lineWidth = POLE_W + 2; ctx.stroke();
+  path(); ctx.strokeStyle = '#ecbd72'; ctx.lineWidth = POLE_W - .5; ctx.stroke();
+  ctx.save(); ctx.translate(-1.2, -1.2); path(); ctx.strokeStyle = 'rgba(255,244,204,.8)'; ctx.lineWidth = 1.8; ctx.stroke(); ctx.restore();
+  ctx.fillStyle = '#ecbd72'; ctx.strokeStyle = '#8f5f26'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(e.x, e.y, POLE_W / 2, 0, 7); ctx.fill(); ctx.stroke();
+  ctx.translate(a.x - a.tx * 4, a.y - a.ty * 4); ctx.rotate(Math.atan2(a.ty, a.tx));
+  ctx.fillStyle = 'rgba(20,8,70,.3)'; ctx.beginPath(); ctx.roundRect(-7 + 2.5, -11 + 4, 14, 22, 4); ctx.fill();
+  const g = ctx.createLinearGradient(0, -11, 0, 11); g.addColorStop(0, '#ffa04a'); g.addColorStop(1, '#d9661c');
+  ctx.fillStyle = g; ctx.strokeStyle = '#a74e12'; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.roundRect(-7, -11, 14, 22, 4); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.roundRect(-4.5, -8.5, 5, 7, 2.5); ctx.fill();
+  ctx.restore();
+}
+function snakeShift(sn){
+  let dx = 0, dy = 0;
+  if (sn.shake > 0){ dx = Math.sin(clock * 60) * 3 * Math.min(1, sn.shake * 4); }
+  if (sn.jig > 0){ const k = sn.jig / .18; dx += Math.sin(clock * 90) * 2.5 * k; dy += Math.cos(clock * 77) * 2 * k; }
+  return [dx, dy];
+}
+const LIGHT = [-.6, -.8];
+function drawSnakePass(sn, front){
+  if (front) drawPencil(sn);
+}
+function drawPencil(sn){
+  const M = sn.M, ax = sn.X[0], ay = sn.Y[0], bx = sn.X[M], by = sn.Y[M], L = Math.hypot(bx - ax, by - ay) || 1, ang = Math.atan2(by - ay, bx - ax);
+  const c = COLORS[sn.color], base = sn.blocked ? c.dim.b : c.b, [dx, dy] = snakeShift(sn), len = L + 14, u = len / 56, hw = 6.6 * sn.scaleW;
+  const top = mixHex(base, '#ffffff', .26), bot = mixHex(base, '#000000', .24), lead = mixHex(base, '#000000', .2);
+  ctx.save(); ctx.translate(dx, dy); ctx.globalAlpha = Math.max(0, sn.fade);
+  ctx.translate(ax, ay); ctx.rotate(ang); ctx.translate(-5, 0);
+  ctx.fillStyle = 'rgba(20,8,70,.28)'; ctx.beginPath(); ctx.roundRect(0, -hw + 2.5, 53 * u, hw * 2, 4); ctx.fill();
+  ctx.fillStyle = '#f08aa0'; ctx.beginPath(); ctx.roundRect(0, -hw, 7 * u, hw * 2, 3.5); ctx.fill();
+  ctx.fillStyle = '#e8edf4'; ctx.fillRect(6.5 * u, -hw, 7 * u, hw * 2);
+  ctx.fillStyle = '#8d95a3'; ctx.fillRect(8.2 * u, -hw, 1 * u, hw * 2); ctx.fillRect(11 * u, -hw, 1 * u, hw * 2);
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fillRect(6.5 * u, -hw + 1.5, 7 * u, 1.4);
+  ctx.fillStyle = top; ctx.fillRect(13 * u, -hw, 30 * u, hw * .72);
+  ctx.fillStyle = base; ctx.fillRect(13 * u, -hw * .28, 30 * u, hw * .62);
+  ctx.fillStyle = bot; ctx.fillRect(13 * u, hw * .34, 30 * u, hw * .66);
+  ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fillRect(14 * u, -hw + 1.6, 28 * u, 1.3);
+  ctx.fillStyle = '#e8c99d'; ctx.beginPath(); ctx.moveTo(43 * u, -hw); ctx.lineTo(53 * u, -hw * .26); ctx.lineTo(53 * u, 0); ctx.lineTo(43 * u, 0); ctx.fill();
+  ctx.fillStyle = '#b98d60'; ctx.beginPath(); ctx.moveTo(43 * u, 0); ctx.lineTo(53 * u, 0); ctx.lineTo(53 * u, hw * .26); ctx.lineTo(43 * u, hw); ctx.fill();
+  ctx.fillStyle = lead; ctx.beginPath(); ctx.moveTo(52.5 * u, -hw * .27); ctx.lineTo(57.5 * u, 0); ctx.lineTo(52.5 * u, hw * .27); ctx.fill();
+  ctx.restore();
+}
+function drawHead(sn, c, P){
+  const M = sn.M, X = sn.X, Y = sn.Y, ang = Math.atan2(Y[M] - Y[M-2], X[M] - X[M-2]), ca = Math.cos(ang), sa = Math.sin(ang);
+  const t = clock * 1000, flick = (t + sn.id * 1700) % 10000 < 150, blink = (t + sn.id * 2300) % 8000 < 90;
+  if (!sn.blocked && state === 'play' && sn.state === 'idle'){   // calm "tap me" halo behind the head
+    ctx.strokeStyle = 'rgba(255,245,210,' + (.09 + .04 * Math.sin(2 * Math.PI * clock / 4.5)) + ')'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(X[M], Y[M], 17, 0, 7); ctx.stroke();
+  }
+  ctx.save(); ctx.translate(X[M], Y[M]); ctx.rotate(ang);
+  const sw = sn.scaleW, lx = LIGHT[0] * ca + LIGHT[1] * sa, ly = -LIGHT[0] * sa + LIGHT[1] * ca;
+  if (flick || sn.state === 'leaving'){
+    ctx.strokeStyle = '#e8283a'; ctx.lineWidth = 1.6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(7, 0); ctx.lineTo(13, 0); ctx.lineTo(16.5, -2.6); ctx.moveTo(13, 0); ctx.lineTo(16.5, 2.6); ctx.stroke();
+  }
+  const g = ctx.createRadialGradient(2.5 + lx * 3.5, ly * 3.5, 1, 2.5, 0, 11);
+  g.addColorStop(0, P.light); g.addColorStop(.5, P.body); g.addColorStop(1, P.core);
+  ctx.fillStyle = g; ctx.strokeStyle = P.dark; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.ellipse(2.5, 0, 9 * sw, 7.6, 0, 0, 7); ctx.fill(); ctx.stroke();
+  for (const sg of [-1, 1]){
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.ellipse(3.4, sg * 3.9, 3.2, blink ? .5 : 3.2, 0, 0, 7); ctx.fill();
+    if (!blink){ ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(4.6, sg * 3.9, 1.5, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(4, sg * 3.9 - 0.7, .55, 0, 7); ctx.fill(); }
+  }
+  ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); ctx.arc(2.5 + lx * 4.5, ly * 4, 1.3, 0, 7); ctx.fill();   // specular
+  ctx.fillStyle = P.dark; ctx.beginPath(); ctx.arc(9.2, -1.7, .8, 0, 7); ctx.arc(9.2, 1.7, .8, 0, 7); ctx.fill();    // nostrils
+  ctx.restore();
+}
+function drawParticles(){
+  for (const p of parts){
+    if (p.life < 0) continue; const k = 1 - p.life / p.max; ctx.globalAlpha = Math.max(0, k);
+    ctx.fillStyle = p.col;
+    if (p.star){ ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.life * 6); ctx.fillRect(-p.r * k, -1, p.r * 2 * k, 2); ctx.fillRect(-1, -p.r * k, 2, p.r * 2 * k); ctx.restore(); }
+    else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 + p.life * 2), 0, 7); ctx.fill(); }
+  }
+  ctx.globalAlpha = 1;
+}
+let boardCache = null;
+function bakeBoard(w, hh, wi){
+  const W0 = WORLDS[wi], dpr = view.dpr, c2 = document.createElement('canvas'); c2.width = Math.round(w * dpr); c2.height = Math.round(hh * dpr);
+  const g = c2.getContext('2d'); g.scale(dpr, dpr);
+  const m = 8, R = rng(wi * 131 + 7);
+  g.fillStyle = '#e0a82b'; g.beginPath(); g.roundRect(m, m, w - m * 2, hh - m * 2, 34); g.fill();
+  g.strokeStyle = '#fff07a'; g.lineWidth = 2; g.beginPath(); g.roundRect(m + 2, m + 2, w - m * 2 - 4, hh - m * 2 - 4, 32); g.stroke();
+  const x0 = m + 6, y0 = m + 6, bw = w - m * 2 - 12, bh = hh - m * 2 - 12;
+  const gr = g.createRadialGradient(w / 2, hh * .4, 20, w / 2, hh / 2, Math.max(w, hh) * .75); gr.addColorStop(0, W0.b1); gr.addColorStop(1, W0.b2);
+  g.fillStyle = gr; g.beginPath(); g.roundRect(x0, y0, bw, bh, 28); g.fill();
+  g.save(); g.beginPath(); g.roundRect(x0, y0, bw, bh, 28); g.clip();
+  if (0){
+  // motifs
+  g.lineCap = 'round';
+  const N = Math.round(bw * bh / 7000);
+  if (W0.motif === 'wood'){
+    for (let y = y0 + 44; y < y0 + bh; y += 44){ g.strokeStyle = 'rgba(0,0,0,.2)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x0 + bw, y); g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,.05)'; g.beginPath(); g.moveTo(x0, y + 2); g.lineTo(x0 + bw, y + 2); g.stroke();
+      const sx = x0 + R() * bw; g.strokeStyle = 'rgba(0,0,0,.18)'; g.beginPath(); g.moveTo(sx, y - 44); g.lineTo(sx, y); g.stroke(); }
+    for (let i = 0; i < N * 3; i++){ const x = x0 + R() * bw, y = y0 + R() * bh; g.strokeStyle = R() < .5 ? 'rgba(0,0,0,.09)' : 'rgba(255,255,255,.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 + R() * 40, y + (R() - .5) * 2); g.stroke(); }
+    for (let i = 0; i < N / 6; i++){ const x = x0 + R() * bw, y = y0 + R() * bh; g.strokeStyle = 'rgba(0,0,0,.14)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x, y, 9, 5, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(x, y, 4, 2, 0, 0, 7); g.stroke(); }
+  } else if (W0.motif === 'leaf'){
+    for (let i = 0; i < N; i++){ const x = x0 + R() * bw, y = y0 + R() * bh, a = R() * 6.28, s = 7 + R() * 9; g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = R() < .5 ? 'rgba(255,255,255,.07)' : 'rgba(0,30,10,.14)'; g.beginPath(); g.ellipse(0, 0, s, s * .45, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(0,0,0,.1)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.stroke(); g.restore(); }
+    for (let i = 0; i < N * 4; i++){ const x = x0 + R() * bw, y = y0 + R() * bh; g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 2, y - 5); g.stroke(); }
+  } else if (W0.motif === 'bubble'){
+    for (let i = 0; i < N * 1.2; i++){ const x = x0 + R() * bw, y = y0 + R() * bh, r = 3 + R() * 12; g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.fillStyle = 'rgba(255,255,255,.08)'; g.beginPath(); g.arc(x - r * .3, y - r * .3, r * .22, 0, 7); g.fill(); }
+    for (let y = y0 + 30; y < y0 + bh; y += 38){ g.strokeStyle = 'rgba(255,255,255,.05)'; g.lineWidth = 3; g.beginPath(); for (let x = x0; x <= x0 + bw; x += 8) g.lineTo(x, y + Math.sin(x / 22 + y) * 5); g.stroke(); }
+  } else if (W0.motif === 'dune'){
+    for (let y = y0 + 20; y < y0 + bh; y += 30){ g.strokeStyle = (y / 30 | 0) % 2 ? 'rgba(255,255,255,.07)' : 'rgba(60,10,20,.13)'; g.lineWidth = 3; g.beginPath(); for (let x = x0; x <= x0 + bw; x += 8) g.lineTo(x, y + Math.sin(x / 40 + y * .3) * 7); g.stroke(); }
+    for (let i = 0; i < N * 3; i++){ const x = x0 + R() * bw, y = y0 + R() * bh; g.fillStyle = 'rgba(255,255,255,.07)'; g.fillRect(x, y, 1.5, 1.5); }
+  } else {
+    for (let i = 0; i < N * 2; i++){ const x = x0 + R() * bw, y = y0 + R() * bh, r = .6 + R() * 1.6; g.fillStyle = 'rgba(255,255,255,' + (.15 + R() * .35) + ')'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    for (let i = 0; i < N / 5; i++){ const x = x0 + R() * bw, y = y0 + R() * bh, r = 3 + R() * 4; g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x - r, y); g.lineTo(x + r, y); g.moveTo(x, y - r); g.lineTo(x, y + r); g.stroke(); }
+  }
+  }
+  // inner shadow
+  g.restore();
+  g.save(); g.beginPath(); g.roundRect(x0, y0, bw, bh, 28); g.clip();
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 12; g.filter = 'blur(6px)'; g.beginPath(); g.roundRect(x0, y0, bw, bh, 28); g.stroke(); g.restore();
+  return {cv: c2, w, h: hh, wi, dpr};
+}
+function drawBoard(){
+  const w = view.w, hh = view.h, wi = worldOf(level);
+  if (!boardCache || boardCache.w !== w || boardCache.h !== hh || boardCache.wi !== wi || boardCache.dpr !== view.dpr) boardCache = bakeBoard(w, hh, wi);
+  ctx.drawImage(boardCache.cv, 0, 0, w, hh);
+}
+// drifting ambient particles on the page behind the board
+const bgc = document.getElementById('bg'), bctx = bgc.getContext('2d'); let bgP = [], bgW = 0, bgH = 0, bgFx = '';
+function drawBg(t){
+  const app = $('app'), w = app.clientWidth, hh = app.clientHeight, fx = WORLDS[worldOf(level)].fx;
+  if (w !== bgW || hh !== bgH || fx !== bgFx){
+    bgW = w; bgH = hh; bgFx = fx; bgc.width = w; bgc.height = hh;
+    bgP = Array.from({length: 26}, () => ({x: Math.random() * w, y: Math.random() * hh, r: 1.5 + Math.random() * 3.5, v: 6 + Math.random() * 16, p: Math.random() * 6.28}));
+  }
+  bctx.clearRect(0, 0, w, hh);
+  for (const p of []){
+    const dir = fx === 'bubble' || fx === 'ember' ? -1 : fx === 'dust' ? .3 : 0;
+    p.y += dir * p.v * .016; p.x += Math.sin(t / 1500 + p.p) * .25 + (fx === 'dust' ? .1 : 0);
+    if (p.y < -10) p.y = hh + 10; if (p.y > hh + 10) p.y = -10; if (p.x > w + 10) p.x = -10; if (p.x < -10) p.x = w + 10;
+    const tw = .5 + .5 * Math.sin(t / 700 + p.p);
+    if (fx === 'bubble'){ bctx.strokeStyle = 'rgba(255,255,255,.28)'; bctx.lineWidth = 1.5; bctx.beginPath(); bctx.arc(p.x, p.y, p.r * 1.8, 0, 7); bctx.stroke(); }
+    else if (fx === 'ember'){ bctx.fillStyle = 'rgba(255,190,90,' + (.25 + .35 * tw) + ')'; bctx.beginPath(); bctx.arc(p.x, p.y, p.r * .7, 0, 7); bctx.fill(); }
+    else if (fx === 'firefly'){ const g = bctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4); g.addColorStop(0, 'rgba(255,245,150,' + (.15 + .6 * tw) + ')'); g.addColorStop(1, 'rgba(255,245,150,0)'); bctx.fillStyle = g; bctx.fillRect(p.x - p.r * 4, p.y - p.r * 4, p.r * 8, p.r * 8); }
+    else if (fx === 'dust'){ bctx.fillStyle = 'rgba(255,230,180,' + (.12 + .2 * tw) + ')'; bctx.beginPath(); bctx.arc(p.x, p.y, p.r * .8, 0, 7); bctx.fill(); }
+    else { bctx.fillStyle = 'rgba(255,255,255,' + (.2 + .7 * tw) + ')'; bctx.beginPath(); bctx.arc(p.x, p.y, p.r * .5, 0, 7); bctx.fill(); }
+  }
+}
+const SCENES = [[{"c":2,"t":"poly","p":[0.12,0.78,0.88,0.78,0.88,0.9,0.12,0.9]},{"c":2,"t":"poly","p":[0.47,0.78,0.49,0.78,0.49,0.43,0.47,0.43]},{"c":2,"t":"ell","p":[0.42,0.68,0.09,0.035,-0.5]},{"c":2,"t":"ell","p":[0.55,0.61,0.09,0.035,0.5]},{"c":1,"t":"circ","p":[0.48,0.39,0.085]},{"c":1,"t":"circ","p":[0.39,0.43,0.085]},{"c":1,"t":"circ","p":[0.57,0.43,0.085]},{"c":4,"t":"circ","p":[0.42,0.34,0.08]},{"c":4,"t":"circ","p":[0.54,0.34,0.08]},{"c":3,"t":"circ","p":[0.48,0.4,0.065]},{"c":0,"t":"ell","p":[0.7,0.38,0.09,0.06,-0.5]},{"c":4,"t":"ell","p":[0.7,0.51,0.08,0.055,0.5]},{"c":0,"t":"ell","p":[0.82,0.38,0.09,0.06,0.5]},{"c":4,"t":"ell","p":[0.82,0.51,0.08,0.055,-0.5]},{"c":1,"t":"ell","p":[0.76,0.44,0.025,0.12,0]},{"c":3,"t":"circ","p":[0.68,0.38,0.018]},{"c":3,"t":"circ","p":[0.84,0.38,0.018]},{"c":1,"t":"poly","p":[0.75,0.34,0.71,0.29,0.72,0.28,0.77,0.34]},{"c":1,"t":"poly","p":[0.77,0.34,0.81,0.29,0.8,0.28,0.75,0.34]}],[{"c":2,"t":"poly","p":[0.1,0.79,0.9,0.79,0.9,0.9,0.1,0.9]},{"c":1,"t":"poly","p":[0.2,0.46,0.58,0.46,0.58,0.79,0.2,0.79]},{"c":4,"t":"poly","p":[0.15,0.48,0.39,0.28,0.63,0.48]},{"c":1,"t":"poly","p":[0.49,0.29,0.55,0.29,0.55,0.4,0.49,0.4]},{"c":0,"t":"poly","p":[0.34,0.62,0.44,0.62,0.44,0.79,0.34,0.79]},{"c":3,"t":"circ","p":[0.42,0.71,0.012]},{"c":3,"t":"poly","p":[0.24,0.54,0.32,0.54,0.32,0.62,0.24,0.62]},{"c":3,"t":"poly","p":[0.47,0.54,0.55,0.54,0.55,0.62,0.47,0.62]},{"c":0,"t":"poly","p":[0.27,0.54,0.29,0.54,0.29,0.62,0.27,0.62]},{"c":0,"t":"poly","p":[0.5,0.54,0.52,0.54,0.52,0.62,0.5,0.62]},{"c":1,"t":"poly","p":[0.72,0.54,0.78,0.54,0.78,0.79,0.72,0.79]},{"c":2,"t":"circ","p":[0.75,0.42,0.17]},{"c":2,"t":"circ","p":[0.68,0.48,0.1]},{"c":2,"t":"circ","p":[0.82,0.5,0.1]},{"c":1,"t":"circ","p":[0.69,0.41,0.025]},{"c":3,"t":"circ","p":[0.79,0.36,0.024]},{"c":4,"t":"circ","p":[0.82,0.48,0.023]}],[{"c":3,"t":"poly","p":[0.08,0.8,0.29,0.77,0.51,0.81,0.74,0.77,0.92,0.8,0.92,0.91,0.08,0.91]},{"c":2,"t":"poly","p":[0.18,0.82,0.16,0.65,0.22,0.74,0.2,0.57,0.25,0.69,0.23,0.82]},{"c":2,"t":"poly","p":[0.83,0.81,0.81,0.68,0.86,0.73,0.85,0.6,0.89,0.7,0.88,0.82]},{"c":4,"t":"poly","p":[0.33,0.39,0.23,0.32,0.23,0.47]},{"c":1,"t":"ell","p":[0.43,0.4,0.17,0.11,0]},{"c":0,"t":"poly","p":[0.4,0.34,0.48,0.29,0.5,0.35]},{"c":4,"t":"poly","p":[0.4,0.47,0.48,0.52,0.5,0.45]},{"c":3,"t":"circ","p":[0.53,0.38,0.018]},{"c":4,"t":"ell","p":[0.69,0.6,0.13,0.11,0]},{"c":1,"t":"poly","p":[0.6,0.66,0.63,0.66,0.6,0.79,0.56,0.8]},{"c":0,"t":"poly","p":[0.64,0.68,0.67,0.68,0.66,0.82,0.62,0.84]},{"c":2,"t":"poly","p":[0.69,0.69,0.72,0.69,0.74,0.84,0.7,0.84]},{"c":1,"t":"poly","p":[0.76,0.67,0.79,0.66,0.83,0.79,0.79,0.81]},{"c":0,"t":"circ","p":[0.65,0.59,0.014]},{"c":0,"t":"circ","p":[0.73,0.59,0.014]},{"c":0,"t":"circ","p":[0.58,0.26,0.035]},{"c":0,"t":"circ","p":[0.66,0.19,0.025]},{"c":4,"t":"circ","p":[0.78,0.3,0.018]}],[{"c":3,"t":"circ","p":[0.69,0.31,0.12]},{"c":0,"t":"ell","p":[0.32,0.3,0.12,0.035,0]},{"c":0,"t":"ell","p":[0.42,0.28,0.09,0.03,0]},{"c":4,"t":"poly","p":[0.1,0.7,0.37,0.56,0.66,0.7,0.91,0.59,0.91,0.88,0.1,0.88]},{"c":3,"t":"poly","p":[0.1,0.77,0.36,0.69,0.6,0.77,0.91,0.68,0.91,0.9,0.1,0.9]},{"c":1,"t":"poly","p":[0.1,0.84,0.34,0.78,0.62,0.85,0.91,0.76,0.91,0.91,0.1,0.91]},{"c":2,"t":"poly","p":[0.4,0.43,0.47,0.43,0.47,0.83,0.4,0.83]},{"c":2,"t":"poly","p":[0.4,0.65,0.31,0.65,0.28,0.61,0.28,0.52,0.32,0.52,0.32,0.59,0.4,0.59]},{"c":2,"t":"poly","p":[0.47,0.57,0.55,0.57,0.55,0.48,0.59,0.48,0.59,0.62,0.47,0.64]},{"c":1,"t":"circ","p":[0.44,0.42,0.035]},{"c":3,"t":"circ","p":[0.44,0.42,0.012]},{"c":0,"t":"ell","p":[0.71,0.79,0.065,0.03,-0.2]},{"c":4,"t":"ell","p":[0.79,0.84,0.04,0.025,0.2]},{"c":0,"t":"circ","p":[0.23,0.68,0.015]},{"c":4,"t":"circ","p":[0.72,0.56,0.014]}],[{"c":0,"t":"poly","p":[0.08,0.1,0.92,0.1,0.92,0.91,0.08,0.91]},{"c":3,"t":"circ","p":[0.72,0.26,0.09]},{"c":0,"t":"circ","p":[0.77,0.23,0.09]},{"c":3,"t":"poly","p":[0.25,0.24,0.27,0.29,0.32,0.31,0.27,0.33,0.25,0.38,0.23,0.33,0.18,0.31,0.23,0.29]},{"c":3,"t":"poly","p":[0.74,0.47,0.76,0.5,0.8,0.52,0.76,0.54,0.74,0.58,0.72,0.54,0.68,0.52,0.72,0.5]},{"c":3,"t":"circ","p":[0.36,0.15,0.013]},{"c":3,"t":"circ","p":[0.85,0.7,0.014]},{"c":2,"t":"circ","p":[0.24,0.68,0.055]},{"c":4,"t":"ell","p":[0.24,0.68,0.075,0.018,-0.3]},{"c":3,"t":"poly","p":[0.46,0.75,0.5,0.88,0.54,0.75]},{"c":1,"t":"poly","p":[0.45,0.67,0.55,0.67,0.55,0.77,0.45,0.77]},{"c":4,"t":"poly","p":[0.45,0.68,0.37,0.77,0.45,0.75]},{"c":4,"t":"poly","p":[0.55,0.68,0.63,0.77,0.55,0.75]},{"c":1,"t":"poly","p":[0.43,0.42,0.57,0.42,0.55,0.7,0.45,0.7]},{"c":4,"t":"poly","p":[0.43,0.42,0.5,0.31,0.57,0.42]},{"c":3,"t":"circ","p":[0.5,0.53,0.045]},{"c":0,"t":"circ","p":[0.5,0.53,0.024]},{"c":3,"t":"circ","p":[0.14,0.49,0.011]}]];
+let art = [], winAt = 0, artDoneT = -1, trails = [];
+function buildArt(){
+  const cols = [...new Set(snakes.map(s => s.color))].sort((a, b) => a - b), sc = SCENES[worldOf(level)], cnt = {};
+  art = sc.map(sh => ({sh, col: cols[sh.c % cols.length], start: null, grp: 0}));
+  for (const col of cols){
+    const list = art.filter(a => a.col === col), n = snakes.filter(s => s.color === col).length;
+    list.forEach((a, j) => a.grp = Math.floor(j * n / list.length));
+  }
+  snakes.forEach(s => { s.artK = cnt[s.color] || 0; cnt[s.color] = s.artK + 1; });
+  artDoneT = -1; trails = [];
+}
+function revealFor(s){ for (const a of art) if (a.col === s.color && a.grp === s.artK && a.start == null) a.start = clock + .15; }
+function artXf(){ const m = 16, S = view.w - m * 2; return {ox: m, oy: view.h / 2 - S / 2, S}; }
+function shapePath(g, sh, X){
+  const p = sh.p; g.beginPath();
+  if (sh.t === 'poly'){ for (let i = 0; i < p.length; i += 2){ const x = X.ox + p[i] * X.S, y = X.oy + p[i + 1] * X.S; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); }
+  else if (sh.t === 'circ') g.arc(X.ox + p[0] * X.S, X.oy + p[1] * X.S, p[2] * X.S, 0, 7);
+  else g.ellipse(X.ox + p[0] * X.S, X.oy + p[1] * X.S, p[2] * X.S, p[3] * X.S, p[4], 0, 7);
+}
+function drawArt(){
+  const X = artXf(), done = artDoneT >= 0 ? Math.min(1, (clock - artDoneT) / .3) : 0;
+  for (const a of art){
+    const col = COLORS[a.col].b, p = a.start == null ? -1 : (clock - a.start) / .9;
+    ctx.save(); shapePath(ctx, a.sh, X);
+    if (p < 1){ ctx.globalAlpha = .06; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = .26; ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.stroke(); }
+    if (p > 0){
+      ctx.clip();
+      const flat = Math.min(1, Math.max(0, (p - .39) / .61)), fl = flat * flat * (3 - 2 * flat);
+      ctx.globalAlpha = Math.min(1, .06 + .94 * fl); ctx.fillStyle = col; ctx.fillRect(X.ox, X.oy, X.S, X.S);
+      if (p < 1){
+        ctx.globalAlpha = .55 * (1 - fl); ctx.strokeStyle = mixHex(col, '#000000', .25); ctx.lineWidth = 1.4; ctx.beginPath();
+        const N = Math.ceil(2 * X.S / 5), lim = Math.min(1, p * 1.25) * N;
+        for (let j = 0; j < lim; j++){ const o = j * 5 - X.S; ctx.moveTo(X.ox + o, X.oy + X.S); ctx.lineTo(X.ox + o + X.S, X.oy); }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+    if (done > 0){ ctx.save(); shapePath(ctx, a.sh, X); ctx.globalAlpha = .45 * done; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore(); }
+  }
+}
+function drawTrails(){
+  ctx.lineCap = 'round';
+  for (const t of trails){ const a = .45 * (1 - (clock - t.t) / .45); if (a <= 0) continue; ctx.globalAlpha = a; ctx.strokeStyle = t.col; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(t.x1, t.y1); ctx.lineTo(t.x2, t.y2); ctx.stroke(); }
+  ctx.globalAlpha = 1;
+}
+function draw(){
+  layoutView(false); drawBg(performance.now());
+  const d = view.dpr;
+  ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, view.w, view.h);
+  drawBoard(); drawArt();
+  const sx = shakeT > 0 ? (Math.random() - .5) * 4 : 0, sy = shakeT > 0 ? (Math.random() - .5) * 4 : 0;
+  ctx.setTransform(d * view.sc, 0, 0, d * view.sc, d * (view.ox + sx), d * (view.oy + sy));
+  const liveOf = st => st.snakes.filter(s => s.state !== 'gone');
+  for (const st of sticks){            // poles and the strands behind them
+    if (st.removed) continue;
+    liveOf(st).forEach(s => drawSnakePass(s, false));
+    drawPole(st);
+  }
+  drawTrails();
+  for (const st of sticks){            // the strands in front, over everything
+    if (st.removed) continue;
+    liveOf(st).forEach(s => drawSnakePass(s, true));
+  }
+  drawParticles();
+}
+
+// ---------- game flow ----------
+function startLevel(){
+  let ss = generate(level);
+  if (!ss){ level = 1; ss = generate(1); }
+  sticks = ss; snakes = ss.flatMap(s => s.snakes);
+  const sp = levelSpec(level);
+  timeLeft = totalTime = Math.max(25, Math.round((18 + snakes.length * 3.6) * (sp.hard ? .9 : 1)));
+  hammers = 2; hammerMode = false; state = 'play'; paused = null; applyWorld();
+  setupLevel();
+  $('hammer').classList.remove('on'); updateUI();
+}
+function updateUI(){
+  $('lvl').textContent = 'Level ' + level + (levelSpec(level).hard ? ' · HARD' : ''); $('lvl').classList.toggle('hardlvl', levelSpec(level).hard);
+  $('left').textContent = '✏️ ' + snakes.filter(s => s.state !== 'gone').length;
+  const t = Math.max(0, Math.ceil(timeLeft));
+  $('timer').textContent = '⏱ ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+  $('timer').classList.toggle('low', t <= 10 && state === 'play');
+  const wd = WORLDS[worldOf(level)]; $('wname').textContent = wd.name.toUpperCase() + ' · WORLD ' + (worldOf(level) + 1);
+  const done = maxLevel - 1; $('pnum').textContent = Math.max(0, done) + ' / ' + TOTAL_LEVELS + ' cleared'; $('pfill').style.width = (Math.max(0, done) / TOTAL_LEVELS * 100) + '%';
+  $('hcount').textContent = hammers; $('hammer').disabled = hammers <= 0;
+}
+function confetti(){
+  const m = $('modal'), cols = ['#ff4d6d', '#ffd166', '#4dd2ff', '#7dff6a', '#b57bff'];
+  for (let i = 0; i < 46; i++){ const d = document.createElement('i'); d.className = 'conf'; d.style.left = (5 + Math.random() * 90) + '%'; d.style.background = cols[i % 5];
+    d.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); d.style.animationDelay = (Math.random() * .5) + 's'; d.style.animationDuration = (1.1 + Math.random() * .8) + 's'; m.appendChild(d); setTimeout(() => d.remove(), 2600); }
+}
+function showModal(title, msg, btn, home, stars){
+  $('mtitle').textContent = title; $('msg').innerHTML = msg; $('mbtn').innerHTML = btn;
+  $('dialog').classList.toggle('home', !!home);
+  $('mimg').style.display = home ? '' : 'none';
+  $('stars').innerHTML = stars == null ? '' : [0, 1, 2].map(i => '<span class="' + (i < stars ? '' : 'off') + '">★</span>').join('');
+  $('modal').classList.add('show');
+}
+let modalAction = () => {};
+$('mbtn').onclick = () => { $('modal').classList.remove('show'); modalAction(); };
+$('restart').onclick = () => { if (state === 'play') startLevel(); };
+$('hammer').onclick = () => { if (state !== 'play' || hammers <= 0) return; hammerMode = !hammerMode; $('hammer').classList.toggle('on', hammerMode); };
+function win(){
+  const frac = timeLeft / totalTime, stars = frac > .5 ? 3 : frac > .25 ? 2 : 1;
+  state = 'won'; modalAction = startLevel;
+  if (level >= TOTAL_LEVELS){ starMap[level] = Math.max(starMap[level] || 0, stars); store.set('portfolio.snake.stars', JSON.stringify(starMap)); confetti(); level = 1; store.set('portfolio.snake.level', 1); showModal('Five levels cleared!', 'Every snake has escaped. Play again from level 1?', 'Again', false, 3); return; }
+  starMap[level] = Math.max(starMap[level] || 0, stars); store.set('portfolio.snake.stars', JSON.stringify(starMap));
+  level++; store.set('portfolio.snake.level', level); maxLevel = Math.max(maxLevel, level); store.set('portfolio.snake.max', maxLevel);
+  confetti();
+  showModal('Level Complete!', Math.ceil(timeLeft) + 's to spare', 'Next', false, stars);
+}
+function openSel(){
+  if (state === 'play'){ paused = 'play'; state = 'paused'; }
+  let html = '';
+  for (let w = 0; w < 1; w++){
+    html += '<h4>WORLD ' + (w + 1) + ' · ' + WORLDS[w].name.toUpperCase() + '</h4><div class="row5">';
+    for (let i = 1; i <= TOTAL_LEVELS; i++){ const n = w * 10 + i, lock = n > maxLevel, st = starMap[n] || 0;
+      html += '<div class="tile' + (lock ? ' lock' : '') + (n === level ? ' cur' : '') + (levelSpec(n).hard ? ' hard' : '') + '" data-n="' + n + '">' + (lock ? '🔒' : n) + (lock ? '' : '<small>' + '★'.repeat(st) + '</small>') + '</div>'; }
+    html += '</div>';
+  }
+  $('grid').innerHTML = html; $('sel').classList.add('show');
+}
+function closeSel(){ $('sel').classList.remove('show'); if (paused){ state = paused; paused = null; } }
+$('menu').onclick = openSel; $('selclose').onclick = closeSel;
+$('grid').onclick = e => { const t = e.target.closest('.tile'); if (!t || t.classList.contains('lock')) return; paused = null; level = +t.dataset.n; store.set('portfolio.snake.level', level); $('sel').classList.remove('show'); $('modal').classList.remove('show'); startLevel(); };
+function lose(){ state = 'lost'; modalAction = startLevel; showModal("Time's Up!", 'The picture is still waiting for its colors.', 'Retry', false, 0); }
+
+// ---------- input ----------
+function pick(x, y){
+  let best = null, bd = 28 * 28;
+  for (const s of snakes){
+    if (s.state !== 'idle' || s.bump) continue;
+    for (const p of bodyPts(s)){ const d = (p.x-x)**2 + (p.y-y)**2; if (d < bd){ bd = d; best = s; } }
+  }
+  return best;
+}
+cv.addEventListener('pointerdown', e => {
+  if (state !== 'play') return;
+  const r = cv.getBoundingClientRect();
+  const s = pick((e.clientX - r.left - view.ox) / view.sc, (e.clientY - r.top - view.oy) / view.sc);
+  if (!s) return;
+  if (hammerMode){ s.state = 'poof'; s.fade = 1; revealFor(s); puff(bodyPts(s)[2].x, bodyPts(s)[2].y, 8, '#ffffff'); hammers--; hammerMode = false; $('hammer').classList.remove('on'); updateUI(); return; }
+  tapSnake(s);
+});
+function tapSnake(s){
+  if (canExit(s, snakes, new Set(snakes.filter(o => o.state !== 'idle')))){ s.state = 'leaving'; s.t = 0; s.travel = 0; s.dusted = false; s.tip = null; planLeave(s); revealFor(s); }
+  else {
+    // blocked: slide toward the blocker, bump into it and come back
+    const b = firstBlock(s, snakes), free = b ? b.free : 10;
+    s.bump = {t: 0, dist: Math.min(.27 * s.Lb, Math.max(8, (free - 2) * 1.8)), hit: false, blocker: b && b.o};
+  }
+}
+
+// ---------- update ----------
+let blockedT = 0;
+function refreshBlocked(){
+  const gone = new Set(snakes.filter(o => o.state !== 'idle'));
+  for (const s of snakes) s.blocked = s.state === 'idle' && !canExit(s, snakes, gone);
+}
+function update(dt){
+  clock += dt;
+  if (state === 'celebrate' && clock >= winAt){ win(); return; }
+  blockedT -= dt; if (blockedT <= 0){ blockedT = .15; refreshBlocked(); }
+  if (shakeT > 0) shakeT -= dt;
+  if (state === 'play'){
+    timeLeft -= dt;
+    if (timeLeft <= 0){ timeLeft = 0; updateUI(); lose(); }
+  }
+  for (const p of parts){ p.life += dt; if (p.life > 0){ p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= .94; p.vy *= .94; } }
+  parts = parts.filter(p => p.life < p.max);
+  for (const s of snakes){
+    if (s.state === 'gone') continue;
+    if (s.jig > 0) s.jig -= dt;
+    if (s.shake > 0) s.shake -= dt;
+    if (s.bump){
+      const b = s.bump; b.t += dt; const ms = b.t * 1000;
+      s.off = bumpOffset(ms, b.dist);
+      s.scaleW = ms >= 160 && ms < 210 ? 1.05 : 1;
+      if (!b.hit && ms >= 160){
+        b.hit = true; shakeT = .07; if (b.blocker) b.blocker.jig = .18;
+        const hp = {x: s.X[s.M], y: s.Y[s.M]}; puff(hp.x, hp.y, 4, '#ffffffcc');
+        try { navigator.vibrate && navigator.vibrate(15); } catch (e) {}
+      }
+      if (ms >= 400){ s.bump = null; s.off = 0; s.scaleW = 1; }
+    } else if (s.state === 'leaving'){
+      s.t += dt;
+      const t = s.t;
+      s.off = leaveOff(s, t); s.scaleW = 1;
+      { const tx = s.X[s.M], ty = s.Y[s.M]; if (s.tip) trails.push({x1: s.tip.x, y1: s.tip.y, x2: tx, y2: ty, t: clock, col: COLORS[s.color].b}); s.tip = {x: tx, y: ty}; if (trails.length > 400) trails.splice(0, 100); }
+      const past = s.aHead0 + s.off - s.st.table.aEnd, T = 1.8 * s.Lb;
+      if (!s.dusted && past >= 0){ s.dusted = true; const e = at(s.st, s.st.len); puff(e.x, e.y, 3, '#ffffffaa'); }
+      if (past > .5 * T) s.fade = Math.max(0, 1 - (past - .5 * T) / (.5 * T));
+      if (t >= s.dur) s.state = 'gone';
+    } else if (s.state === 'poof'){
+      s.fade -= dt * 4; if (s.fade <= 0) s.state = 'gone';
+    }
+    if (s.state !== 'gone') poseSnake(s, dt);
+  }
+  // an empty stick disappears
+  for (const st of sticks){
+    if (st.removed) continue;
+    if (!st.rm && st.snakes.every(s => s.state === 'gone')){
+      st.rm = {t: -.06, sparked: false};
+    }
+    if (st.rm){
+      st.rm.t += dt;
+      if (st.rm.t >= 0 && !st.rm.sparked){ st.rm.sparked = true; const a = at(st, 0), e = at(st, st.len); sparkle(a.x, a.y); sparkle(e.x, e.y); }
+      if (st.rm.t > .26) st.removed = true;
+    }
+  }
+  if (state === 'play' && snakes.length && snakes.every(s => s.state === 'gone') && sticks.every(s => s.removed)){
+    updateUI(); state = 'celebrate'; winAt = clock + 1.3; artDoneT = clock; for (const a of art) if (a.start == null) a.start = clock;
+    const X = artXf(); for (let i = 0; i < 4; i++){ const sx = X.ox + (.2 + .6 * Math.random()) * X.S, sy = X.oy + (.2 + .6 * Math.random()) * X.S; sparkle((sx - view.ox) / view.sc, (sy - view.oy) / view.sc); }
+    return;
+  }
+  updateUI();
+}
+function frame(t){
+  const dt = Math.min(.05, (t - last) / 1000 || 0); last = t;
+  update(dt); draw();
+  requestAnimationFrame(frame);
+}
+
+// ---------- boot ----------
+modalAction = startLevel;
+applyWorld(); sticks = generate(level) || []; snakes = sticks.flatMap(s => s.snakes); setupLevel(); updateUI();
+showModal('Pencil Escape', 'Tap a pencil to send it off its rail<br>and color in the hidden picture!', 'PLAY<small>LEVEL ' + level + '</small>', true);
+window.addEventListener('resize', () => layoutView(true));
+requestAnimationFrame(frame);
+window.__game = {go: n => { level = Math.min(5, Math.max(1, Math.trunc(n) || 1)); $('modal').classList.remove('show'); startLevel(); }, DESIGNS, buildDesign, layoutClear, get snakes(){return snakes}, get sticks(){return sticks}, get state(){return state}, canExit, tap: s => tapSnake(s), generate, levelSpec};
+})();
+</script>
+</body>
+</html>

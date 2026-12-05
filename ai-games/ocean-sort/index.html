@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ocean Sort</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<main id="stage">
+  <div class="ambient-fish blue-fish" aria-hidden="true"></div>
+  <div class="ambient-fish orange-fish" aria-hidden="true"></div>
+  <div id="perches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <canvas id="gl"></canvas>
+  <div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div id="level" class="art"><span>Level 1</span></div>
+  <div id="progress" class="art"><i><b id="fill"></b></i><span id="pct">0%</span></div>
+  <div id="tools">
+    <button id="retry" class="art" title="Restart level"></button>
+    <button id="mute" class="art" title="Sound"></button>
+  </div>
+  <button id="speed" class="art" title="Game speed"><span>1x</span></button>
+  <div id="used">0/5</div>
+  <div id="boosters">
+    <button data-boost="hammer" class="art" title="Shell: clear one cube"><b>3</b></button>
+    <button data-boost="swap" class="art" title="Current: shuffle the eggs"><b>3</b></button>
+    <button data-boost="bomb" class="art" title="Whirlpool: clear nearby cubes"><b>3</b></button>
+  </div>
+  <div id="toast"></div>
+  <img id="hand" class="hidden" src="assets/v4/hand.png" alt="">
+
+  <section id="start" class="screen">
+    <div id="logo" aria-label="Ocean Sort"><span>🐠</span>OCEAN<br><em>SORT</em></div>
+    <p>Each egg hatches exactly the number of fish shown.<br>Each fish collects one matching cube<br>and swims into the treasure chest.<br>Keep the five coral perches free!</p>
+    <button id="play" class="big">Play</button>
+  </section>
+
+  <section id="end" class="screen hidden">
+    <div id="endArt" aria-hidden="true">🐠 🫧 🐟</div>
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <button id="endBtn" class="big"></button>
+  </section>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
