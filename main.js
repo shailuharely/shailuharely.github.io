@@ -297,3 +297,12 @@ const flowWatcher = new IntersectionObserver(entries => entries.forEach(e => {
   flowWatcher.unobserve(e.target);
 }), { threshold: 0.6 });
 document.querySelectorAll('.flow').forEach(flow => flowWatcher.observe(flow));
+
+
+// A game supplies its slug when the visitor returns to the demo grid.
+const playedGame = new URL(location.href).searchParams.get('played');
+if (playedGame) {
+  const card = [...document.querySelectorAll('#ai-games .ai-game-link')].find(link =>
+    link.getAttribute('href') === 'ai-games/' + playedGame + '/index.html');
+  if (card) card.classList.add('just-played');
+}
