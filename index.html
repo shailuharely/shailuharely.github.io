@@ -14,7 +14,7 @@
   <link rel="preload" as="image" href="assets/portrait.webp" fetchpriority="high">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0E0F17">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <script>document.documentElement.classList.add('js')</script>
   <script src="main.js?v=11" defer></script>
 </head>
@@ -159,14 +159,54 @@
     </ul>
   </section>
 
-  <section class="wrap section" id="ai-games"><h2>AI Games</h2><p class="sub">Play a five-level demo of each studio prototype in your browser.</p><ul class="games"><li class="card"><h3>Ocean Sort</h3><p>Hatch schools of fish to clear a colorful reef.</p><a class="btn small" href="ai-games/ocean-sort/index.html" aria-label="Play five levels of Ocean Sort">Play demo</a></li>
-<li class="card"><h3>Pencil Escape</h3><p>Slide pencils off their rails to color the hidden picture.</p><a class="btn small" href="ai-games/snake-escape/index.html" aria-label="Play five levels of Pencil Escape">Play demo</a></li>
-<li class="card"><h3>Roll ’n’ Dye</h3><p>Roll across the cube faces and uncover the treasure inside.</p><a class="btn small" href="ai-games/roll-n-dye/index.html" aria-label="Play five levels of Roll ’n’ Dye">Play demo</a></li>
-      <li class="card"><h3>Cat Balance</h3><p>Rescue cats from a boat while keeping it balanced.</p><a class="btn small" href="ai-games/cat-balance/index.html" aria-label="Play five levels of Cat Balance">Play demo</a></li>
-      <li class="card"><h3>Cat Sort Parade</h3><p>Sort the cats before the holding spaces fill up.</p><a class="btn small" href="ai-games/cat-sort-parade/index.html" aria-label="Play five levels of Cat Sort Parade">Play demo</a></li>
-      <li class="card"><h3>Cube Cannon</h3><p>Fly a hovering cannon and break voxel structures before time runs out.</p><a class="btn small" href="ai-games/cube-cannon/index.html" aria-label="Play five levels of Cube Cannon">Play demo</a></li>
-      <li class="card"><h3>Grill Stack Sort</h3><p>Sort ingredients onto skewers to fill orders.</p><a class="btn small" href="ai-games/grill-stack-sort/index.html" aria-label="Play five levels of Grill Stack Sort">Play demo</a></li>
-    </ul></section>
+  <section class="wrap section" id="ai-games" aria-labelledby="ai-games-title">
+    <h2 id="ai-games-title">AI Games</h2>
+    <p class="sub">Play a five-level demo of each studio prototype in your browser.</p>
+    <ul class="games ai-games-grid">
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/roll-n-dye/index.html" aria-label="Play five levels of Roll ’n’ Dye" title="Roll ’n’ Dye">
+          <img src="assets/ai-games/roll-n-dye.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/cat-balance/index.html" aria-label="Play five levels of Cat Balance" title="Cat Balance">
+          <img src="assets/ai-games/cat-balance.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/grill-stack-sort/index.html" aria-label="Play five levels of Grill Stack Sort" title="Grill Stack Sort">
+          <img src="assets/ai-games/grill-stack-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/cube-cannon/index.html" aria-label="Play five levels of Cube Cannon" title="Cube Cannon">
+          <img src="assets/ai-games/cube-cannon.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/ocean-sort/index.html" aria-label="Play five levels of Ocean Sort" title="Ocean Sort">
+          <img src="assets/ai-games/ocean-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/snake-escape/index.html" aria-label="Play five levels of Pencil Escape" title="Pencil Escape">
+          <img src="assets/ai-games/snake-escape.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/cat-sort-parade/index.html" aria-label="Play five levels of Cat Sort Parade" title="Cat Sort Parade">
+          <img src="assets/ai-games/cat-sort-parade.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="btn small">Play demo</span>
+        </a>
+      </li>
+    </ul>
+  </section>
 
   <section class="wrap section" id="about">
     <p class="eyebrow">Designer toolkit</p>

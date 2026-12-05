@@ -391,3 +391,9 @@ dialog[open]{animation:zoomin .3s var(--ease)}
   .strip{-webkit-mask-image:none;mask-image:none;overflow-x:auto}
   .strip-icon[aria-hidden]{display:none}
 }
+
+/* Icon-led browser demos */
+.ai-games-grid .card{padding:0}
+.ai-game-link{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:clamp(.6rem,2vw,1.25rem);border-radius:inherit;text-decoration:none}
+.ai-games-grid .ai-game-link img{width:min(100%,176px);height:auto;aspect-ratio:1;object-fit:cover;border-radius:clamp(14px,2.3vw,26px);margin:0}
+.ai-game-link:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
