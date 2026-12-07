@@ -15,8 +15,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <meta name="theme-color" content="#0E0F17">
   <link rel="stylesheet" href="styles.css?v=24">
+  <link rel="stylesheet" href="game-hunt.css?v=1">
   <script>document.documentElement.classList.add('js')</script>
   <script src="main.js?v=13" defer></script>
+  <script src="game-hunt.js?v=1" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +28,7 @@
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="menu">
     <a href="#work">Work</a>
-    <a href="#games">Games</a>
+    <a href="#games">Hunt the Game</a>
     <a href="#ai-games">AI Games</a>
     <a href="#about">Skills</a>
     <a href="#journey">Journey</a>
@@ -94,73 +96,147 @@
     </a>
   </section>
 
-  <section class="wrap section" id="games">
-    <p class="eyebrow">Game library</p>
-    <h2>More games at Mee Mee Games</h2>
-    <p class="sub">My role on these games: Game Designer.</p>
-    <ul class="role-box">
-      <li><b>Prototype</b>Worked on the first prototype within 20 days</li>
-      <li><b>Design</b>Level design, FTUE design and game balancing</li>
-      <li><b>Documentation</b>Provided the game design document (GDD)</li>
-      <li><b>Delivery</b>Managed the game and delivered it to the head of studios</li>
-    </ul>
-    <ul class="games">
-      <li class="card">
+  <section class="wrap section" id="games" aria-labelledby="hunt-title">
+    <h2 id="hunt-title">Hunt the Game</h2>
+    <p class="sub">Explore games I worked on with different studios, or switch to my one-day AI demos.</p>
+    <div class="game-hunt" hidden>
+      <div class="hunt-mode" role="group" aria-label="Game collection">
+        <button type="button" data-hunt-mode="studio" aria-pressed="true">Studio games</button>
+        <button type="button" data-hunt-mode="ai" aria-pressed="false">AI demos</button>
+      </div>
+      <div class="hunt-body">
+        <div class="hunt-orbit" role="group" aria-label="Rotating game icons" aria-describedby="hunt-instructions">
+          <div class="hunt-globe" aria-hidden="true"></div>
+          <div class="hunt-icons"></div>
+        </div>
+        <div class="hunt-side">
+          <div class="hunt-selected" aria-live="polite">
+            <span class="hunt-studio"></span>
+            <h3></h3>
+            <p class="hunt-description"></p>
+            <div class="hunt-actions"></div>
+          </div>
+          <div class="hunt-controls" role="group" aria-label="Browse games">
+            <button type="button" data-hunt-step="-1" aria-label="Previous game">←</button>
+            <button type="button" data-hunt-step="1" aria-label="Next game">→</button>
+          </div>
+          <div class="hunt-guide">
+            <img src="assets/hero-portrait-idle.webp" width="42" height="42" alt="" loading="lazy">
+            <p class="hunt-instructions" id="hunt-instructions">Move your mouse or drag to rotate. Select an icon to see its game.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <details class="studio-catalog">
+      <summary>Browse all studio games</summary>
+      <ul class="games">
+      <li class="card" data-studio="Amgo Games" data-action="Google Play" data-case-study="category-sort.html" data-extra-url="https://apps.apple.com/us/app/category-sort/id6758512068" data-extra-label="App Store">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.categorysort" target="_blank" rel="noopener" aria-label="Category Sort · Google Play"><img src="assets/games/category-sort.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Amgo Games</span>
+        <h3>Category Sort</h3>
+        <p>Group emoji cards by category in a solitaire-style sorting puzzle.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.categorysort" target="_blank" rel="noopener">Google Play ↗</a> <a href="category-sort.html">Case study</a> <a href="https://apps.apple.com/us/app/category-sort/id6758512068" target="_blank" rel="noopener">App Store ↗</a></div>
+      </li>
+      <li class="card" data-studio="Superhead Studio" data-action="Google Play">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.ss.find.hidden.differences.relax" target="_blank" rel="noopener" aria-label="Find Hidden Differences: Relax · Google Play"><img src="assets/games/hidden-differences.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Superhead Studio</span>
+        <h3>Find Hidden Differences: Relax</h3>
+        <p>Examine two pictures and spot the differences before moving to the next scene.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.ss.find.hidden.differences.relax" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </li>
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.sandmania" target="_blank" rel="noopener" aria-label="Open Sand Mania on Google Play"><img src="assets/games/sand-mania.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Sorting puzzle</span>
         <h3>Sand Mania</h3>
         <p>Tap 3D sand objects and turn them into flowing sand that fills buckets on a conveyor.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.sandmania" target="_blank" rel="noopener" aria-label="Sand Mania on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.archeryshooter" target="_blank" rel="noopener" aria-label="Open Archery Shooter on Google Play"><img src="assets/games/archery-shooter.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Archery</span>
         <h3>Archery Shooter</h3>
         <p>Aim and shoot fruit and targets while avoiding the people nearby.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.archeryshooter" target="_blank" rel="noopener" aria-label="Archery Shooter on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.connectracing" target="_blank" rel="noopener" aria-label="Open Connect Racing on Google Play"><img src="assets/games/connect-racing.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Puzzle racing</span>
         <h3>Connect Racing</h3>
         <p>Link same-colour balls to complete objectives and collect fuel for your bike.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.connectracing" target="_blank" rel="noopener" aria-label="Connect Racing on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.emojijoy" target="_blank" rel="noopener" aria-label="Open Emoji Joy on Google Play"><img src="assets/games/emoji-joy.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Match-3</span>
         <h3>Emoji Joy</h3>
         <p>Swap and match emojis of the same colour to clear level objectives.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.emojijoy" target="_blank" rel="noopener" aria-label="Emoji Joy on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.colorconnectnumber" target="_blank" rel="noopener" aria-label="Open Color Connect Number on Google Play"><img src="assets/games/color-connect-number.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Number puzzle</span>
         <h3>Color Connect Number</h3>
         <p>Find and connect matching numbers to clear the board.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.colorconnectnumber" target="_blank" rel="noopener" aria-label="Color Connect Number on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.findfrenzy" target="_blank" rel="noopener" aria-label="Open Perfect Packing on Google Play"><img src="assets/games/perfect-packing.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Hidden object</span>
         <h3>Perfect Packing</h3>
         <p>Find hidden items and fit them neatly into a box.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.findfrenzy" target="_blank" rel="noopener" aria-label="Perfect Packing on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card">
+      <li class="card" data-studio="Mee Mee Games">
         <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.holedrop" target="_blank" rel="noopener" aria-label="Open Hole Drop on Google Play"><img src="assets/games/hole-drop.webp" alt="" width="512" height="512" loading="lazy" decoding="async"></a>
         <span class="tag">Ball sorting</span>
         <h3>Hole Drop</h3>
         <p>Send same-colour balls into matching holes before the slots overflow.</p>
         <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.holedrop" target="_blank" rel="noopener" aria-label="Hole Drop on Google Play">Google Play ↗</a></div>
       </li>
-      <li class="card next-card">
-        <span class="big" aria-hidden="true">✦</span>
-        <h3>Making a puzzle game?</h3>
-        <p>Let's talk about your next project.</p>
-        <a class="btn lime" href="#contact">Get in touch</a>
+      <li class="card" data-studio="Mee Mee Games" data-action="Google Play">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.triplecategorymatch" target="_blank" rel="noopener" aria-label="Triple Category Match · Google Play"><img src="assets/games/triple-category-match.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Mee Mee Games</span>
+        <h3>Triple Category Match</h3>
+        <p>Match sets of three items from the same category to clear the puzzle.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.triplecategorymatch" target="_blank" rel="noopener">Google Play ↗</a></div>
       </li>
+      <li class="card" data-studio="Mee Mee Games" data-action="Google Play">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.holesort" target="_blank" rel="noopener" aria-label="Hole Sort · Google Play"><img src="assets/games/hole-sort.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Mee Mee Games</span>
+        <h3>Hole Sort</h3>
+        <p>Sort objects into the right holes to clear the board.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.holesort" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </li>
+      <li class="card" data-studio="Mee Mee Games" data-action="Google Play">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.seatsort3d" target="_blank" rel="noopener" aria-label="Seat Sort 3D · Google Play"><img src="assets/games/seat-sort-3d.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Mee Mee Games</span>
+        <h3>Seat Sort 3D</h3>
+        <p>Sort passengers into matching seats to solve each puzzle.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.seatsort3d" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </li>
+      <li class="card" data-studio="Mee Mee Games" data-action="Google Play">
+        <a class="hunt-project-link" href="https://play.google.com/store/apps/details?id=com.meemeegames.paintballpuzzle" target="_blank" rel="noopener" aria-label="Paintball Puzzle · Google Play"><img src="assets/games/paintball-puzzle.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
+        <span class="tag">Mee Mee Games</span>
+        <h3>Paintball Puzzle</h3>
+        <p>Sort and merge colored paintballs to reveal a picture.</p>
+        <div class="links"><a href="https://play.google.com/store/apps/details?id=com.meemeegames.paintballpuzzle" target="_blank" rel="noopener">Google Play ↗</a></div>
+      </li>
+      <li class="card" data-studio="JustCrypto" data-action="Store Glide feature">
+        <a class="hunt-project-link" href="https://www.instagram.com/p/CYM3Yk4AdDt/" target="_blank" rel="noopener" aria-label="Shape Diving · Store Glide feature"><span class="hunt-initials" aria-hidden="true">SD</span></a>
+        <span class="tag">JustCrypto</span>
+        <h3>Shape Diving</h3>
+        <p>A JustCrypto prototype featured by Store Glide.</p>
+        <div class="links"><a href="https://www.instagram.com/p/CYM3Yk4AdDt/" target="_blank" rel="noopener">Store Glide feature ↗</a></div>
+      </li>
+      </ul>
+      <h3>My role on the Mee Mee Games prototypes</h3>
+      <ul class="role-box">
+      <li><b>Prototype</b>Worked on the first prototype within 20 days</li>
+      <li><b>Design</b>Level design, FTUE design and game balancing</li>
+      <li><b>Documentation</b>Provided the game design document (GDD)</li>
+      <li><b>Delivery</b>Managed the game and delivered it to the head of studios</li>
     </ul>
+    </details>
   </section>
 
   <section class="wrap section" id="ai-games" aria-labelledby="ai-games-title">
