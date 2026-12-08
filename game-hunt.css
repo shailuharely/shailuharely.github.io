@@ -11,7 +11,7 @@
 .hunt-orbit{
   position:relative;width:100%;height:clamp(290px,43vw,430px);overflow:hidden;
   background:radial-gradient(ellipse at 47% 48%,#292744 0%,#141521 70%);
-  cursor:grab;touch-action:pan-y;user-select:none
+  cursor:grab;touch-action:none;user-select:none
 }
 .hunt-orbit.is-dragging,.hunt-orbit.is-dragging .hunt-icon{cursor:grabbing}
 .hunt-globe{

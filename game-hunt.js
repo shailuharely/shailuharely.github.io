@@ -23,6 +23,7 @@
 
   let tiles = [], active = 0, yaw = -.28, pitch = .08, radius = 0, renderFrame = 0;
   let pointer = null, lastMouse = null, ignoreClick = false;
+  let glide = null;
   const goldenAngle = Math.PI * (3 - Math.sqrt(5));
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -53,8 +54,17 @@
     if (game.extraUrl) addLink(actions, game.extraUrl, game.extraLabel);
   }
 
-  function render() {
+  function render(now) {
     renderFrame = 0;
+    if (glide) {
+      const elapsed = Math.min(32, Math.max(0, now - glide.time));
+      const decay = Math.exp(-elapsed / 120);
+      rotate(glide.x * 120 * (1 - decay), glide.y * 120 * (1 - decay));
+      glide.x *= decay;
+      glide.y *= decay;
+      glide.time = now;
+      if (Math.hypot(glide.x, glide.y) < .00015) glide = null;
+    }
     const cy = Math.cos(yaw), sy = Math.sin(yaw);
     const cx = Math.cos(pitch), sx = Math.sin(pitch);
     for (const { button, x, y, z } of tiles) {
@@ -63,10 +73,11 @@
       const vertical = y * cx - depth * sx;
       const front = (y * sx + depth * cx + 1) / 2;
       const scale = .56 + front * .52;
-      button.style.transform = `translate(-50%,-50%) translate(${horizontal * radius}px,${vertical * radius}px) scale(${scale})`;
+      button.style.transform = `translate(-50%,-50%) translate3d(${horizontal * radius}px,${vertical * radius}px,0) scale(${scale})`;
       button.style.opacity = String(.38 + front * .62);
       button.style.zIndex = String(Math.round(front * 100));
     }
+    if (glide) queueRender();
   }
 
   function queueRender() {
@@ -74,6 +85,7 @@
   }
 
   function face(index) {
+    glide = null;
     select(index);
     const tile = tiles[active];
     yaw = -Math.atan2(tile.x, tile.z);
@@ -82,6 +94,7 @@
   }
 
   function load(mode) {
+    glide = null;
     const games = mode === 'ai' ? aiGames : studioGames;
     if (!games.length) return;
     modeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.huntMode === mode)));
@@ -110,7 +123,7 @@
       } else {
         button.textContent = game.name.split(' ').map(word => word[0]).slice(0, 2).join('');
       }
-      button.addEventListener('click', () => { if (!ignoreClick) select(index); });
+      button.addEventListener('click', event => { if (!ignoreClick || event.detail === 0) select(index); });
       fragment.append(button);
       return { button, game, x: Math.sin(angle) * ring, y, z: Math.cos(angle) * ring };
     });
@@ -122,27 +135,39 @@
     queueRender();
   }
 
+  function rotate(dx, dy) {
+    yaw = (yaw + dx) % (Math.PI * 2);
+    pitch = (pitch + dy) % (Math.PI * 2);
+  }
+
   function turn(dx, dy, sensitivity) {
-    yaw = (yaw + dx * sensitivity) % (Math.PI * 2);
-    pitch = Math.max(-1.4, Math.min(1.4, pitch + dy * sensitivity));
+    rotate(dx * sensitivity, dy * sensitivity);
     queueRender();
   }
 
   surface.addEventListener('pointerdown', event => {
     if (event.button !== 0 || pointer) return;
+    glide = null;
     ignoreClick = false;
-    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, dragging: false };
+    pointer = { id: event.pointerId, x: event.clientX, y: event.clientY, time: event.timeStamp, dragging: false, vx: 0, vy: 0 };
   });
   surface.addEventListener('pointermove', event => {
     if (pointer?.id === event.pointerId) {
       const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
       if (!pointer.dragging && Math.hypot(dx, dy) < 6) return;
-      if (!pointer.dragging) surface.setPointerCapture(event.pointerId);
+      if (!pointer.dragging) {
+        surface.setPointerCapture(event.pointerId);
+        surface.classList.add('is-dragging');
+      }
       pointer.dragging = ignoreClick = true;
-      surface.classList.add('is-dragging');
+      const sensitivity = .009;
+      const elapsed = Math.max(8, event.timeStamp - pointer.time);
+      pointer.vx = Math.max(-.014, Math.min(.014, dx * sensitivity / elapsed));
+      pointer.vy = Math.max(-.014, Math.min(.014, dy * sensitivity / elapsed));
       pointer.x = event.clientX;
       pointer.y = event.clientY;
-      turn(dx, dy, .009);
+      pointer.time = event.timeStamp;
+      turn(dx, dy, sensitivity);
     } else if (event.pointerType === 'mouse' && !event.buttons && !reducedMotion.matches) {
       if (lastMouse) turn(event.clientX - lastMouse.x, event.clientY - lastMouse.y, .004);
       lastMouse = { x: event.clientX, y: event.clientY };
@@ -150,9 +175,13 @@
   });
   function release(event) {
     if (pointer?.id !== event.pointerId) return;
+    if (event.type === 'pointerup' && event.pointerType === 'touch' &&
+        pointer.dragging && !reducedMotion.matches && event.timeStamp - pointer.time < 80) {
+      glide = { x: pointer.vx, y: pointer.vy, time: performance.now() };
+      queueRender();
+    }
     pointer = lastMouse = null;
     surface.classList.remove('is-dragging');
-    setTimeout(() => { ignoreClick = false; }, 0);
   }
   surface.addEventListener('pointerup', release);
   surface.addEventListener('pointercancel', release);

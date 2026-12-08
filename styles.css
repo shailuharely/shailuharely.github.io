@@ -449,3 +449,6 @@ dialog[open]{animation:zoomin .3s var(--ease)}
 }
 @keyframes game-return{0%,45%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.ai-game-link.just-played::after{opacity:1}}
+
+.about-story{display:grid;gap:.8rem;max-width:70ch;color:var(--muted);font-size:1.06rem}
+.about-story strong{color:var(--ink)}
