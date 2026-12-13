@@ -1,0 +1,85 @@
+.kitty-launch {
+  --kitty-ink: #e9faff;
+  --kitty-muted: #c0d5e5;
+  --kitty-accent: #abffe5;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  margin: 1.4rem 0 clamp(2.5rem, 6vw, 4.5rem);
+  padding: clamp(1rem, 4vw, 3rem);
+  border: 1px solid #507195;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at 79% 31%, #264f79 0%, transparent 58%), #142238;
+  color: var(--kitty-ink);
+  overflow: hidden;
+}
+.kitty-launch-story {position: relative; z-index: 1}
+.kitty-app-icon {width: clamp(58px, 8vw, 92px); height: auto; border-radius: 23%; box-shadow: 0 8px 20px #090e1f80}
+.kitty-launch-status {margin: .95rem 0 .55rem; font-size: .82rem; font-weight: 800; color: var(--kitty-accent)}
+.kitty-launch h3 {font-size: clamp(2.6rem, 6vw, 5.4rem); line-height: .95; letter-spacing: -.065em; margin: 0 0 .85rem}
+.kitty-launch-story > p:not(.kitty-launch-status) {max-width: 41ch; color: var(--kitty-muted); line-height: 1.55}
+.kitty-launch-story > .kitty-launch-hook {margin-bottom: .55rem; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 800}
+.kitty-launch-timeline {display: flex; flex-wrap: wrap; gap: .7rem 1.5rem; margin: 1.4rem 0}
+.kitty-launch-timeline div {padding-inline-start: .75rem; border-inline-start: 1px solid #5f829c}
+.kitty-launch-timeline dt {font-family: "Space Grotesk", sans-serif; font-size: clamp(1rem, 2.5vw, 1.45rem); font-weight: 700}
+.kitty-launch-timeline dt:first-child {line-height: 1.25}
+.kitty-launch-timeline dd {font-size: .77rem; color: var(--kitty-muted)}
+.kitty-launch-actions {display: flex; flex-wrap: wrap; gap: .75rem 1.05rem; align-items: center}
+.kitty-launch-actions a {color: var(--kitty-accent); font-weight: 800}
+.kitty-launch-actions .btn {background: var(--kitty-accent); color: #112637; box-shadow: 0 4px 0 #548c83}
+.kitty-phones {
+  position: relative;
+  width: min(100%, 460px);
+  max-width: 100%;
+  aspect-ratio: 3 / 4;
+  justify-self: center;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.kitty-phone {
+  position: absolute;
+  top: 13%;
+  width: 52%;
+  padding: 1.25%;
+  border: 1px solid #688091;
+  border-radius: 13% / 7%;
+  background: #0f1926;
+  box-shadow: 0 10px 18px #080d1fa3;
+  overflow: hidden;
+}
+.kitty-phone :is(img,video) {display: block; width: 100%; height: auto; border-radius: 10% / 5.6%}
+.kitty-phone video {aspect-ratio: 9 / 16; object-fit: contain; background: #0f1926}
+.kitty-play {position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: clamp(44px,6vw,64px); aspect-ratio: 1; border: 2px solid #e9faff; border-radius: 50%; background: #12213aeb; color: #e9faff; cursor: pointer; font-size: 1.2rem}
+.kitty-play span {display: inline-block; margin-inline-start: .15em}
+.kitty-phone-left {left: 4%; transform: rotate(-12deg)}
+.kitty-phone-right {right: 4%; transform: rotate(12deg)}
+.kitty-phone-front {z-index: 1; left: 22%; top: 9%; width: 56%}
+.ai-rail-header {display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; margin-bottom: .75rem}
+.ai-rail-header h3 {font-size: clamp(1.35rem,3.2vw,2rem); margin-bottom: .25rem}
+.ai-rail-header .sub {margin: 0}
+.ai-rail-controls {display: flex; gap: .4rem; flex: none}
+.ai-rail-controls button {width: 44px; height: 44px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; cursor: pointer; font-size: 1.2rem}
+.ai-rail-controls button[aria-disabled="true"] {opacity: .5; cursor: default}
+.games.ai-games-grid {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(205px,25vw,250px);
+  gap: .9rem;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: .2rem;
+  padding: .3rem .2rem 1rem;
+}
+.games.ai-games-grid .card {display: flex; min-width: 0; scroll-snap-align: start; padding: .65rem}
+.ai-games-grid .ai-game-link {justify-content: flex-start; gap: .55rem; padding: .35rem}
+.ai-demo-identity {display: flex; align-items: center; gap: .5rem; align-self: stretch; color: var(--ink); min-height: 2.6rem}
+.ai-demo-title {font: 700 1rem "Space Grotesk",sans-serif}
+.ai-games-grid .ai-game-link .ai-demo-icon {width: 36px; border-radius: 8px}
+.ai-demo-phone {width: min(100%,150px); display: block; padding: 4px; border: 1px solid #707b94; border-radius: 16px; background: #111624}
+.ai-games-grid .ai-game-link .ai-demo-phone img {width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 11px}
+.ai-games-grid .ai-game-description {min-height: 3.4em}
+@media (max-width: 690px) {
+  .kitty-launch {grid-template-columns: 1fr}
+  .kitty-phones {width: min(100%, 355px); margin-top: .75rem}
+}

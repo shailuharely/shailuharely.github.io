@@ -19,6 +19,8 @@
   <script>document.documentElement.classList.add('js')</script>
   <script src="main.js?v=13" defer></script>
   <script src="game-hunt.js?v=2" defer></script>
+  <link rel="stylesheet" href="kitty-launch.css?v=2">
+  <script defer src="kitty-launch.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -251,46 +253,86 @@
 
   <section class="wrap section" id="ai-games" aria-labelledby="ai-games-title">
     <h2 id="ai-games-title">AI Games</h2>
-    <p class="sub">I built these AI games in one day. Play five levels of each in your browser.</p>
-    <ul class="games ai-games-grid">
+    <article class="kitty-launch" aria-labelledby="kitty-launch-title">
+      <div class="kitty-launch-story">
+        <img class="kitty-app-icon" src="assets/kitty-balance-sort/icon.png" alt="" width="512" height="512" loading="lazy" decoding="async">
+        <p class="kitty-launch-status">Released on Google Play</p>
+        <h3 id="kitty-launch-title">Kitty<br>Balance Sort</h3>
+        <p class="kitty-launch-hook">Sort cats into matching trays without tipping the boat.</p>
+        <p>I developed the concept in one day and spent the next three building and launching the game. I also created the app icon, store screenshots, and five CPI test videos.</p>
+        <dl class="kitty-launch-timeline" aria-label="Launch timeline">
+          <div><dt>4 days</dt><dd>Idea to launch</dd></div>
+          <div><dt>Day 1</dt><dd>Concept</dd></div>
+          <div><dt>Days 2–4</dt><dd>Build and release</dd></div>
+        </dl>
+        <div class="kitty-launch-actions">
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.meemeegames.kittybalancesort" target="_blank" rel="noopener noreferrer">View on Google Play <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="kitty-phones" role="group" aria-label="Kitty Balance Sort gameplay previews">
+        <div class="kitty-phone kitty-phone-left"><img src="assets/kitty-balance-sort/01_heart.jpg" alt="Cat sorting puzzle on a heart-themed boat" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="kitty-phone kitty-phone-right"><img src="assets/kitty-balance-sort/06_ice.jpg" alt="Kitty Balance Sort level with ice obstacles" width="720" height="1280" loading="lazy" decoding="async"></div>
+        <div class="kitty-phone kitty-phone-front">
+          <video aria-label="Watch Kitty Balance Sort gameplay" controls playsinline preload="none" poster="assets/kitty-balance-sort/02_rainbow.jpg" src="assets/kitty-balance-sort/01.mp4"></video>
+          <button class="kitty-play" type="button" aria-label="Play Kitty Balance Sort video" hidden><span aria-hidden="true">▶</span></button>
+        </div>
+      </div>
+    </article>
+    <div class="ai-rail-header">
+      <div>
+        <h3 id="ai-prototype-title">Playable prototypes</h3>
+        <p class="sub">One-day AI game prototypes. Play five levels of each in your browser.</p>
+      </div>
+      <div class="ai-rail-controls" role="group" aria-label="Scroll the prototype gallery">
+        <button type="button" data-rail-direction="-1" aria-controls="ai-game-carousel" aria-label="Previous games" aria-disabled="true">←</button>
+        <button type="button" data-rail-direction="1" aria-controls="ai-game-carousel" aria-label="Next games">→</button>
+      </div>
+    </div>
+    <ul class="games ai-games-grid" id="ai-game-carousel" aria-labelledby="ai-prototype-title" tabindex="0">
       <li class="card">
         <a class="ai-game-link" href="ai-games/roll-n-dye/index.html" aria-label="Play five levels of Roll ’n’ Dye" title="Roll ’n’ Dye" aria-describedby="roll-n-dye-description">
-          <img src="assets/ai-games/roll-n-dye.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/roll-n-dye.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Roll ’n’ Dye</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/roll-n-dye-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="roll-n-dye-description">Roll a ball across the cube to paint its faces and uncover treasure.</span>
           <span class="btn small">Play demo</span>
         </a>
       </li>
       <li class="card">
         <a class="ai-game-link" href="ai-games/cat-balance/index.html" aria-label="Play five levels of Cat Balance" title="Cat Balance" aria-describedby="cat-balance-description">
-          <img src="assets/ai-games/cat-balance.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/cat-balance.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Cat Balance</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/cat-balance-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="cat-balance-description">Rescue cats from a rocking boat without tipping it.</span>
           <span class="btn small">Play demo</span>
         </a>
       </li>
       <li class="card">
         <a class="ai-game-link" href="ai-games/grill-stack-sort/index.html" aria-label="Play five levels of Grill Stack Sort" title="Grill Stack Sort" aria-describedby="grill-stack-sort-description">
-          <img src="assets/ai-games/grill-stack-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/grill-stack-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Grill Stack Sort</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/grill-stack-sort-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="grill-stack-sort-description">Sort ingredients onto matching skewers to fill food orders.</span>
           <span class="btn small">Play demo</span>
         </a>
       </li>
       <li class="card">
         <a class="ai-game-link" href="ai-games/cube-cannon/index.html" aria-label="Play five levels of Cube Cannon" title="Cube Cannon" aria-describedby="cube-cannon-description">
-          <img src="assets/ai-games/cube-cannon.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/cube-cannon.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Cube Cannon</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/cube-cannon-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="cube-cannon-description">Pilot a flying cannon and demolish voxel structures before time runs out.</span>
           <span class="btn small">Play demo</span>
         </a>
       </li>
       <li class="card">
         <a class="ai-game-link" href="ai-games/ocean-sort/index.html" aria-label="Play five levels of Ocean Sort" title="Ocean Sort" aria-describedby="ocean-sort-description">
-          <img src="assets/ai-games/ocean-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/ocean-sort.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Ocean Sort</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/ocean-sort-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="ocean-sort-description">Hatch schools of fish to clear matching cubes from a colorful reef.</span>
           <span class="btn small">Play demo</span>
         </a>
       </li>
       <li class="card">
         <a class="ai-game-link" href="ai-games/cat-sort-parade/index.html" aria-label="Play five levels of Cat Sort Parade" title="Cat Sort Parade" aria-describedby="cat-sort-parade-description">
-          <img src="assets/ai-games/cat-sort-parade.webp" alt="" width="384" height="384" loading="lazy" decoding="async">
+          <span class="ai-demo-identity"><img class="ai-demo-icon" src="assets/ai-games/cat-sort-parade.webp" alt="" width="384" height="384" loading="lazy" decoding="async"><span class="ai-demo-title" aria-hidden="true">Cat Sort Parade</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/cat-sort-parade-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="cat-sort-parade-description">Send cats to matching boxes before the waiting slots fill up.</span>
           <span class="btn small">Play demo</span>
         </a>
