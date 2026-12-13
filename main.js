@@ -82,7 +82,7 @@ const revealer = new IntersectionObserver(entries => entries.forEach(e => {
   };
   requestAnimationFrame(step);
 }), { threshold: 0.05 });
-document.querySelectorAll('.stats>div, .logos, main h2, .feature, .role-box li, .games .card, .bento .card, .timeline li, .quote, .contact, .challenge, .case figure, .grad figure')
+document.querySelectorAll('.stats>div, .logos, main h2, .feature, .role-box li, .games .card, .bento .card, .toolkit-item, .timeline li, .quote, .contact, .challenge, .case figure, .grad figure')
   .forEach((el, i) => {
     el.classList.add('reveal');
     el.style.transitionDelay = (i % 4) * 40 + 'ms';

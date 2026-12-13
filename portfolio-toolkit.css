@@ -1,0 +1,49 @@
+#about.toolkit::after {content: none}
+.toolkit {
+  --toolkit-rule: #333f53;
+  --toolkit-accent: #a9e3dc;
+  --toolkit-copy: #bfc8da;
+}
+.toolkit > h2 {margin-bottom: 1.25rem}
+.toolkit #toolkit-title .tiles {display: none}
+.toolkit-panel {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+  border: 1px solid var(--toolkit-rule);
+  border-radius: 18px;
+  overflow: clip;
+  background: #141a29;
+  box-shadow: 0 14px 34px #080b1480;
+}
+.toolkit-skills,.toolkit-tools {padding: clamp(1rem,3vw,2rem)}
+.toolkit-tools {background: #192234; border-inline-start: 1px solid var(--toolkit-rule)}
+.toolkit-panel h3 {font-size: clamp(1.13rem,2.35vw,1.55rem); margin: 0 0 .8rem}
+.toolkit-item {position: relative; padding: .85rem 0; border-top: 1px solid var(--toolkit-rule)}
+.toolkit-item:last-child {padding-bottom: 0}
+.toolkit-item::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 2.25rem;
+  height: 1px;
+  background: var(--toolkit-accent);
+  opacity: .65;
+  transform-origin: left;
+}
+.js .toolkit-item.reveal:not(.in)::before {transform: scaleX(0)}
+.toolkit-item.in::before {transition: transform .42s var(--ease),opacity .18s ease}
+.toolkit-item:hover::before {transform: scaleX(1.65); opacity: 1}
+.toolkit-item dt,.toolkit-item h4 {font-size: .95rem; font-weight: 800; line-height: 1.3; margin-bottom: .3rem}
+.toolkit-item dd {color: var(--toolkit-copy); font-size: .89rem; line-height: 1.45; max-width: 52ch}
+.toolkit-tools h4 {color: var(--toolkit-accent)}
+.toolkit-tools ul {list-style: none; display: flex; flex-wrap: wrap; gap: .28rem .9rem; color: var(--toolkit-copy); font-size: .88rem}
+.toolkit-tools li {white-space: nowrap}
+@media (max-width: 650px) {
+  .toolkit-panel {grid-template-columns: minmax(0,1fr)}
+  .toolkit-tools {border-inline-start: 0; border-top: 1px solid var(--toolkit-rule)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .toolkit-item.in::before {transition: none}
+  .toolkit-item:hover::before,.js .toolkit-item.reveal:not(.in)::before {transform: none}
+}
