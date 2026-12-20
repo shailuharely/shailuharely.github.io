@@ -159,16 +159,18 @@ footer{padding:3rem 0 2rem;text-align:center;color:var(--muted);font-size:.85rem
 
 /* Case study */
 .case{max-width:920px;padding-top:2.5rem}
+.case-back{margin-bottom:1rem}
+.case-back a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}
 .case h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-top:1rem}
 .case h2{margin-top:3rem}
-.case h3{color:var(--depth);margin-top:1.25rem}
 .case .role{margin-top:.75rem}
 .case .stats+.sub{margin-top:1.5rem}
 .case figure{margin-top:1.5rem}
 .case figure img{border-radius:16px;border:2px solid var(--edge);width:100%}
 .case figcaption{color:var(--muted);font-size:.85rem;margin-top:.4rem}
 .challenge{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:1.75rem;margin-top:2rem}
-.case .challenge h2{margin-top:0;font-size:1.5rem}
+.case .challenge h3{font-size:1.5rem}
+.case .challenge h4{color:var(--depth);margin:1.25rem 0 .5rem;font:700 1.2rem/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
 .challenge p:not(.eyebrow){color:var(--muted)}
 .challenge p.result{color:var(--ink);background:var(--lav);border-left:5px solid var(--primary);border-radius:0 12px 12px 0;padding:.8rem 1rem}
 .list{margin:1rem 0 1rem 1.25rem;color:var(--muted)}

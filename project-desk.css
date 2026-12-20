@@ -7,7 +7,6 @@
 .desk-intro,.desk-work {
   position: relative;
   isolation: isolate;
-  min-height: clamp(360px,38vw,448px);
   border: 1px solid var(--edge);
   border-radius: 22px;
   overflow: hidden;
@@ -17,11 +16,11 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding: clamp(1rem,2.6vw,1.85rem);
+  padding: clamp(1rem,2vw,1.4rem);
   background: #29233e;
 }
 .desk-intro .eyebrow {
-  margin: 0 0 .65rem;
+  margin: 0 0 .45rem;
   color: #cabaff;
   font-family: ui-monospace, monospace;
 }
@@ -34,20 +33,20 @@
 .desk-intro .lead {
   position: relative;
   max-width: 44ch;
-  margin: .85rem 0 0;
+  margin: .65rem 0 0;
   color: #d8d3ea;
   font-size: clamp(.88rem,1.35vw,1rem);
 }
 .desk-intro .actions {
   gap: .5rem .8rem;
-  margin-top: 1rem;
+  margin-top: .85rem;
 }
 .desk-intro .desk-stage {
   flex: none;
-  width: clamp(78px,8vw,104px);
+  width: clamp(72px,6.8vw,88px);
   height: auto;
   aspect-ratio: 1;
-  margin: 0 0 1.05rem;
+  margin: 0 0 .75rem;
   overflow: hidden;
   border-radius: 50%;
   background: #8e70f0;
@@ -61,14 +60,12 @@
 .desk-work-link {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
   grid-template-areas: "eyebrow eyebrow" "title art" "meta meta";
-  gap: .7rem;
-  align-content: space-between;
+  gap: clamp(.65rem,1.4vw,1rem);
+  align-content: center;
   height: 100%;
-  min-height: inherit;
-  padding: clamp(1rem,2.6vw,1.85rem);
+  padding: clamp(1rem,2vw,1.4rem);
   color: var(--ink);
   text-decoration: none;
 }
@@ -80,7 +77,7 @@
   width: fit-content;
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2rem,5.1vw,5.5rem);
+  font-size: clamp(2rem,4.6vw,4.75rem);
   line-height: .83;
   letter-spacing: -.095em;
   text-shadow: 0 2px 24px #0d0e20aa;
@@ -143,8 +140,6 @@
 .desk-new-grid b {font-size:.72rem;color:var(--depth)}
 @media(max-width:720px){
   .project-desk{grid-template-columns:1fr}
-  .desk-intro{min-height:0}
-  .desk-work{min-height:320px}
   .desk-new-grid{grid-template-columns:1fr}
   .desk-new-grid img{height:90px}
 }
