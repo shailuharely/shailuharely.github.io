@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="kitty-launch.css?v=2">
   <script defer src="kitty-launch.js?v=2"></script>
   <link rel="stylesheet" href="portfolio-toolkit.css?v=1">
+  <link rel="stylesheet" href="project-desk.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,30 +39,55 @@
 </header>
 
 <main id="main">
-  <section class="hero wrap" id="top">
-    <div class="hero-copy">
-      <p class="eyebrow">Namaste, my name is</p>
-      <h1>C Hema&shy;sailesh</h1>
-      <p class="role">Game Designer <span>/</span> Level &amp; Feature Design</p>
-      <p class="lead">I've spent the last 4+ years designing mobile games, including Category Sort, a hybrid casual puzzle game with 1M+ downloads.</p>
+  <div class="wrap project-desk" id="top">
+    <section class="desk-intro hero-copy" aria-labelledby="desk-name">
+      <p class="eyebrow">Mobile game designer</p>
+      <h1 id="desk-name">C Hemasailesh</h1>
+      <p class="lead">I design levels, features, and playable prototypes for mobile puzzle games.</p>
       <div class="actions">
-        <a class="btn" href="#work">View my work</a>
-        <a class="btn alt" href="assets/C-Hemasailesh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+        <a class="btn small" href="#work">View my work</a>
+        <a class="btn alt small" href="assets/C-Hemasailesh-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
       </div>
-    </div>
-    <div class="stage" id="stage">
-      <div class="blob" aria-hidden="true"></div>
-      <div class="hero-portrait" role="img" aria-label="Caricature of C Hemasailesh"></div>
-      <span class="thought-spark" aria-hidden="true">✦</span>
-      <div class="thought-games" role="group" aria-label="Play my AI games">
-        <a class="thought-game" href="ai-games/roll-n-dye/index.html" aria-label="Play Roll ’n’ Dye"><img src="assets/ai-games/roll-n-dye.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Roll ’n’ Dye</span></a>
-        <a class="thought-game" href="ai-games/cat-balance/index.html" aria-label="Play Cat Balance"><img src="assets/ai-games/cat-balance.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Cat Balance</span></a>
-        <a class="thought-game" href="ai-games/grill-stack-sort/index.html" aria-label="Play Grill Stack Sort"><img src="assets/ai-games/grill-stack-sort.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Grill Stack Sort</span></a>
-        <a class="thought-game" href="ai-games/cube-cannon/index.html" aria-label="Play Cube Cannon"><img src="assets/ai-games/cube-cannon.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Cube Cannon</span></a>
-        <a class="thought-game" href="ai-games/ocean-sort/index.html" aria-label="Play Ocean Sort"><img src="assets/ai-games/ocean-sort.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Ocean Sort</span></a>
-        <a class="thought-game" href="ai-games/cat-sort-parade/index.html" aria-label="Play Cat Sort Parade"><img src="assets/ai-games/cat-sort-parade.webp" alt="" width="384" height="384"><span class="thought-name" aria-hidden="true">Cat Sort Parade</span></a>
+      <div class="stage desk-stage" id="stage">
+        <div class="hero-portrait" role="img" aria-label="Illustrated portrait of C Hemasailesh"></div>
       </div>
+    </section>
+    <section class="desk-work" id="work" aria-labelledby="desk-project">
+      <a class="desk-work-link" href="category-sort.html">
+        <p class="eyebrow">Amgo Games · Level &amp; feature design</p>
+        <h2 id="desk-project">Category<br>Sort</h2>
+        <div class="desk-work-art"><img src="assets/category-sort-icon.jpg" alt="" width="665" height="330" decoding="async"></div>
+        <div class="desk-work-meta">
+          <span><strong>1M+</strong> downloads</span>
+          <span><strong>40%</strong> D1 retention</span>
+          <span>View my contributions ↗</span>
+        </div>
+      </a>
+    </section>
+  </div>
+
+  <section class="wrap desk-new" aria-labelledby="desk-new-title">
+    <div class="desk-new-header">
+      <div>
+        <h2 id="desk-new-title">Latest AI Games</h2>
+        <p class="desk-new-sub">Playable prototypes I built in a day using AI.</p>
+      </div>
+      <a href="#ai-games">All nine prototypes ↗</a>
     </div>
+    <ul class="desk-new-grid">
+      <li><a href="ai-games/screw-collect/index.html">
+        <img src="assets/ai-games/screw-collect-gameplay.jpg" alt="" width="450" height="800" decoding="async">
+        <span><strong>Screw Collect</strong><small>Tap boxes to collect screws by color and clear the 3D puzzle.</small><b>Play 2 levels ↗</b></span>
+      </a></li>
+      <li><a href="ai-games/astro-sort/index.html">
+        <img src="assets/ai-games/astro-sort-gameplay.jpg" alt="" width="450" height="800" decoding="async">
+        <span><strong>Astro Sort</strong><small>Launch saucers so their crews can mine blocks of the same color.</small><b>Play 5 levels ↗</b></span>
+      </a></li>
+      <li><a href="ai-games/spool-sort/index.html">
+        <img src="assets/ai-games/spool-sort-gameplay.jpg" alt="" width="450" height="800" decoding="async">
+        <span><strong>Spool Sort</strong><small>Send spools onto the belt to wind matching yarn and clear the board.</small><b>Play 5 levels ↗</b></span>
+      </a></li>
+    </ul>
   </section>
 
   <section class="wrap stats" aria-label="Career highlights">
@@ -76,25 +102,6 @@
     <img src="assets/logo-superhead.png" alt="SuperHead Studios">
     <img src="assets/logo-booboo.png" alt="BooBoo Games">
     <img src="assets/logo-crazylabs.png" alt="CrazyLabs">
-  </section>
-
-  <section class="wrap section" id="work">
-    <p class="eyebrow">Featured case study</p>
-    <h2>The big win</h2>
-    <a class="feature" href="category-sort.html">
-      <div>
-        <span class="tag">Level &amp; Feature Design</span>
-        <h3>Category Sort — Amgo Games</h3>
-        <p>Contributed to level and feature design for a 1M+ download hybrid casual puzzle game.</p>
-        <ul class="chips">
-          <li>40% D1 retention</li>
-          <li>700+ levels</li>
-          <li>$4K–$5K avg. daily revenue</li>
-        </ul>
-        <span class="btn lime">Read the case study →</span>
-      </div>
-      <img src="assets/category-sort-icon.jpg" alt="Category Sort game icon with Animals and Wizards cards, by Lion Studios" width="665" height="330">
-    </a>
   </section>
 
   <section class="wrap section" id="about-me" aria-labelledby="about-me-title">
@@ -136,7 +143,7 @@
     <div class="ai-rail-header">
       <div>
         <h3 id="ai-prototype-title">Playable prototypes</h3>
-        <p class="sub">One-day AI game prototypes. Play five levels of each in your browser.</p>
+        <p class="sub">Play my AI game prototypes in your browser. Swipe to see all nine games.</p>
       </div>
       <div class="ai-rail-controls" role="group" aria-label="Scroll the prototype gallery">
         <button type="button" data-rail-direction="-1" aria-controls="ai-game-carousel" aria-label="Previous games" aria-disabled="true">←</button>
@@ -190,6 +197,30 @@
           <span class="ai-demo-phone"><img src="assets/ai-games/cat-sort-parade-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
           <span class="ai-game-description" id="cat-sort-parade-description">Send cats to matching boxes before the waiting slots fill up.</span>
           <span class="btn small">Play demo</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/screw-collect/index.html" title="Screw Collect" aria-label="Play Screw Collect" aria-describedby="screw-collect-description">
+          <span class="ai-demo-identity"><span class="ai-demo-title">Screw Collect</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/screw-collect-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
+          <span class="ai-game-description" id="screw-collect-description">Tap boxes to collect screws by color and clear the 3D puzzle.</span>
+          <span class="btn small">Play 2 levels</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/astro-sort/index.html" title="Astro Sort" aria-label="Play Astro Sort" aria-describedby="astro-sort-description">
+          <span class="ai-demo-identity"><span class="ai-demo-title">Astro Sort</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/astro-sort-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
+          <span class="ai-game-description" id="astro-sort-description">Launch saucers so their crews can mine blocks of the same color.</span>
+          <span class="btn small">Play 5 levels</span>
+        </a>
+      </li>
+      <li class="card">
+        <a class="ai-game-link" href="ai-games/spool-sort/index.html" title="Spool Sort" aria-label="Play Spool Sort" aria-describedby="spool-sort-description">
+          <span class="ai-demo-identity"><span class="ai-demo-title">Spool Sort</span></span>
+          <span class="ai-demo-phone"><img src="assets/ai-games/spool-sort-gameplay.jpg" alt="" width="450" height="800" loading="lazy" decoding="async"></span>
+          <span class="ai-game-description" id="spool-sort-description">Send spools onto the belt to wind matching yarn and clear the board.</span>
+          <span class="btn small">Play 5 levels</span>
         </a>
       </li>
     </ul>

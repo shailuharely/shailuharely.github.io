@@ -1,0 +1,142 @@
+{
+  "name": "Sculpted Sand Peach",
+  "exposure": 1.08,
+  "hemi": {
+    "sky": "#FFF4E8",
+    "ground": "#F5CDAE",
+    "intensity": 0.85
+  },
+  "key": {
+    "color": "#FFF3DE",
+    "intensity": 1.65,
+    "x": -0.7,
+    "y": 1.0,
+    "z": 1.4
+  },
+  "fill": {
+    "color": "#FFF2E4",
+    "intensity": 0.42
+  },
+  "rim": {
+    "color": "#FFE9D1",
+    "intensity": 0.55
+  },
+  "envIntensity": 0.33,
+  "toy": {
+    "roughness": 0.43,
+    "clearcoat": 0.25
+  },
+  "cube": {
+    "roughness": 0.8,
+    "bump": 0.9,
+    "lift": 0.24
+  },
+  "panel": "#FFE4C9",
+  "socket": "#FFCD8A",
+  "holeRim": "#FFF2DB",
+  "holeInside": "#8C634A",
+  "shadow": "#A56238",
+  "hudFilter": "none",
+  "colors": {
+    "red": "#FF3D41",
+    "blue": "#0786FB",
+    "green": "#55C805",
+    "orange": "#FD970D",
+    "purple": "#9B45E8",
+    "yellow": "#FFCE14"
+  },
+  "blocks": {
+    "red": {
+      "front": "#F83239",
+      "side": "#DE1C23",
+      "top": "#F53C3A",
+      "crest": "#FF6663",
+      "trough": "#D60B10",
+      "cross": "#7B0005",
+      "lip": "#FF4745"
+    },
+    "blue": {
+      "front": "#0786FB",
+      "side": "#0262D0",
+      "top": "#3DB4FD",
+      "crest": "#77D7FD",
+      "trough": "#0057D0",
+      "cross": "#031F6C",
+      "lip": "#29A5FF"
+    },
+    "green": {
+      "front": "#55C805",
+      "side": "#4AA602",
+      "top": "#7EE239",
+      "crest": "#91F242",
+      "trough": "#3E9405",
+      "cross": "#114300",
+      "lip": "#75E028"
+    },
+    "orange": {
+      "front": "#FD970D",
+      "side": "#F08408",
+      "top": "#FEA922",
+      "crest": "#FFD05F",
+      "trough": "#E16F02",
+      "cross": "#842900",
+      "lip": "#FFB62B"
+    },
+    "purple": {
+      "front": "#9B45E8",
+      "side": "#8130CC",
+      "top": "#B168F2",
+      "crest": "#D09BFF",
+      "trough": "#6F24B8",
+      "cross": "#35086B",
+      "lip": "#B874FF"
+    },
+    "yellow": {
+      "front": "#FFCE14",
+      "side": "#EDB205",
+      "top": "#FFDD3D",
+      "crest": "#FFEC85",
+      "trough": "#DC9A00",
+      "cross": "#8A5A00",
+      "lip": "#FFE04A"
+    }
+  },
+  "boxes": {
+    "red": {
+      "top": "#FF2C34",
+      "dark": "#AF0107",
+      "lit": "#F8928C",
+      "wall": "#B8040A"
+    },
+    "blue": {
+      "top": "#0598FF",
+      "dark": "#0242BC",
+      "lit": "#85D4FE",
+      "wall": "#0352BE"
+    },
+    "green": {
+      "top": "#45E514",
+      "dark": "#067C02",
+      "lit": "#A5FD86",
+      "wall": "#128A04"
+    },
+    "orange": {
+      "top": "#FC9A12",
+      "dark": "#C04500",
+      "lit": "#FECD75",
+      "wall": "#C95A04"
+    },
+    "purple": {
+      "top": "#A44CF2",
+      "dark": "#551397",
+      "lit": "#D9A8FF",
+      "wall": "#60209F"
+    },
+    "yellow": {
+      "top": "#FFD21E",
+      "dark": "#B57A00",
+      "lit": "#FFF09A",
+      "wall": "#C28A04"
+    }
+  }
+}

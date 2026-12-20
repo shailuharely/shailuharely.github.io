@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<link rel="icon" href="data:,"><title>Thread Coil Sort</title>
+<style>
+@font-face{font-family:Baloo;src:url(art/Baloo.ttf)}
+html,body{margin:0;height:100%;overflow:hidden;background:#555877;touch-action:manipulation}
+#stage{position:absolute;width:941px;height:1672px;transform-origin:0 0;font-family:Baloo,system-ui,sans-serif;color:#fff;user-select:none}
+canvas{position:absolute;left:0;top:0;width:941px;height:1672px}
+.abs{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0}
+button:focus-visible{outline:5px solid #ffd54a}
+.pill{background:#2668e0;border:6px solid #123a8f;border-radius:26px;font-size:44px;box-shadow:inset 0 4px 0 #7fb4ff,0 5px 0 #0003}
+#count{background:#2668e0;border:6px solid #123a8f;border-radius:18px;font-size:46px;box-shadow:inset 0 4px 0 #7fb4ff}
+.art{background:center/100% 100% no-repeat}
+#level{background-image:url(art/ui/level.png);font-size:50px;-webkit-text-stroke:9px #123a8f;paint-order:stroke fill}
+#settings{background-color:transparent;background-image:url(art/ui/gear.png)}
+#bar{background-image:url(art/ui/bar.png);pointer-events:none}
+.num{font-size:42px;pointer-events:none;transform:translate(-50%,-50%);text-shadow:0 0 6px #000,2px 3px 0 #0008}
+.num[hidden]{display:none}
+.lane{background:none}
+.booster{border-radius:50%;background:radial-gradient(circle at 35% 28%,#5c9bff,#2668e0 55%,#1a4fc0);border:6px solid #123a8f;box-shadow:inset 0 5px 0 #7fb4ff,0 6px 0 #0004}
+.booster::after{content:'';position:absolute;left:18px;top:16px;width:76px;height:76px;background:url(art/ui/lock.png) center/100% no-repeat;filter:drop-shadow(0 5px 4px #0007)}
+.booster small{position:absolute;top:122px;font-size:28px;white-space:nowrap}
+#modal{inset:0;background:#160c2ecc;flex-direction:column;gap:28px}
+#modal[hidden]{display:none}
+#modal h1{font-size:80px;margin:0}
+#modal button{width:420px;height:110px;font-size:46px}
+#modal .row{display:flex;gap:16px}
+#modal .row button{width:100px;height:100px}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three-spool/build/three.module.js","three/addons/":"../vendor/three-spool/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="../portfolio-return.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="view"></canvas>
+  <div class="abs art" style="left:336px;top:92px;width:270px;height:104px" id="level"></div>
+  <button class="abs art" style="left:778px;top:94px;width:100px;height:100px" id="settings" aria-label="Settings"></button>
+  <div class="abs" id="count" style="left:402px;top:962px;width:136px;height:82px"></div>
+  <div id="numbers" aria-live="polite"></div>
+  <div id="lanes"></div>
+  <div class="abs art" id="bar" style="left:0;top:1520px;width:941px;height:152px"></div>
+  <div id="boosters"></div>
+  <div class="abs" id="modal" hidden></div>
+</div>
+<script type="module" src="main.js"></script>
+  <a id="portfolio-return" href="../../?played=spool-sort#ai-games"><span aria-hidden="true">←</span> Back to portfolio</a>
+</body>
+</html>
+

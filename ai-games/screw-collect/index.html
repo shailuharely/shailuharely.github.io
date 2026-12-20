@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Screw Collect HTML</title>
+<meta name="claude:search" content="A 3D screw sorting puzzle. Turn a cube of coloured blocks, tap six-hole boxes to collect matching screws, and watch the sand drain into a hole, then pour back out as a picture.">
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#f3e2c2;font:700 16px system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center}
+  #stage{position:relative;width:min(100vw,56.25vh);aspect-ratio:9/16;background:url(art/bg.png) center/100% 100% #f6e6c8;overflow:hidden;container-type:size}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
+  .hud{position:absolute;pointer-events:none}
+  .hud img{display:block;width:100%}
+  .hud span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:4.8cqw;text-shadow:0 .4cqw 0 #0006}
+  /* first-level tutorial: one line, and a hand tapping the first box to take */
+  #ftue{position:absolute;inset:0;pointer-events:none}
+  #ftue p{position:absolute;left:0;right:0;top:44.5%;margin:0;text-align:center;color:#7a3fd0;font-size:5.2cqw;text-shadow:0 .5cqw 0 #fff}
+  #ftue img{position:absolute;left:19.5%;top:70.2%;width:19%;transform-origin:0 0;animation:tap .9s ease-in-out infinite}
+  @keyframes tap{0%,100%{transform:translate(2.5cqw,2.5cqw)}55%{transform:translate(0,0) scale(.9)}}
+  #end{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4cqh;color:#fff;font-size:9cqw;text-shadow:0 .8cqw 0 #0007}
+  #end.lose{background:#2a165088}
+  #end.win{justify-content:space-between;padding:9cqh 0 16cqh;box-sizing:border-box}
+  #end.win #msg{color:#9a5a30;text-shadow:0 .7cqw 0 #fff}
+  button{border:0;border-radius:99px;font:inherit;color:#fff;cursor:pointer}
+  #go{font-size:6.5cqw;width:62cqw;aspect-ratio:720/220;padding:0 0 1.2cqw;background:url(art/v9/button.png) center/100% 100% no-repeat;text-shadow:0 .5cqw 0 #0007}
+  /* level arrows either side of the title; above the end panel so they always work */
+  .nav{position:absolute;z-index:1;width:7.4cqw;height:7.4cqw;padding:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(#a45cf0,#4f1fb0);box-shadow:0 0 0 .45cqw #c9a6ff,0 .9cqw 1cqw #0004}
+  .nav svg{width:55%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+  .nav:disabled{opacity:.4;cursor:default}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three/build/three.module.js","three/addons/":"../vendor/three/examples/jsm/"}}</script>
+  <link rel="stylesheet" href="../portfolio-return.css">
+</head>
+<body>
+<div id="stage">
+  <div id="hud"></div>
+  <div id="ftue"><p>Tap a front box to collect its screws!</p><img src="art/v9/hand.png" alt=""></div>
+  <div id="end" role="alert"><div id="msg"></div><button id="go"></button></div>
+</div>
+<script type="module" src="main.js"></script>
+  <a id="portfolio-return" href="../../?played=screw-collect#ai-games"><span aria-hidden="true">←</span> Back to portfolio</a>
+</body>
+</html>
