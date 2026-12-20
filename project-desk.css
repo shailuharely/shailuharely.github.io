@@ -13,6 +13,7 @@
   overflow: hidden;
 }
 .desk-intro {
+  min-height: clamp(410px,41vw,500px);
   padding: clamp(1rem,2.6vw,1.85rem);
   background: radial-gradient(ellipse at 78% 84%,#604cbe 0%,#302653 44%,transparent 70%),#1b2034;
 }
@@ -55,7 +56,9 @@
 .desk-work-link {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr);
   grid-template-rows: auto 1fr auto;
+  grid-template-areas: "eyebrow eyebrow" "title art" "meta meta";
   gap: .7rem;
   align-content: space-between;
   height: 100%;
@@ -65,44 +68,34 @@
   text-decoration: none;
 }
 .desk-work-link:focus-visible {outline-offset:-5px}
-.desk-work-link > .eyebrow {position: relative; z-index: 2}
+.desk-work-link > .eyebrow {grid-area: eyebrow}
 .desk-work-link > h2 {
-  position: relative;
-  z-index: 1;
+  grid-area: title;
   align-self: center;
   width: fit-content;
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(3rem,6.3vw,6.8rem);
+  font-size: clamp(2rem,5.1vw,5.5rem);
   line-height: .83;
   letter-spacing: -.095em;
   text-shadow: 0 2px 24px #0d0e20aa;
 }
 .desk-work-link h2 .tiles {display:none}
 .desk-work-art {
-  position: absolute;
-  top: 19%;
-  right: -9%;
-  width: 75%;
-  height: 61%;
+  grid-area: art;
+  align-self: center;
+  width: 100%;
+  aspect-ratio: 665 / 330;
   border: 1px solid #bb745f;
   border-radius: 12px;
   overflow: hidden;
-  transform: rotate(9deg);
-  box-shadow: 0 16px 39px #0d1021aa;
-  transition: transform .25s ease;
+  box-shadow: 0 12px 28px #0d10218a;
+  transition: border-color .2s ease;
 }
-.desk-work-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg,#251925aa,transparent 58%);
-}
-.desk-work-art img {width: 100%;height: 100%;object-fit: cover;object-position: 55% 50%}
-.desk-work-link:hover .desk-work-art,.desk-work-link:focus-visible .desk-work-art {transform: rotate(5deg) scale(1.015)}
+.desk-work-art img {width: 100%;height: 100%;object-fit: contain}
+.desk-work-link:hover .desk-work-art,.desk-work-link:focus-visible .desk-work-art {border-color:#e3a48f}
 .desk-work-meta {
-  position: relative;
-  z-index: 1;
+  grid-area: meta;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -145,10 +138,11 @@
 .desk-new-grid b {font-size:.72rem;color:var(--depth)}
 @media(max-width:720px){
   .project-desk{grid-template-columns:1fr}
-  .desk-intro,.desk-work{min-height:320px}
+  .desk-intro{min-height:420px}
+  .desk-work{min-height:320px}
   .desk-intro .desk-stage{width:min(53%,190px)}
-  .desk-work-art{width:71%}
   .desk-new-grid{grid-template-columns:1fr}
   .desk-new-grid img{height:90px}
 }
+@media(max-width:400px){.desk-work-link > h2{font-size:clamp(1.55rem,7.5vw,2rem)}}
 @media(prefers-reduced-motion:reduce){.desk-work-art,.desk-new-grid a{transition:none}}

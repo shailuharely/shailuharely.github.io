@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { toCreasedNormals, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
-import { newGame, tap, isOpen, DIRS, DOCK, LEVELS, EMPTY } from './logic.js';
+import { newGame, tap, isOpen, DIRS, DOCK, LEVELS, EMPTY } from './logic.js?v=sand';
 import * as sfx from './sfx.js';
 
 // Layout is in the same "reference pixels" as the Unity game, 100 px = 1 unit, so numbers port straight back.

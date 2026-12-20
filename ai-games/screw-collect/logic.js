@@ -26,7 +26,7 @@ const SHAPES = [
     '.XX.....XX.',
   ] },
 ];
-export const LEVELS = SHAPES.length;
+export const LEVELS = 1;
 export const DIRS = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
 
 export function newGame(level, trySeed, tryLate) {
