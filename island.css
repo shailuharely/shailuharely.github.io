@@ -99,7 +99,7 @@ dialog .gold{font-size:18px;border-width:2px}
  .pitch p br{display:none}
  .pitch p{width:70%;margin:auto}
  .play{font-size:4.8vw;margin:2.4vw 0 0 -42vw}
- small{font-size:3.65vw;width:39%;text-align:left;position:absolute;right:5vw;bottom:.7vw}
+ .pitch small{font-size:3.65vw;width:39%;text-align:left;position:absolute;right:5vw;bottom:.7vw}
  .hero .spray i:first-child,.hero .spray i:last-child{left:10%}
  #ai-games{padding:2vw 4vw 10vw}
  #ai-games h2,h2{font-size:8vw}
@@ -310,3 +310,135 @@ footer .glitter:last-child{left:75%;bottom:5%}
  footer .glitter{display:none}
 }
 @media(prefers-reduced-motion:reduce){.water,.hero:after{display:none}}
+
+/* Identity, navigation and movement */
+.brand span{line-height:1}
+.brand small{font-size:.45em;letter-spacing:.025em;margin-top:.15em;-webkit-text-stroke:.32vw var(--ink);text-shadow:0 .12vw var(--ink)}
+header nav a:not(.gold){position:relative}
+header nav a:not(.gold):after{content:'';position:absolute;top:105%;left:2%;height:.17em;width:96%;border-radius:100%;background:#ffda18;transform:scaleX(0) rotate(-3deg);transition:transform .22s}
+header nav a:is(:hover,:focus-visible):after{transform:scaleX(1) rotate(-3deg)}
+.motion-switch{position:absolute;right:2.6vw;bottom:5.5vw;display:grid;place-items:center;min-width:36px;min-height:36px;width:3vw;height:3vw;border-radius:50%;font-size:clamp(16px,1.6vw,28px);border:2px solid var(--ink);box-shadow:0 2px var(--ink);background:#fffc;z-index:2}
+.banner .motion-switch{bottom:3vw}
+.resume-icon,.quiet .pause-icon{display:none}
+.quiet .resume-icon{display:block}
+.launch-link{display:inline-block;margin-left:1vw;font-weight:700;font-size:1.85vw;border-bottom:.13em solid;line-height:1.15}
+.pitch .play{vertical-align:middle}
+.hero .switcher button{position:relative}
+.hero .switcher button[aria-pressed=true]:before{content:'';position:absolute;width:.85em;height:.85em;left:calc(50% - .43em);top:-.76em;background:var(--ink);clip-path:polygon(0 0,100% 0,50% 86%)}
+.gold:active,.btn:active,.card:active,.switcher button:active{transform:translateY(2px) scale(.98)}
+.weather{position:absolute;pointer-events:none;inset:0;overflow:hidden}
+.weather i{position:absolute;left:80%;top:46%;width:1.4vw;aspect-ratio:1;background:#ffffff53;box-shadow:inset .25vw .2vw white,inset -.2vw -.25vw #50c7ff;border-radius:50%;opacity:0}
+.weather i:nth-child(2){left:94%;top:56%;animation-delay:-2.1s!important}
+.weather i:nth-child(3){left:44%;top:71%;animation-delay:-1.15s!important}
+.weather i:nth-child(4){left:88%;top:65%;animation-delay:-3s!important}
+.hero[data-art=sky] .weather i{width:8vw;height:.3vw;box-shadow:none;background:linear-gradient(90deg,transparent,#fff)}
+.hero[data-art=gecko] .weather i{background:linear-gradient(145deg,#ffffac,#ffbb00);box-shadow:none;border-radius:30%;clip-path:polygon(50% 0,68% 35%,100% 50%,67% 65%,50% 100%,33% 65%,0 50%,32% 35%)}
+.hero[data-art=shark] .water .wake{animation-duration:1.05s}
+@keyframes rise{0%,45%{opacity:0;transform:translateY(4vw) scale(.25)}60%{opacity:.92}100%{opacity:0;transform:translate(3vw,-7vw) scale(1)}}
+@keyframes gust{0%,48%{opacity:0;transform:rotate(-18deg) translateX(10vw)}64%{opacity:.95}100%{opacity:0;transform:rotate(-18deg) translateX(-12vw)}}
+@keyframes pop{0%,60%{opacity:0;transform:scale(.16)}78%{opacity:1;transform:scale(1.4) rotate(90deg)}100%{opacity:0;transform:translateY(-3vw) rotate(180deg)}}
+@keyframes arrive{from{transform:translateY(1.1vw) scale(.985)}to{transform:none}}
+@keyframes draw-route{to{stroke-dashoffset:-76}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .pitch,.switcher,.banner .heading{animation:arrive .5s cubic-bezier(.22,.94,.36,1.26)}
+ .hero .weather i{animation:rise 4s linear infinite}
+ .hero[data-art=sky] .weather i{animation:gust 2.6s linear infinite}
+ .hero[data-art=gecko] .weather i{animation:pop 3.3s ease-in-out infinite}
+ .shore:not(.resting) .route path{animation:draw-route 2.4s ease-out 1}
+ .hero.resting .weather i{animation-play-state:paused}
+ dialog[open]{animation:arrive .23s ease-out}
+}
+.quiet{scroll-behavior:auto}
+.quiet *,.quiet *:before,.quiet *:after{animation:none!important;transition:none!important}
+.quiet :is(.weather,.spray,.sparkle,.water),.quiet .hero:after{display:none}
+#ai-games .badge{font-size:1.8vw}
+#filters{gap:1.2vw;flex-wrap:wrap;margin-bottom:.9vw}
+#filters button{font-size:1.95vw;min-height:38px}
+#result{margin:0 2.9vw 1.35vw;font-size:max(15px,1.42vw);font-weight:500}
+.card{align-self:stretch;display:flex;flex-direction:column;padding-bottom:1.4vw}
+.card span,.card img,.card small{width:100%}
+.card small{font-weight:500;font-size:clamp(14px,1.34vw,24px);flex:1;line-height:1.22;align-items:start;text-align:left;padding:.15em .73em .8em;border-radius:0 0 1.65vw 1.65vw;background:#f6fbff;box-shadow:0 .24vw .3vw var(--edge)}
+.card span{box-shadow:none;border-radius:1.4vw 1.4vw 0 0;background:linear-gradient(white,#f6fbff)}
+.card .kind{position:absolute;top:1.6vw;left:1.7vw;font-size:max(12px,1.1vw);border:1.5px solid white;color:white;background:#071a49ed;padding:.27em .63em;border-radius:2em}
+a.card .kind{background:#006447}
+#games:has(.card.just-played) .card.just-played .kind{background:#ffc709;color:var(--ink)}
+#games a.card img{object-position:50% 40%}
+#ai-games:has(#filters button:nth-child(3)[aria-pressed=true]) #games,#ai-games:has(#filters button:nth-child(2)[aria-pressed=true]) #games{grid-template-columns:repeat(3,minmax(0,1fr))}
+#games a.card img{height:20vw}
+.route-link{position:absolute;right:0;top:1vw;border-bottom:.2em solid #ffb400;font-size:2.15vw}
+.journey{width:87%}
+.studios a{position:relative}
+.studios time{position:absolute;bottom:-1.7em;background:var(--ink);border-radius:2em;color:white;padding:.18em .72em;font-size:1.35vw}
+.shore .water{z-index:0}
+.studios{z-index:1}
+#detail figure{margin:0 0 20px}
+#detail figcaption{margin-top:8px;font-size:16px;color:#324877}
+#detail figure+.gold{margin-top:0}
+.project-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;border-top:2px solid #eddcba;padding-top:12px;font-size:16px;color:#22458c}
+.project-tools button{min-height:44px}
+@media(max-width:650px){
+ .hero{height:170vw}
+ .pitch{top:28vw}
+ .hero .pitch p{min-height:2.3em;max-width:92%;width:92%}
+ .hero .pitch p br{display:initial}
+ .launch-link{position:absolute;left:55%;bottom:-4vw;font-size:3.75vw}
+ .hero .motion-switch{bottom:25vw;right:2vw}
+ .banner .motion-switch{bottom:3vw;width:30px;height:30px;min-width:30px;min-height:30px}
+ .brand small{font-size:2.9vw;-webkit-text-stroke:.52vw var(--ink)}
+ .hero .switcher button[aria-pressed=true]:before{display:none}
+ .hero .switcher button{min-height:38px}
+ .hero .pitch small{top:calc(100% - 6.3vw)}
+ #ai-games .badge{font-size:2.9vw;margin-left:2vw}
+ #more{font-size:3.85vw}
+ #filters{gap:1.15vw;margin:3vw 0 2vw;justify-content:space-between}
+ #filters button{padding:.25em .55em;font-size:3.55vw;min-height:36px}
+ #result{font-size:14px;margin:0 0 2vw}
+ #games .card small{font-size:clamp(13px,3.35vw,18px);padding:.2em .45em .7em;border-radius:0 0 2.7vw 2.7vw}
+ #games .card span{border-radius:2.8vw 2.8vw 0 0}
+ .card .kind{top:3vw;left:3vw;font-size:clamp(10px,2.8vw,16px)}
+ .card{padding-bottom:2.45vw}
+ #ai-games:has(#filters button:nth-child(n)[aria-pressed=true]) #games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #games a.card img{height:45vw}
+ .route-link{font-size:3.5vw;top:1.7vw}
+ .studios time{font-size:2.85vw;bottom:-1.6em}
+ .islands{margin-bottom:2.5vw;background:linear-gradient(transparent 80%,#0096eb 80%);padding-bottom:4vw}
+ .islands .route{height:calc(100% - 4vw)}
+ .studios{bottom:22%}
+ .shore footer{margin-top:-3vw}
+ .project-tools{font-size:14px}
+ .hero .weather i{width:2.6vw}
+}
+@media(max-width:370px){.hero{height:174vw}.hero .motion-switch{bottom:29vw}.pitch h1.gold{font-size:8vw}}
+@media(prefers-reduced-motion:reduce){.weather,.motion-switch{display:none}}
+
+.launch-link{background:#fff9e8;border:var(--line);border-radius:3em;box-shadow:0 .2vw var(--ink);padding:.55em .77em;font-size:1.72vw}
+.hero .pitch .play{margin-right:0}
+.hero .brand small{width:auto;justify-content:center}
+.hero .switcher{z-index:1}
+.hero .motion-switch{z-index:2}
+@media(max-width:650px){
+ .launch-link{font-size:3.45vw;left:55%;bottom:-6.55vw;padding:.4em .66em}
+ .hero .pitch small{top:calc(100% - 5.7vw)}
+ .hero .pitch{top:29.5vw}
+ .hero .motion-switch{bottom:max(25vw,105px)}
+ .hero .brand{margin-top:0}
+ .hero .brand small{margin-top:.22em}
+ #games .card small{position:static}
+ .pitch h2.rays{margin-top:.5vw}
+ #games .card .kind{left:4vw;top:4vw}
+}
+@media(min-width:651px){
+ .hero .play{font-size:2.45vw}
+}
+@media(min-width:651px) and (max-width:850px){
+ #games .card span{font-size:2.04vw}
+ #games .card.long span{font-size:1.65vw}
+ #games .card small{font-size:13px}
+ .hero .switcher button{font-size:2.05vw}
+ .hero .motion-switch{bottom:4.5vw}
+}
+@media(max-width:650px){
+ .hero .pitch{top:26.5vw}
+ .hero .pitch small{top:calc(100% - 6.5vw)}
+ .hero .launch-link{bottom:-6.2vw}
+}
