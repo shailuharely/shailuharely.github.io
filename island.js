@@ -52,7 +52,7 @@ action.textContent='View project ↗';
 storeLink.after(action);
 action.hidden=true;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let active=0,timer,request=0;
+let active=0,request=0;
 async function slide(i){
  const info=gamesInfo[i],serial=++request;
  const src='assets/island/'+info.art;
@@ -61,6 +61,7 @@ async function slide(i){
  try{await img.decode()}catch{return}
  if(serial!==request)return;
  active=i;
+ hero.dataset.art=info.art;
  hero.querySelector('source').srcset=src+'-sm.webp';
  const art=hero.querySelector('.sea');
  art.src=src+'.webp'; art.alt=info.alt;
@@ -92,36 +93,34 @@ function project(info){
  detail.innerHTML='<img class="footage" alt="'+info.name+' gameplay"><p>'+info.copy+'</p><a class="gold" href="https://www.linkedin.com/in/hemasailesh/" target="_blank" rel="noopener">Interested? DM me ↗</a>';
  const frame=detail.querySelector('img');
  if(info.shots){
-   let i=0;
-   const change=()=>frame.src=base+info.shots+i+'.webp';
-   change();
-   const next=document.createElement('button');
-   next.className='next-photo';next.textContent='Next screenshot →';
-   const advance=()=>{i=(i+1)%3;change()};
-   next.onclick=()=>{clearInterval(timer);advance()};
-   frame.after(next);
-   if(!motion.matches)timer=setInterval(advance,2100);
+   const shots=info.id==='aqua'
+     ? ['Racing through Lighthouse Run','A double barrel roll above the water','Two riders approaching a whirlpool']
+     : ['Flying between cliffs','Racing through a forested valley','Gliding into the sunset'];
+   frame.replaceWith(...shots.map((description,i)=>{
+     const shot=new Image();
+     shot.className='footage';
+     shot.alt=info.name+' · '+description;
+     shot.decoding='async';
+     shot.width=1120;
+     shot.height=630;
+     shot.src=base+info.shots+i+'.webp';
+     return shot;
+   }));
  }else frame.src=base+info.id+(motion.matches?(info.id==='gecko'?'-sm':''):'-loop')+'.webp';
+ const summary=detail.querySelector('p');
+ detail.prepend(summary);
+ if(info.shots){
+   const hint=document.createElement('div');
+   hint.className='hint';hint.textContent='3 screenshots  ↓';
+   summary.after(hint);
+ }
  dialog.showModal();
+ detail.scrollTop=0;
 }
 action.onclick=()=>project(gamesInfo[active]);
 document.querySelectorAll('[data-preview]').forEach(btn=>btn.onclick=()=>project(gamesInfo.find(x=>x.id===btn.dataset.preview)));
-const steps=[
- ['Match kittens','Start by matching the kittens to their trays. With just two colors on screen, it’s easy to see which kitten goes where.'],
- ['Balance trays','More colors mean more possible moves. Watch the weight on both sides as you fill the trays so the boat stays balanced.'],
- ['Break the ice','Ice blocks part of the board. Plan which kittens to free first while keeping both trays in balance.']
-];
-function showStep(i){
- dialog.className='compact';
- title.textContent='0'+(i+1)+' · '+steps[i][0];
- detail.innerHTML='<img class="footage" src="'+base+'kitty'+i+'.webp" alt="Kitty Balance Sort gameplay"><p>'+steps[i][1]+'</p><button class="gold">'+(i===2?'Finish':'Next step →')+'</button>';
- detail.querySelector('button').onclick=()=>i===2?dialog.close():showStep(i+1);
- if(!dialog.open)dialog.showModal();
- detail.querySelector('button').focus({preventScroll:true});
-}
-document.querySelectorAll('[data-step]').forEach(btn=>btn.onclick=()=>showStep(+btn.dataset.step));
-dialog.onclose=()=>{clearInterval(timer);detail.replaceChildren()};
+dialog.onclose=()=>{detail.replaceChildren()};
 dialog.onclick=e=>{if(e.target===dialog&&!dialog.matches(':hover'))dialog.close()};
 if(location.hash==='#about')location.replace('portfolio.html#about');
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('resting',!e.isIntersecting)));
-[hero,document.querySelector('.shore')].forEach(el=>observer.observe(el));
+[hero,document.querySelector('#spotlight'),document.querySelector('.shore')].forEach(el=>observer.observe(el));

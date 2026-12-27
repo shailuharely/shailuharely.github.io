@@ -7,8 +7,9 @@
 <meta name="description" content="Explore Kitty Balance Sort, playable prototypes and puzzle level design by C Hemasailesh, mobile game designer at Amgo Games.">
 <meta name="theme-color" content="#16afff">
 <link rel="preload" href="assets/island/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="island.css">
-<script defer src="island.js"></script>
+<link rel="stylesheet" href="island.css?v=coast2">
+<script defer src="island.js?v=coast2"></script>
+<link rel="icon" href="/assets/island/pad.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#ai-games">Skip to games</a>
@@ -18,7 +19,7 @@
 </defs></svg>
 <main>
 <section class="hero" id="work" aria-label="Featured games" aria-roledescription="carousel">
-<picture><source media="(max-width:650px)" srcset="assets/island/boat-sm.webp"><img class="sea" src="assets/island/boat.webp" alt="Three kittens sailing in a pink boat" fetchpriority="high"></picture>
+<picture><source media="(max-width:650px)" srcset="assets/island/boat-sm.webp"><img class="sea" src="assets/island/boat.webp" alt="Three kittens sailing in a pink boat" fetchpriority="high"></picture><div class="water" aria-hidden="true"><i class="wake"></i><i class="wake"></i><i class="glitter"></i><i class="glitter"></i></div>
 <header>
 <a class="brand" href="#work"><svg viewBox="0 0 104 68" aria-hidden="true">
 <path d="M13 33 3 31M19 22l-9-8M29 14l-3-9" stroke="#ffd400" stroke-width="7" stroke-linecap="round"/>
@@ -38,31 +39,39 @@
 </section>
 <section id="ai-games">
 <div class="row"><h2 class="rays">AI Games</h2><span class="badge">4 new games</span><button id="more" aria-expanded="false" aria-controls="games">View all <svg><use href="#arrow"/></svg></button></div>
+<p class="ai-intro">I use AI to turn game ideas into prototypes and test how they play. Preview my latest four games or choose <strong>View all</strong> to play nine demos.</p>
 <div id="filters" role="group" aria-label="Game genres"><button aria-pressed="true">All</button><button aria-pressed="false">Puzzle</button><button aria-pressed="false">Racing</button><button aria-pressed="false">Action</button></div>
-<div id="games"><button class="card aqua" data-category="Racing" data-preview="aqua"><img loading="lazy" src="assets/island/race0.webp" alt=""><span>Aqua Race</span></button>
-<button class="card gecko" data-category="Puzzle" data-preview="gecko"><img loading="lazy" src="assets/island/gecko-sm.webp" alt=""><span>Gecko Hole</span></button>
-<button class="card sky" data-category="Action" data-preview="sky"><img loading="lazy" src="assets/island/flight1.webp" alt=""><span>Sky Jump</span></button>
-<button class="card panda" data-category="Puzzle" data-preview="panda"><img loading="lazy" src="assets/island/panda.webp" alt=""><span>Dumpling</span></button></div>
+<div id="games"><button class="card aqua" data-category="Racing" data-preview="aqua"><img loading="lazy" src="assets/island/shark-cover.webp" alt=""><span>Aqua Race</span></button>
+<button class="card gecko" data-category="Puzzle" data-preview="gecko"><img loading="lazy" src="assets/island/gecko-cover.webp" alt=""><span>Gecko Hole</span></button>
+<button class="card sky" data-category="Action" data-preview="sky"><img loading="lazy" src="assets/island/sky-cover.webp" alt=""><span>Sky Jump</span></button>
+<button class="card panda" data-category="Puzzle" data-preview="panda"><img loading="lazy" src="assets/island/panda-cover.webp" alt=""><span>Dumpling</span></button></div>
 </section>
-<section id="lab">
-<svg class="wave"><use href="#wave"/></svg>
-<div class="row"><div><h2 class="rays">Level design lab</h2><p>How the puzzles change in Kitty Balance Sort.</p></div><button class="gold" data-step="0">See design notes <svg><use href="#arrow"/></svg></button></div>
-<div class="notebook"><button data-step="0"><strong><em>01</em>Match kittens</strong><img src="assets/island/kitty0.webp" alt="" loading="lazy"></button><button data-step="1"><strong><em>02</em>Balance trays</strong><img src="assets/island/kitty1.webp" alt="" loading="lazy"></button><button data-step="2"><strong><em>03</em>Break the ice</strong><img src="assets/island/kitty2.webp" alt="" loading="lazy"></button></div>
+<section id="spotlight" aria-labelledby="studio-title">
+<svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+<div class="deck" aria-hidden="true">
+  <img loading="lazy" src="assets/games/category-sort.webp" alt="" width="256" height="256">
+  <span class="sparkle"></span>
+  <span class="badge">1M+ downloads</span>
+</div>
+<div class="studio-copy">
+  <p class="studio-label">Amgo Games · Case study</p>
+  <h2 id="studio-title" class="rays">Category Sort</h2>
+  <p>I led four level designers as we grew the game from <strong>300 to 700 levels in 24 days.</strong></p>
+  <a class="gold" href="category-sort.html">Read the case study <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
 </section>
 <section id="about-me">
 <svg class="wave"><use href="#wave"/></svg>
-<a href="portfolio.html#about-me" class="journey" id="journey"><h2 class="rays">My journey</h2><p>A path across game studios, from mobile puzzles to action games.</p></a>
+<a href="portfolio.html#about-me" class="journey" id="journey"><h2 class="rays">My journey</h2><p>From my first studio role at BooBoo Games to leading level design at Amgo.</p></a>
 <div class="shore">
-<img src="assets/island/shore.webp" width="887" height="440" alt="" loading="lazy">
-<div class="studios"><a href="portfolio.html#booboo" aria-label="BooBoo Games career timeline"></a><a href="portfolio.html#superhead" aria-label="SuperHead career timeline"></a><a href="category-sort.html" aria-label="Amgo Games Category Sort case study"></a></div>
-<footer id="contact">
-<h2>Let’s talk!</h2><p>I’m always excited to build new games <br>together.</p>
+<div class="islands"><picture><source media="(max-width:750px)" srcset="assets/island/isles960.webp"><img src="assets/island/isles1800.webp" alt="" width="1800" height="600" loading="lazy" decoding="async"></picture><svg class="route" viewBox="0 0 900 300" aria-hidden="true"><path d="M228 192q65-75 137 0m174 0q65-75 137 0" fill="none" stroke="#ffae00" stroke-width="10" stroke-dasharray="1 18" stroke-linecap="round"/></svg><div class="studios"><a href="portfolio.html#booboo"><span>BooBoo Games</span></a><a href="portfolio.html#superhead"><span>SuperHead</span></a><a href="category-sort.html"><span>Amgo Games</span></a></div><div class="water" aria-hidden="true"><i class="wake"></i><i class="wake"></i><i class="glitter"></i><i class="glitter"></i></div></div>
+<footer id="contact"><picture><source media="(max-width:750px)" srcset="assets/island/fin960.webp"><img src="assets/island/fin1800.webp" alt="" width="1800" height="600" loading="lazy" decoding="async"></picture><div class="contact-copy">
+<h2>Let’s talk!</h2><p>Have a game in mind? I’d love to hear about it.</p>
 <div><a class="gold" href="assets/C-Hemasailesh-Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 2h12l6 6v16H3ZM14 2v7h7M7 13h10M7 17h10M7 21h10"/></svg>Résumé <svg><use href="#arrow"/></svg></a><a class="gold" href="https://www.linkedin.com/in/hemasailesh/" target="_blank" rel="noopener"><b>in</b> LinkedIn <svg><use href="#arrow"/></svg></a></div>
-<a class="email" href="portfolio.html#contact">Write a message ↗</a> <a class="email" href="mailto:shailuharely@gmail.com">shailuharely@gmail.com</a>
-</footer>
+<div class="contact-links"><a href="mailto:shailuharely@gmail.com">shailuharely@gmail.com</a><a href="portfolio.html#contact">Write a message ↗</a></div></div><a class="to-top" href="#work" aria-label="Back to top">↑</a><div class="water" aria-hidden="true"><i class="wake"></i><i class="wake"></i><i class="glitter"></i><i class="glitter"></i></div></footer>
 <div class="spray" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </div>
 </section>
 </main>
-<dialog aria-labelledby="detail-title"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="detail-title"></h2><div id="detail"></div></dialog>
+<dialog aria-labelledby="detail-title"><div class="project-head"><form method="dialog"><button aria-label="Close">×</button></form><h2 id="detail-title"></h2></div><div id="detail" tabindex="0" role="region" aria-labelledby="detail-title"></div></dialog>
 </body></html>
