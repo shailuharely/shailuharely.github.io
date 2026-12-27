@@ -1,23 +1,5 @@
-#portfolio-return {
-  position: fixed;
-  z-index: 2147483647;
-  left: max(.65rem, env(safe-area-inset-left));
-  bottom: max(.65rem, env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  gap: .4rem;
-  min-height: 44px;
-  padding: .4rem .7rem;
-  box-sizing: border-box;
-  border: 1px solid #9a88ed;
-  border-radius: .65rem;
-  background: #201942;
-  color: #fff;
-  font: 700 .81rem/1.2 system-ui, sans-serif;
-  text-decoration: none;
-  white-space: nowrap;
-  box-shadow: 0 3px 14px #18112c66;
-}
-#portfolio-return:hover { background: #39286d; }
-#portfolio-return:focus-visible { outline: 3px solid #e8f69a; outline-offset: 2px; }
-#portfolio-return span { font-size: 1.1em; }
+@font-face{font-family:Fredoka;src:url('../assets/island/fredoka.woff2') format('woff2');font-weight:500 700;font-display:swap}
+#portfolio-return{position:fixed;z-index:2147483647;bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));display:inline-flex;align-items:center;gap:5px;background:linear-gradient(#fff85e,#ffcd00);color:#081644;font:700 14px/1 Fredoka,sans-serif;padding:10px 14px;border:2px solid #081644;border-radius:32px;box-shadow:0 2px #081644,inset 0 -3px #ffa300;text-decoration:none;pointer-events:auto}
+#portfolio-return:hover{filter:brightness(1.1)}
+#portfolio-return:focus-visible{outline:3px solid #fff}
+@media(max-width:600px),(max-height:490px){#portfolio-return{font-size:12px;padding:8px 10px}}

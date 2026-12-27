@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="64" viewBox="0 0 256 64">
+ <defs><path id="star" fill="white" d="M0-31Q3-3 25 0Q3 3 0 31Q-3 3-25 0Q-3-3 0-31"/></defs>
+ <use href="#star" transform="translate(32 32) scale(.3)"/>
+ <use href="#star" transform="translate(96 32) scale(.7)"/>
+ <use href="#star" transform="translate(160 32)"/>
+ <use href="#star" transform="translate(224 32) scale(.55)"/>
+</svg>
