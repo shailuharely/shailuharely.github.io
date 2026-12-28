@@ -18,15 +18,49 @@
    try{localStorage.setItem('reef-paused',paused?'yes':'no')}catch{}
  };
  system.onchange=()=>apply(paused);
+ // Text stays readable without scripting. Only animate the first time it enters.
+ const running=new Set();
+ const moves=[
+   ['.heading h1,.bio p,.bio-actions,.spot p,.kitty-launch-story p,.mini-games p,.grad p,.contact p,.ai-intro,.studio-copy p,.journey p,.contact-copy p,.case p,.case figcaption', {translate:'0 24px'}],
+   ['.bio h2,.spot h2,.kitty-launch h3,.section h2,.grad h3,.case h2,.challenge h3,.row h2,.studio-copy h2,.journey h2,.contact-copy h2,.toolkit-panel h3',{translate:'0 28px',scale:'.96'}],
+   ['.portrait,.badge,.tag,.kitty-app-icon',{translate:'0 15px',scale:'.8',rotate:'-7deg'}],
+   ['.stats>div,.flow li,.card',{translate:'0 26px',scale:'.91'}],
+   ['.art-stack',{translate:'0 18px',rotate:'-12deg',scale:'.85'}],
+   ['.kitty-phone,.mini-games img,.grad-grid figure',{translate:'0 34px',rotate:'4deg'}],
+   ['.logos img,.skills-row li,.contact-links a',{translate:'0 12px',scale:'.76'}],
+   ['.toolkit-item',{translate:'0 25px'}],
+   ['.skill-gem',{rotate:'-30deg',scale:'.55'}],
+   ['.toolkit-tools ul',{translate:'0 12px'}],
+   ['.timeline li',{translate:'12px 18px'}],
+   ['.quote blockquote',{translate:'0 30px',rotate:'-1deg'}],
+   ['.quote figcaption,.contact form>label,.contact form>button,.next-step,.bars',{translate:'0 18px'}]
+ ];
+ const frames=new WeakMap();
  const once=new IntersectionObserver(entries=>{
-   for(const {target,isIntersecting} of entries)if(isIntersecting){
+   let sequence=0;
+   for(const {target,isIntersecting,boundingClientRect} of entries){
+     if(!isIntersecting)continue;
      once.unobserve(target);
      target.classList.add('reached');
-     if(animations() && target.getBoundingClientRect().top>10)
-       target.animate([{opacity:.65,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.25,1)'});
+     if(!animations()||boundingClientRect.top<0||!target.animate)continue;
+     const start=frames.get(target);
+     const motion=target.animate([{...start,opacity:target.matches('.skill-gem,.toolkit-tools ul')?1:.32},{}],{
+       duration:start.rotate?580:480,delay:Math.min(sequence++,4)*45,
+       easing:'cubic-bezier(.18,.8,.24,1)',fill:'backwards'
+     });
+     running.add(motion);
+     motion.onfinish=motion.oncancel=()=>running.delete(motion);
    }
- },{threshold:.06});
- document.querySelectorAll('.studio-copy,.journey,.contact-copy,.stats,.bars,.challenge,.grad,.toolkit-panel,.contact,.spot,.kitty-launch').forEach(el=>once.observe(el));
+ },{rootMargin:'0px 0px -3% 0px'});
+ for(const [selector,start] of moves)document.querySelectorAll(selector).forEach(el=>{
+   frames.set(el,start);
+   once.observe(el);
+ });
+ document.addEventListener('motionchange',()=>{
+   if(!animations())for(const motion of running)motion.cancel();
+ });
+
+
  const menu=document.querySelector('.links,.jump');
  if(menu){
    const links=[...menu.querySelectorAll('a')], sections=links.map(a=>document.querySelector(a.hash));
