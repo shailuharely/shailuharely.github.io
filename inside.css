@@ -390,3 +390,38 @@
  .feature-art{mask-image:linear-gradient(transparent,#000 16%)}
  .feature-copy .gold{font-size:3.65vw;max-width:35vw;padding:.9em .55em}
 }
+.studio-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:0;margin:0 0 42px;width:100%;aspect-ratio:3.6;overflow:hidden;border-radius:30px;box-shadow:0 5px #1369ac}
+.studio-map img{position:absolute;z-index:-1;bottom:0;width:100%;height:auto}
+.studio-map a{width:100%;height:100%;display:flex;justify-content:center;align-items:end;padding-bottom:2.6%;font-size:clamp(15px,2vw,25px);font-weight:700;line-height:1.15}
+.studio-map a:focus-visible{outline-offset:-6px}
+.studio-map a span{background:linear-gradient(#fff6ac,#ffc43c);padding:.32em .78em;border:2px solid #552710;border-radius:12px;box-shadow:0 3px #843d17,inset 0 3px #fff8d4}
+.inside .roles{gap:22px;margin-top:24px}
+.inside .roles li{display:grid;grid-template-columns:clamp(100px,15vw,170px) 1fr;gap:clamp(18px,3vw,38px);padding:clamp(16px,2.3vw,30px);font-size:clamp(16px,1.4vw,20px);background:linear-gradient(110deg,#bdefff,#f6fdff)}
+.inside .roles li:nth-child(2){background:linear-gradient(110deg,#dfceff,#fbf8ff)}
+.inside .roles li:nth-child(3){background:linear-gradient(110deg,#ffd5dc,#fff6f8)}
+.inside .roles li:nth-child(4){background:linear-gradient(110deg,#ffeaa6,#fffdf3)}
+.roles img{width:100%;aspect-ratio:1.55;object-fit:contain;background:white;padding:10%;border-radius:20px;box-shadow:0 4px #0c185929}
+.roles b{font-size:1.55em;line-height:1.15}
+.roles strong{color:#264678;font-weight:600}
+.inside .roles p{line-height:1.36;margin:.4em 0;font-weight:500;text-wrap:pretty}
+.roles time{float:right;margin:.4em 0 .35em .8em;color:#33456a;font-size:.85em}
+.inside .grad-grid{grid-template-columns:1.4fr 1fr;align-items:center}
+.grad-grid button{display:block;width:100%}
+.inside .grad-grid img{width:100%}
+@media(max-width:730px){
+ .inside .roles li{grid-template-columns:1fr;gap:12px}
+ .roles img{width:112px;height:58px;padding:8px 10px;border-radius:12px}
+ .roles time{float:none;margin:0}
+ .inside .grad-grid{grid-template-columns:1fr}
+ .studio-map{aspect-ratio:2.65;border-radius:18px}
+ .studio-map img{bottom:5%;width:104%;left:-2%}
+ .studio-map{background:linear-gradient(transparent 80%,#018deb 80%)}
+ .studio-map a{font-size:clamp(11px,2.75vw,18px)}
+ .studio-map a span{padding:.38em .35em;border-radius:9px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+ .studio-map a span{transition:transform .25s ease}
+ .studio-map a:is(:hover,:focus-visible) span{transform:translateY(-5px) rotate(-3deg)}
+ .roles li.reached img{animation:studio-arrival .56s ease-out}
+}
+@keyframes studio-arrival{from{transform:rotate(-6deg) scale(.85)}}
