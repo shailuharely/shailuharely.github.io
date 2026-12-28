@@ -48,3 +48,10 @@ if(form){
  button.setAttribute('aria-live','polite');
  button.onclick=()=>{if(form.reportValidity()){const {subject,body}=draft();copy(subject+'\n\n'+body,button)}};
 }
+const arcade=document.querySelector('.arcade');
+if(arcade){
+ const visibility=new IntersectionObserver(([entry])=>{
+   arcade.classList.toggle('offscreen',!entry.isIntersecting);
+ });
+ visibility.observe(arcade);
+}
