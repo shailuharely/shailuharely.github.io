@@ -480,3 +480,19 @@ dialog.guide{width:min(94%,760px)}
  #detail .game-facts dt{margin-right:.5em}
  #detail .game-facts>div{padding:6px 0}
 }
+.lab-top{position:relative;background:linear-gradient(#0fb4ff,#95eaff);padding:0 6vw 2.4vw 0;margin-bottom:3vw}
+.lab-top .motion-switch{top:2.5vw;bottom:auto}
+.lab-top .brand small{display:none}
+.lab-top nav{gap:2.1vw;font-size:1.95vw}
+#ai-games h1{font-size:5.5vw}
+@media(max-width:650px){
+ .lab-top{padding:0 0 4vw}
+ .lab-top nav{font-size:3.7vw;gap:1vw}
+ #ai-games h1{font-size:7.7vw}
+ .lab-top .motion-switch{width:32px;height:32px;min-width:32px;min-height:32px}
+}
+
+#games .card.panda span{font-size:clamp(14px,1.33vw,24px)}
+@media(max-width:650px){#games .card.panda span{font-size:clamp(12px,3vw,18px);white-space:normal;line-height:1.1}}
+
+@media(min-width:651px) and (max-width:800px){.lab-top .motion-switch{right:1vw;top:1.6vw}.lab-top{padding-right:7vw}}

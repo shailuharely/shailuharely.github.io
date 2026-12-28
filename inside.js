@@ -22,7 +22,7 @@ function cycle(delta){position=(position+delta+gallery.length)%gallery.length;re
 box.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>cycle(+b.dataset.dir));
 box.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();cycle(e.key==='ArrowRight'?1:-1)}};
 box.onclick=e=>{if(e.target===box)box.close()};
-const video=document.querySelector('.kitty-phone video');
+const video=document.querySelector('video');
 if(video){
  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)video.pause()}).observe(video);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause()});
@@ -48,40 +48,9 @@ if(form){
  button.setAttribute('aria-live','polite');
  button.onclick=()=>{if(form.reportValidity()){const {subject,body}=draft();copy(subject+'\n\n'+body,button)}};
 }
+document.querySelectorAll('a[href="#message"],a[href="#cohort"]').forEach(link=>link.addEventListener('click',()=>{document.querySelector(link.hash).open=true}));
 const stage=document.querySelector('.showcase');
 if(stage){
- const roster=[
-  ['gecko','Gecko Hole','Spatial puzzle · 100 levels','Bend a hole around corners to catch dumplings of the same color.','Watch Level 2','games.html?project=gecko#ai-games','Dumplings jumping over two colorful bent holes'],
-  ['kitty','Kitty Balance Sort','Balance puzzle · Google Play','Sort kittens into matching trays without tipping the boat.','See the game ↓','#kitty','Kittens sailing in a pink boat'],
-  ['sky','Sky Jump','Wingsuit racing · 5 courses','Dive between peaks and thread the rings to beat three rivals.','See the race ↗','games.html?project=sky#ai-games','A wingsuit pilot above snowcapped peaks'],
-  ['shark','Aqua Race','Arcade racing · 1–4 players','Race on a shark, dive under bridges and land stunts for a speed boost.','See the race ↗','games.html?project=aqua#ai-games','A rider racing a pink shark']
- ];
- const selectors=[...stage.querySelectorAll('.lineup button')],copy=stage.querySelector('.feature-copy');
- let serial=0;
- async function choose(i){
-  const request=++serial;
-  const [key,name,kind,hook,label,url,alt]=roster[i];
-  const base='assets/island/'+key;
-  const wide=base+(i===1?'-hero':'')+'.webp',mobile=base+(i===1?'-mobile':'-sm')+'.webp';
-  const next=new Image();
-  next.src=innerWidth<=650?mobile:wide;
-  try{await next.decode()}catch{return}
-  if(request!==serial)return;
-  stage.dataset.art=key;
-  stage.querySelector('source').srcset=mobile;
-  const art=stage.querySelector('.feature-art');
-  art.src=wide;art.alt=alt;
-  copy.querySelector('h1').textContent=name;
-  copy.querySelector('span').textContent=kind;
-  copy.querySelector('p').textContent=hook;
-  const link=copy.querySelector('a');link.textContent=label;link.href=url;
-  selectors.forEach((s,j)=>s.setAttribute('aria-pressed',i===j));
-  if(!document.documentElement.classList.contains('quiet')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-   copy.animate([{translate:'0 14px',opacity:.35},{}],{duration:320,easing:'ease-out'});
-   art.animate([{opacity:.65},{}],{duration:260});
-  }
- }
- selectors.forEach((button,i)=>button.onclick=()=>choose(i));
  const visibility=new IntersectionObserver(([entry])=>stage.classList.toggle('offscreen',!entry.isIntersecting));
  visibility.observe(stage);
 }
@@ -137,4 +106,115 @@ if(studioMap){
  new ResizeObserver(schedule).observe(studioMap);
  window.addEventListener('resize',schedule);
  for(const event of ['motionchange','visibilitychange'])document.addEventListener(event,()=>{stop();schedule()});
+}
+
+// Decorative motion stays idle until the visitor interacts.
+const heart=document.querySelector('.heart-pop');
+if(heart)heart.onclick=()=>{
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('quiet');
+ heart.setAttribute('aria-pressed',heart.classList.toggle('liked'));
+ if(still||heart.childElementCount>1)return;
+ for(let i=-2;i<3;i++){
+   const bubble=document.createElement('i');bubble.textContent='♥';bubble.style.setProperty('--x',i*1.7+'em');bubble.style.setProperty('--y',(-4+Math.abs(i))+'em');
+   heart.append(bubble);setTimeout(()=>bubble.remove(),1100);
+ }
+};
+function openSection(){
+ const el=document.getElementById(location.hash.slice(1));
+ if(el?.tagName==='DETAILS')el.open=true;
+}
+openSection();addEventListener('hashchange',openSection);
+const clips=document.querySelectorAll('[data-movie]');
+if(clips.length){
+ const control=document.querySelector('.clips');
+ const modalPlay=document.createElement('button');
+ modalPlay.className='paper';modalPlay.type='button';modalPlay.onclick=()=>control.click();
+ box.querySelector('form').prepend(modalPlay);
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('quiet');
+ let paused=calm();
+ const paint=el=>{
+   const play=el.dataset.seen==='1'&&!paused&&!document.hidden&&!box.open;
+   const src='assets/island/'+el.dataset.movie+(play?'':'-still')+'.webp';
+   if(el.getAttribute('src')!==src)el.src=src;
+ };
+ const refresh=()=>{
+   modalPlay.textContent=control.textContent=paused?'Play clips':'Pause clips';
+   clips.forEach(paint);
+   const current=gallery[position]?.querySelector('[data-movie]');
+   if(current&&box.open)viewer.src='assets/island/'+current.dataset.movie+(paused?'-still':'')+'.webp';
+ };
+ const onscreen=new IntersectionObserver(entries=>entries.forEach(({target,intersectionRatio})=>{
+   target.dataset.seen=intersectionRatio>=.2?'1':'0';paint(target)
+ }),{threshold:[0,.2]});
+ clips.forEach(el=>onscreen.observe(el));
+ control.onclick=()=>{paused=!paused;refresh()};
+ document.addEventListener('motionchange',()=>{paused=calm();refresh()});
+ document.addEventListener('visibilitychange',refresh);
+ box.addEventListener('close',()=>{viewer.removeAttribute('src');refresh()});
+ new MutationObserver(refresh).observe(box,{attributeFilter:['open']});
+ new MutationObserver(refresh).observe(box.querySelector('output'),{childList:true});
+ refresh();
+}
+const opening=document.querySelector('.example-row');
+if(opening){
+ const panel=opening.closest('.bench'),choices=panel.querySelectorAll('.choices button'),status=panel.querySelector('.feedback'),tray=panel.querySelector('.fruit-bin');
+ const deck=[['🍎','apple'],['🍓','strawberry'],['🍐','pear'],['🚗','car'],['⛵','boat'],['🚲','bike']];
+ const render=i=>{
+   choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+   tray.textContent='Fruit tray';opening.replaceChildren();
+   status.textContent=i?'One fruit is visible. Which card fits?':'Three fruits are visible. Any of them fits.';
+   (i?[3,1,5]:[0,1,2]).forEach(n=>{
+    const b=document.createElement('button');b.textContent=deck[n][0];b.setAttribute('aria-label',deck[n][1]);
+    b.onclick=()=>{
+     if(n>2){status.textContent='That is a vehicle. Look for a fruit.';return}
+     tray.textContent='Fruit tray  '+deck[n][0];status.textContent=i?'One legal opening move. The next step is clear.':'Three legal opening moves. The player must choose between them.';
+     opening.querySelectorAll('button').forEach(v=>v.disabled=true);b.classList.add('sorted');
+    };opening.append(b);
+   });
+ };
+ choices.forEach((b,i)=>b.onclick=()=>render(i));render(0);
+}
+const rules=document.querySelector('.rules');
+if(rules){
+ const card=rules.querySelector('.sample'),action=rules.querySelector('.test-rule'),message=rules.querySelector('.rule-status'),buttons=rules.querySelectorAll('.choices button');
+ const variants=[
+  ['Can a player see why this card is blocked? Try removing the rope before sorting.','Cut rope','The path is clear. Now the fruit can move.'],
+  ['What happens if a player waits? Try spending one turn elsewhere.','Skip a turn','The infection spreads. A visible warning makes that cost easier to anticipate.'],
+  ['How many actions does a fastener cost? Remove the two screws one at a time.','Remove screw','Both screws are gone. The card is free.']
+ ];
+ let type=0,moves=0;
+ const select=i=>{
+   type=i;moves=0;buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+   rules.querySelector('.explain').textContent=variants[i][0];action.textContent=variants[i][1];message.textContent='';
+   card.dataset.state=['rope','infection','screws'][i];
+ };
+ card.onclick=action.onclick=()=>{
+  if(moves===(type===2?2:1)){select(type);return}
+  moves++;
+  if(type===2&&moves===1){card.dataset.state='single';message.textContent='One screw remains.';return}
+  card.dataset.state=type===1?'spread':'clear';message.textContent=variants[type][2];action.textContent='Reset example';
+ };
+ buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0)
+}
+
+const lesson=document.querySelector('.lesson');
+if(lesson)lesson.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
+ lesson.classList.toggle('bending',i===1);
+ lesson.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ lesson.querySelector('.move-result').textContent=i?'The front turns down and the tail follows around the corner.':'All four squares follow a straight path.';
+});
+const footer=document.querySelector('.ocean-end');
+if(footer)new IntersectionObserver(([e],watch)=>{
+ if(e.isIntersecting){footer.classList.add('surfacing');watch.disconnect()}
+}).observe(footer);
+
+const comparison=document.querySelector('.real-lesson');
+if(comparison){
+ const caption=comparison.querySelector('p'),startText=caption.textContent;
+ const buttons=comparison.querySelectorAll('button');
+ buttons.forEach((b,i)=>b.onclick=()=>{
+   comparison.querySelectorAll('svg').forEach((svg,j)=>svg.style.display=i===j?'block':'none');
+   buttons.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));
+   caption.textContent=i?'The colors swap sides below the gap. Both holes have to turn and cross the center to finish.':startText;
+ });
 }

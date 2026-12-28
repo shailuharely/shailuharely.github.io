@@ -21,10 +21,10 @@
  // Text stays readable without scripting. Only animate the first time it enters.
  const running=new Set();
  const moves=[
-   ['.heading h1,.bio p,.bio-actions,.spot p,.kitty-launch-story p,.mini-games p,.grad p,.contact p,.ai-intro,.studio-copy p,.journey p,.contact-copy p,.case p,.case figcaption', {translate:'0 24px'}],
+   ['.heading h1,.intro h1,.intro p,.bio p,.bio-actions,.spot p,.kitty-launch-story p,.mini-games p,.grad p,.contact p,.ai-intro,.studio-copy p,.journey p,.contact-copy p,.case p,.case figcaption', {translate:'0 24px'}],
    ['.bio h2,.spot h2,.kitty-launch h3,.section h2,.grad h3,.case h2,.challenge h3,.row h2,.studio-copy h2,.journey h2,.contact-copy h2,.toolkit-panel h3',{translate:'0 28px',scale:'.96'}],
    ['.portrait,.badge,.tag,.kitty-app-icon',{translate:'0 15px',scale:'.8',rotate:'-7deg'}],
-   ['.stats>div,.flow li,.card',{translate:'0 26px',scale:'.91'}],
+   ['.stats>div,.flow li,.card,.pick,.lab-grid a,.craft a,.scene',{translate:'0 26px',scale:'.91'}],
    ['.art-stack',{translate:'0 18px',rotate:'-12deg',scale:'.85'}],
    ['.kitty-phone,.mini-games img,.grad-grid figure',{translate:'0 34px',rotate:'4deg'}],
    ['.logos img,.skills-row li,.contact-links a',{translate:'0 12px',scale:'.76'}],

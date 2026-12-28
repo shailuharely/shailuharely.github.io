@@ -53,57 +53,10 @@ const gamesInfo=[
  {id:'aqua',art:'shark',name:'Aqua Race',desc:'Ride a shark, dive under bridges <br>and land stunts for a speed boost.',note:'Up to 4 players',alt:'A racer riding a pink shark',shots:'race',copy:'Race through Lighthouse Run on the back of a shark. Dive under bridges, launch off ramps and time your landing to refill your boost. Up to four players can race together on a local network.'},
  {id:'panda',name:'Panda Dumpling Pop',copy:'Aim the bamboo cannon and match three or more dumplings of the same color. The panda catches every dumpling that falls. Swap the next shot to set up a bigger drop.'}
 ];
-const hero=document.querySelector('.hero'),pitch=hero.querySelector('.pitch');
-const storeLink=pitch.querySelector('.play'),note=pitch.querySelector('small');
-const tabs=[...document.querySelectorAll('[data-slide]')];
-const action=document.createElement('button');
-action.className='gold play';
-action.textContent='View project ↗';
-storeLink.after(action);
-action.hidden=true;
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('quiet');
-let active=0,request=0;
-async function slide(i){
- const info=gamesInfo[i],serial=++request;
- const src='assets/island/'+(i?info.art:'kitty-hero');
- const small=i?src+'-sm.webp':'assets/island/kitty-mobile.webp';
- const img=new Image();
- img.src=innerWidth<=650?small:src+'.webp';
- try{await img.decode()}catch{return}
- if(serial!==request)return;
- active=i;
- hero.dataset.art=info.art;
- hero.querySelector('source').srcset=small;
- const art=hero.querySelector('.sea');
- art.src=src+'.webp'; art.alt=info.alt;
- pitch.querySelector('h1').textContent=info.name;
- pitch.querySelector('p').innerHTML=info.desc;
- note.lastChild.nodeValue=info.note;
- note.querySelector('svg').style.display=i?'none':'';
- pitch.querySelector('.launch-link').hidden=i!==0;storeLink.hidden=i!==0; action.hidden=!i;
- tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
- if(!calm()){
-   art.animate([{opacity:.65,transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:360,easing:'ease-out'});
-   pitch.animate([{opacity:.1,transform:'translateX(-12px)'},{opacity:1,transform:'none'}],{duration:250,easing:'ease-out'});
- }
-}
-tabs.forEach((t,i)=>t.onclick=()=>slide(i));
-let start;
-hero.addEventListener('touchstart',e=>start=e.touches[0],{passive:true});
-hero.addEventListener('touchend',e=>{
- if(!start)return;
- const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)slide((active+(dx>0?3:1))%4);
-},{passive:true});
-hero.addEventListener('keydown',e=>{
- if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key)||!e.target.matches('[data-slide]'))return;
- e.preventDefault();
- const i=e.key==='Home'?0:e.key==='End'?3:(tabs.indexOf(e.target)+(e.key==='ArrowLeft'?3:1))%4;
- tabs[i].focus();slide(i);
-});
 const base='assets/island/';
 const previews=[...document.querySelectorAll('[data-preview]')];
-const summaries={aqua:'Race sharks and land stunts for boost.',sky:'Fly through rings in a wingsuit.',gecko:'Guide each dumpling to its color.',panda:'Match dumplings to feed the panda.'};
+const summaries={aqua:'Race sharks and land stunts for boost.',sky:'Fly through rings in a wingsuit.',gecko:'Bend a hole to collect dumplings.',panda:'Match dumplings to feed the panda.'};
 for(const btn of previews){
  const note=document.createElement('small');
  note.textContent=summaries[btn.dataset.preview];btn.append(note);btn.setAttribute('aria-haspopup','dialog');
@@ -126,56 +79,6 @@ const profiles={
 function facts(id){
  return '<dl class="game-facts">'+profiles[id].map((value,i)=>'<div><dt>'+['Genre','Controls','Theme','Target audience'][i]+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
 }
-const walkthroughs={
- gecko:[
- ['Bend around a corner','Start Level 2 by dragging the lower end of the purple hole down, then left. The tail follows the turn and two dumplings drop in. Pull the other end back to open the center.'],
- ['Make room for the next turn','Pull the yellow hole down and right. Now grab its other end and pull back one square. That frees the tip to turn left.'],
- ['Cross the center','Guide yellow through the gap, then bend down and left. The same four squares form a different shape at each corner.'],
- ['Switch ends to finish yellow','The last two yellow dumplings are behind the turn. Drag the opposite end down and left. Filling the hole removes it from the board.'],
- ['Clear the board in eight moves','With yellow gone, take purple through the center and around the bottom edge. One last bend from the other end completes Level 2.']
- ],
- panda:[
- ['Line up a shot','Follow the dotted line from the bamboo cannon. Aim the pink dumpling at the group near the bottom of the cluster.'],
- ['Drop half the board','Release to fire. Matching three or more breaks the group and anything left hanging falls to the panda. This shot takes the board from 40 dumplings to 20.'],
- ['Swap the next color','Tap the bowl on the right to trade the loaded yellow dumpling for green. The bowl now holds yellow for the next shot.'],
- ['Bank off the wall','Aim at the left wall. The guide bends across the garden, letting the green dumpling reach the group on the right.'],
- ['Try a different setup','On a fresh board, watch Undo take back the blue shot. Shuffle redistributes the remaining colors. Both have limited uses, so save them for a tough angle.']
- ]
-};
-let stopped=false;
-function updateClip(img){
- const play=!document.hidden && img.dataset.visible==='yes' && !stopped;
- const src=base+img.dataset.clip+(play?'':'-still')+'.webp';
- if(img.getAttribute('src')!==src)img.src=src;
-}
-const inView=new IntersectionObserver(entries=>{
- for(const {target,intersectionRatio} of entries){
-  if(!target.isConnected)continue;
-  target.dataset.visible=intersectionRatio>=.25?'yes':'no';
-  updateClip(target);
- }
-},{root:detail,threshold:[0,.25]});
-function refreshClips(){detail.querySelectorAll('[data-clip]').forEach(updateClip)}
-document.addEventListener('visibilitychange',refreshClips);
-function showSteps(id){
- stopped=calm();
- const prefix=id==='gecko'?'bend':'pop';
- const bar=document.createElement('div');
- bar.className='clip-bar';
- bar.innerHTML='<strong>5 gameplay clips ↓</strong><button type="button"></button>';
- const btn=bar.lastChild;
- function label(){btn.textContent=stopped?'Play clips':'Pause clips'}
- label();btn.onclick=()=>{stopped=!stopped;label();refreshClips()};
- const steps=walkthroughs[id].map(([heading,copy],i)=>{
-   const step=document.createElement('figure');
-   step.className='play-step';
-   step.innerHTML='<img width="270" height="480" loading="lazy" decoding="async" data-clip="'+prefix+(i+1)+'" src="'+base+prefix+(i+1)+'-still.webp" alt="'+heading+'"><figcaption><b>0'+(i+1)+'</b><h3>'+heading+'</h3><p>'+copy+'</p></figcaption>';
-   inView.observe(step.firstChild);
-   return step;
- });
- detail.querySelector('img').replaceWith(bar,...steps);
-}
-
 let openId;
 const demoInfo=demos.map(([id,name],i)=>({id,name,copy:blurbs[i],demo:true}));
 const find=id=>demoInfo.find(g=>g.id===id)||gamesInfo.find(g=>g.id===id&&summaries[id]);
@@ -187,42 +90,21 @@ function project(info){
  current.searchParams.set('project',info.id);
  history.replaceState(null,'',current);
 
- inView.disconnect();
- dialog.className=info.shots?'wide':info.demo?'compact':'guide';
+
+ dialog.className='compact';
  detail.innerHTML='<img class="footage" alt="'+info.name+' gameplay"><p>'+info.copy+'</p><a class="gold" href="https://www.linkedin.com/in/hemasailesh/" target="_blank" rel="noopener">Interested? DM me ↗</a>';
  const frame=detail.querySelector('img');
- if(info.shots){
-   const shots=info.id==='aqua'
-     ? ['Racing through Lighthouse Run','A double barrel roll above the water','Two riders approaching a whirlpool']
-     : ['Flying between cliffs','Racing through a forested valley','Gliding into the sunset'];
-   frame.replaceWith(...shots.map((description,i)=>{
-     const shot=new Image();
-     shot.className='footage';
-     shot.alt=info.name+' · '+description;
-     shot.decoding='async';
-     shot.width=1120;
-     shot.height=630;
-     shot.src=base+info.shots+i+'.webp';
-     const figure=document.createElement('figure'),label=document.createElement('figcaption');
-     label.textContent='0'+(i+1)+'   '+description;
-     figure.append(shot,label);
-     return figure;
-   }));
- }else if(info.demo){
+ if(info.demo){
    frame.className='demo-shot';frame.src=base+info.id+'-gameplay.webp';
    const play=detail.querySelector('a');play.href='ai-games/'+info.id+'/index.html';play.removeAttribute('target');play.textContent='Play demo →';
- }else showSteps(info.id);
+ }
  const summary=detail.querySelector(':scope > p');
  detail.prepend(summary);
  summary.insertAdjacentHTML('afterend',facts(info.id));
- if(info.shots){
-   const hint=document.createElement('div');
-   hint.className='hint';hint.textContent='3 screenshots  ↓';
-   detail.querySelector('dl').after(hint);
- }
+
  const tools=document.createElement('div');
  tools.className='project-tools';
- const nextId=info.demo?demoInfo[(demoInfo.indexOf(info)+1)%demoInfo.length].id:previews[(previews.findIndex(b=>b.dataset.preview===info.id)+1)%previews.length].dataset.preview;
+ const nextId=demoInfo[(demoInfo.indexOf(info)+1)%demoInfo.length].id;
  tools.innerHTML='<button class="share" aria-live="polite">Copy project link</button><button class="next-project">Next · '+find(nextId).name+' →</button>';
  tools.firstChild.onclick=async()=>{
    const href=linkFor(info.id).href;
@@ -234,23 +116,20 @@ function project(info){
  else dialog.querySelector('[aria-label="Close"]').focus({preventScroll:true});
  detail.scrollTop=0;
 }
-action.onclick=()=>project(gamesInfo[active]);
-document.querySelectorAll('[data-preview]').forEach(btn=>btn.onclick=()=>project(gamesInfo.find(x=>x.id===btn.dataset.preview)));
+const pages={sky:'sky-jump',aqua:'aqua-race',gecko:'gecko-hole',panda:'panda-dumpling-pop'};
+for(const btn of previews){btn.removeAttribute('aria-haspopup');btn.onclick=()=>location.assign(pages[btn.dataset.preview]+'.html')}
 games.querySelectorAll('[data-demo]').forEach(a=>a.onclick=e=>{
  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  e.preventDefault();project(find(a.dataset.demo));
 });
 dialog.onclose=()=>{
- inView.disconnect();
+
  detail.replaceChildren();openId=null;
  const current=new URL(location.href);current.searchParams.delete('project');history.replaceState(null,'',current);
 };
 const deepLink=find(new URL(location.href).searchParams.get('project'));
-if(deepLink)project(deepLink);
-document.addEventListener('motionchange',()=>{
- if(openId&&walkthroughs[openId]&&calm()){stopped=true;detail.querySelector('.clip-bar button').textContent='Play clips';refreshClips()}
-});
+if(deepLink){if(pages[deepLink.id])location.replace(pages[deepLink.id]+'.html');else project(deepLink)}
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
 if(location.hash==='#about')location.replace('index.html#about');
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('resting',!e.isIntersecting)));
-[hero,document.querySelector('#spotlight'),document.querySelector('.shore')].forEach(el=>observer.observe(el));
+[document.querySelector('#spotlight'),document.querySelector('.shore')].forEach(el=>observer.observe(el));
