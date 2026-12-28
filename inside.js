@@ -48,10 +48,40 @@ if(form){
  button.setAttribute('aria-live','polite');
  button.onclick=()=>{if(form.reportValidity()){const {subject,body}=draft();copy(subject+'\n\n'+body,button)}};
 }
-const arcade=document.querySelector('.arcade');
-if(arcade){
- const visibility=new IntersectionObserver(([entry])=>{
-   arcade.classList.toggle('offscreen',!entry.isIntersecting);
- });
- visibility.observe(arcade);
+const stage=document.querySelector('.showcase');
+if(stage){
+ const roster=[
+  ['gecko','Gecko Hole','Spatial puzzle · 100 levels','Bend a hole around corners to catch dumplings of the same color.','Watch Level 2','games.html?project=gecko#ai-games','Dumplings jumping over two colorful bent holes'],
+  ['kitty','Kitty Balance Sort','Balance puzzle · Google Play','Sort kittens into matching trays without tipping the boat.','See the game ↓','#kitty','Kittens sailing in a pink boat'],
+  ['sky','Sky Jump','Wingsuit racing · 5 courses','Dive between peaks and thread the rings to beat three rivals.','See the race ↗','games.html?project=sky#ai-games','A wingsuit pilot above snowcapped peaks'],
+  ['shark','Aqua Race','Arcade racing · 1–4 players','Race on a shark, dive under bridges and land stunts for a speed boost.','See the race ↗','games.html?project=aqua#ai-games','A rider racing a pink shark']
+ ];
+ const selectors=[...stage.querySelectorAll('.lineup button')],copy=stage.querySelector('.feature-copy');
+ let serial=0;
+ async function choose(i){
+  const request=++serial;
+  const [key,name,kind,hook,label,url,alt]=roster[i];
+  const base='assets/island/'+key;
+  const wide=base+(i===1?'-hero':'')+'.webp',mobile=base+(i===1?'-mobile':'-sm')+'.webp';
+  const next=new Image();
+  next.src=innerWidth<=650?mobile:wide;
+  try{await next.decode()}catch{return}
+  if(request!==serial)return;
+  stage.dataset.art=key;
+  stage.querySelector('source').srcset=mobile;
+  const art=stage.querySelector('.feature-art');
+  art.src=wide;art.alt=alt;
+  copy.querySelector('h1').textContent=name;
+  copy.querySelector('span').textContent=kind;
+  copy.querySelector('p').textContent=hook;
+  const link=copy.querySelector('a');link.textContent=label;link.href=url;
+  selectors.forEach((s,j)=>s.setAttribute('aria-pressed',i===j));
+  if(!document.documentElement.classList.contains('quiet')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   copy.animate([{translate:'0 14px',opacity:.35},{}],{duration:320,easing:'ease-out'});
+   art.animate([{opacity:.65},{}],{duration:260});
+  }
+ }
+ selectors.forEach((button,i)=>button.onclick=()=>choose(i));
+ const visibility=new IntersectionObserver(([entry])=>stage.classList.toggle('offscreen',!entry.isIntersecting));
+ visibility.observe(stage);
 }

@@ -16,11 +16,12 @@ for(const [i,[slug,name]] of demos.entries()){
   const link=document.createElement('a');
   link.className='card';
   link.href='ai-games/'+slug+'/index.html';
+  link.dataset.demo=slug;link.setAttribute('aria-haspopup','dialog');
   link.dataset.category=slug==='cube-cannon'?'Action':'Puzzle';
-  link.setAttribute('aria-label','Play '+name+'. '+blurbs[i]);
+  link.setAttribute('aria-label','View game details for '+name+'. '+blurbs[i]);
   link.hidden=true;
   if(slug===played)link.classList.add('just-played');
-  link.innerHTML='<b class="kind">'+(slug===played?'Played':'Play')+'</b><img loading="lazy" alt="" data-src="assets/island/'+slug+'-gameplay.webp"><span>'+name+'</span><small>'+blurbs[i]+'</small>';
+  link.innerHTML='<b class="kind">'+(slug===played?'Played':'Demo')+'</b><img loading="lazy" alt="" data-src="assets/island/'+slug+'-gameplay.webp"><span>'+name+'</span><small>'+blurbs[i]+'</small>';
   if(name.length>13)link.classList.add('long');
   games.append(link);
 }
@@ -48,7 +49,7 @@ if(expanded&&location.hash==='#ai-games')addEventListener('load',()=>document.qu
 const gamesInfo=[
  {id:'kitty',art:'boat',name:'Kitty Balance Sort',desc:'Sort kittens into matching trays<br>without tipping the boat.',note:'4 days from idea to launch',alt:'Three kittens sailing in a pink boat'},
  {id:'sky',art:'sky',name:'Sky Jump',desc:'Fly through mountain passes <br>and beat your rivals to the finish.',note:'Wingsuit racing',alt:'A wingsuit pilot diving over snowy peaks',shots:'flight',copy:'Fly close to the slopes, line up the next ring and race three rivals. Five courses give you different routes to try.'},
- {id:'gecko',art:'gecko',name:'Gecko Hole',desc:'Slide the holes to collect <br>dumplings of the same color.',note:'100 puzzle levels',alt:'Colorful dumplings leaping into matching holes',copy:'Drag a hole across the board. Its tail follows like a gecko, so the path you take affects which dumpling you can reach next. Clear all the dumplings to finish the level.'},
+ {id:'gecko',art:'gecko',name:'Gecko Hole',desc:'Bend each hole around corners<br>to catch matching dumplings.',note:'100 puzzle levels',alt:'Colorful dumplings leaping into matching holes',copy:'In this 100-level puzzle, either end of a hole can lead. Bend it around the board to collect matching dumplings without blocking the next move.'},
  {id:'aqua',art:'shark',name:'Aqua Race',desc:'Ride a shark, dive under bridges <br>and land stunts for a speed boost.',note:'Up to 4 players',alt:'A racer riding a pink shark',shots:'race',copy:'Race through Lighthouse Run on the back of a shark. Dive under bridges, launch off ramps and time your landing to refill your boost. Up to four players can race together on a local network.'},
  {id:'panda',name:'Panda Dumpling Pop',copy:'Aim the bamboo cannon and match three or more dumplings of the same color. The panda catches every dumpling that falls. Swap the next shot to set up a bigger drop.'}
 ];
@@ -107,8 +108,77 @@ for(const btn of previews){
  const note=document.createElement('small');
  note.textContent=summaries[btn.dataset.preview];btn.append(note);btn.setAttribute('aria-haspopup','dialog');
 }
+const profiles={
+ gecko:['Spatial puzzle','Drag either end of a hole to bend it around corners.','Colorful dumplings on a sliding puzzle board','Puzzle fans who enjoy planning routes and untangling tight spaces.'],
+ panda:['Bubble shooter · Match 3','Drag to aim, release to shoot and tap the bowl to swap.','A panda’s lantern-lit bamboo garden','Casual players who enjoy trick shots and chain reactions.'],
+ aqua:['Arcade racing','Drag to steer and hold Boost to accelerate. On desktop, use A and D or the arrow keys and Space.','Shark racing around tropical islands','Racing fans who like shortcuts, stunts and local multiplayer.'],
+ sky:['Wingsuit racing','Steer with the on-screen stick or tilt your phone.','Mountain passes and high-speed aerial races','Players who enjoy precision flying and finding faster routes.'],
+ 'astro-sort':['Color sorting','Tap a saucer to send its astronauts mining.','Space mining with tiny UFO crews','Players who like planning color matches in short sessions.'],
+ 'spool-sort':['Sorting puzzle','Tap a spool to send it onto the track.','A colorful yarn workshop','Players who enjoy timing a move and managing a queue.'],
+ 'screw-collect':['3D sorting puzzle','Drag to rotate the cube and tap a box to collect screws.','A hidden sand picture inside a block sculpture','Players who enjoy taking objects apart and discovering hidden art.'],
+ 'cat-balance':['Balance puzzle','Tap an exposed cat to move it to its tray.','Cats balancing on a boat','Puzzle fans who like weighing the risk of each move.'],
+ 'ocean-sort':['3D color sorting','Drag to rotate the reef and tap a front egg to hatch a fish.','A reef full of colorful fish','Players who like exploring 3D objects and matching colors.'],
+ 'cube-cannon':['Arcade action','Drag or use WASD or arrow keys to fly. The cannon fires automatically.','Flying artillery and destructible towers','Action fans who like racing the clock and knocking things down.'],
+ 'roll-n-dye':['Spatial puzzle','Swipe to roll the ball. Drag outside the cube to rotate the view.','Painting a cube to uncover treasure','Players who like mapping a route across a 3D surface.'],
+ 'cat-sort-parade':['Queue puzzle','Tap a front cat to send it onto the belt.','A parade of cats and a moving conveyor','Players who like planning ahead with limited space.'],
+ 'grill-stack-sort':['Stacking puzzle','Drag food from one skewer to another.','A busy grill serving skewer orders','Players who like organizing stacks and filling orders.']
+};
+function facts(id){
+ return '<dl class="game-facts">'+profiles[id].map((value,i)=>'<div><dt>'+['Genre','Controls','Theme','Target audience'][i]+'</dt><dd>'+value+'</dd></div>').join('')+'</dl>';
+}
+const walkthroughs={
+ gecko:[
+ ['Bend around a corner','Start Level 2 by dragging the lower end of the purple hole down, then left. The tail follows the turn and two dumplings drop in. Pull the other end back to open the center.'],
+ ['Make room for the next turn','Pull the yellow hole down and right. Now grab its other end and pull back one square. That frees the tip to turn left.'],
+ ['Cross the center','Guide yellow through the gap, then bend down and left. The same four squares form a different shape at each corner.'],
+ ['Switch ends to finish yellow','The last two yellow dumplings are behind the turn. Drag the opposite end down and left. Filling the hole removes it from the board.'],
+ ['Clear the board in eight moves','With yellow gone, take purple through the center and around the bottom edge. One last bend from the other end completes Level 2.']
+ ],
+ panda:[
+ ['Line up a shot','Follow the dotted line from the bamboo cannon. Aim the pink dumpling at the group near the bottom of the cluster.'],
+ ['Drop half the board','Release to fire. Matching three or more breaks the group and anything left hanging falls to the panda. This shot takes the board from 40 dumplings to 20.'],
+ ['Swap the next color','Tap the bowl on the right to trade the loaded yellow dumpling for green. The bowl now holds yellow for the next shot.'],
+ ['Bank off the wall','Aim at the left wall. The guide bends across the garden, letting the green dumpling reach the group on the right.'],
+ ['Try a different setup','On a fresh board, watch Undo take back the blue shot. Shuffle redistributes the remaining colors. Both have limited uses, so save them for a tough angle.']
+ ]
+};
+let stopped=false;
+function updateClip(img){
+ const play=!document.hidden && img.dataset.visible==='yes' && !stopped;
+ const src=base+img.dataset.clip+(play?'':'-still')+'.webp';
+ if(img.getAttribute('src')!==src)img.src=src;
+}
+const inView=new IntersectionObserver(entries=>{
+ for(const {target,intersectionRatio} of entries){
+  if(!target.isConnected)continue;
+  target.dataset.visible=intersectionRatio>=.25?'yes':'no';
+  updateClip(target);
+ }
+},{root:detail,threshold:[0,.25]});
+function refreshClips(){detail.querySelectorAll('[data-clip]').forEach(updateClip)}
+document.addEventListener('visibilitychange',refreshClips);
+function showSteps(id){
+ stopped=calm();
+ const prefix=id==='gecko'?'bend':'pop';
+ const bar=document.createElement('div');
+ bar.className='clip-bar';
+ bar.innerHTML='<strong>5 gameplay clips ↓</strong><button type="button"></button>';
+ const btn=bar.lastChild;
+ function label(){btn.textContent=stopped?'Play clips':'Pause clips'}
+ label();btn.onclick=()=>{stopped=!stopped;label();refreshClips()};
+ const steps=walkthroughs[id].map(([heading,copy],i)=>{
+   const step=document.createElement('figure');
+   step.className='play-step';
+   step.innerHTML='<img width="270" height="480" loading="lazy" decoding="async" data-clip="'+prefix+(i+1)+'" src="'+base+prefix+(i+1)+'-still.webp" alt="'+heading+'"><figcaption><b>0'+(i+1)+'</b><h3>'+heading+'</h3><p>'+copy+'</p></figcaption>';
+   inView.observe(step.firstChild);
+   return step;
+ });
+ detail.querySelector('img').replaceWith(bar,...steps);
+}
+
 let openId;
-const find=id=>gamesInfo.find(g=>g.id===id&&summaries[id]);
+const demoInfo=demos.map(([id,name],i)=>({id,name,copy:blurbs[i],demo:true}));
+const find=id=>demoInfo.find(g=>g.id===id)||gamesInfo.find(g=>g.id===id&&summaries[id]);
 const linkFor=id=>new URL('games.html?project='+id+'#ai-games',location.href);
 
 function project(info){
@@ -117,7 +187,8 @@ function project(info){
  current.searchParams.set('project',info.id);
  history.replaceState(null,'',current);
 
- dialog.className=info.shots?'wide':'compact';
+ inView.disconnect();
+ dialog.className=info.shots?'wide':info.demo?'compact':'guide';
  detail.innerHTML='<img class="footage" alt="'+info.name+' gameplay"><p>'+info.copy+'</p><a class="gold" href="https://www.linkedin.com/in/hemasailesh/" target="_blank" rel="noopener">Interested? DM me ↗</a>';
  const frame=detail.querySelector('img');
  if(info.shots){
@@ -137,17 +208,21 @@ function project(info){
      figure.append(shot,label);
      return figure;
    }));
- }else frame.src=base+info.id+(calm()?(info.id==='gecko'?'-cover':''):'-loop')+'.webp';
- const summary=detail.querySelector('p');
+ }else if(info.demo){
+   frame.className='demo-shot';frame.src=base+info.id+'-gameplay.webp';
+   const play=detail.querySelector('a');play.href='ai-games/'+info.id+'/index.html';play.removeAttribute('target');play.textContent='Play demo →';
+ }else showSteps(info.id);
+ const summary=detail.querySelector(':scope > p');
  detail.prepend(summary);
+ summary.insertAdjacentHTML('afterend',facts(info.id));
  if(info.shots){
    const hint=document.createElement('div');
    hint.className='hint';hint.textContent='3 screenshots  ↓';
-   summary.after(hint);
+   detail.querySelector('dl').after(hint);
  }
  const tools=document.createElement('div');
  tools.className='project-tools';
- const nextId=previews[(previews.findIndex(b=>b.dataset.preview===info.id)+1)%previews.length].dataset.preview;
+ const nextId=info.demo?demoInfo[(demoInfo.indexOf(info)+1)%demoInfo.length].id:previews[(previews.findIndex(b=>b.dataset.preview===info.id)+1)%previews.length].dataset.preview;
  tools.innerHTML='<button class="share" aria-live="polite">Copy project link</button><button class="next-project">Next · '+find(nextId).name+' →</button>';
  tools.firstChild.onclick=async()=>{
    const href=linkFor(info.id).href;
@@ -161,17 +236,19 @@ function project(info){
 }
 action.onclick=()=>project(gamesInfo[active]);
 document.querySelectorAll('[data-preview]').forEach(btn=>btn.onclick=()=>project(gamesInfo.find(x=>x.id===btn.dataset.preview)));
+games.querySelectorAll('[data-demo]').forEach(a=>a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();project(find(a.dataset.demo));
+});
 dialog.onclose=()=>{
+ inView.disconnect();
  detail.replaceChildren();openId=null;
  const current=new URL(location.href);current.searchParams.delete('project');history.replaceState(null,'',current);
 };
 const deepLink=find(new URL(location.href).searchParams.get('project'));
 if(deepLink)project(deepLink);
 document.addEventListener('motionchange',()=>{
- if(openId&&!find(openId).shots){
- const img=detail.querySelector('img');
- img.src=base+openId+(calm()?(openId==='gecko'?'-cover':''):'-loop')+'.webp';
- }
+ if(openId&&walkthroughs[openId]&&calm()){stopped=true;detail.querySelector('.clip-bar button').textContent='Play clips';refreshClips()}
 });
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
 if(location.hash==='#about')location.replace('index.html#about');

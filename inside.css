@@ -324,52 +324,69 @@
 .inside .toolkit-skills .toolkit-item{display:flex;flex-direction:column;justify-content:center}
 .inside .toolkit-skills .skill-gem{top:50%;translate:0 -50%}
 @media(max-width:520px){.inside .toolkit-skills .skill-gem{top:14px;translate:none}}
-/* Featured games above the waterline */
-.inside .arcade{height:40vw;overflow:hidden;background-image:linear-gradient(#09a8fa 0 17%,transparent 37%),url(assets/island/banner.webp);background-size:100% 100%,100% auto}
-.arcade .heading{top:21%;line-height:1.12;animation:none}
-.arcade .heading h1{margin-bottom:1vw;font-size:5.7vw;text-shadow:0 .28vw #fff;letter-spacing:-.018em}
-.arcade .heading h1:before,.arcade .heading h1:after{display:inline-block;content:'';width:.67em;height:.77em;background:url(assets/island/rays.svg) center/contain no-repeat;vertical-align:top}
-.arcade .heading h1:after{transform:scaleX(-1)}
-.arcade .heading .badge{font-size:2vw}
-.dock{display:flex;position:absolute;top:53%;width:100%;gap:1.45vw;justify-content:center}
-.dock a{--rim:#ff579d;--delay:0s;display:grid;justify-items:center;align-content:start;gap:.45vw;width:11.4vw;font-size:1.7vw;line-height:1.1;font-weight:700;padding:.45vw .45vw .6vw;background:linear-gradient(var(--rim) 55%,white 75%);border:var(--line);border-radius:2.1vw;box-shadow:inset 0 .18vw #ffffffb3,0 .32vw var(--ink),0 .66vw #00337840;rotate:-5deg}
-.dock a:nth-child(2){--rim:#5e9bff;--delay:.09s;rotate:2deg;margin-top:-.7vw}
-.dock a:nth-child(3){--rim:#63ec9a;--delay:.18s;rotate:-2deg;margin-top:-.7vw}
-.dock a:nth-child(4){--rim:#ffbf29;--delay:.27s;rotate:5deg}
-.dock img{width:100%;height:7.6vw;object-fit:cover;border-radius:1.55vw;border:2px solid white}
-.dock a:first-child img{object-fit:contain;background:linear-gradient(135deg,#fff3bd,#ff89b8)}
-.arcade .sparkle{left:21%;top:76%}
-.arcade .second{left:74%;top:53%;animation-delay:-1.5s}
-.treasure{position:absolute;top:40%;left:9%;display:flex;gap:1.2vw;rotate:-20deg;pointer-events:none}
-.treasure.east{left:auto;right:9%;scale:-1 1}
-.treasure i{width:2.65vw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 20%,#ffff94,#ffcb00 65%);border:.23vw solid #ff9a00;box-shadow:inset 0 .18vw white,0 .25vw #ce6700;display:grid;place-items:center}
-.treasure i:before{content:'';width:75%;height:75%;background:#ed8700;clip-path:polygon(50% 0,64% 32%,100% 39%,74% 63%,82% 100%,50% 82%,18% 100%,26% 63%,0 39%,36% 32%)}
-.treasure i:nth-child(2){margin-top:-1.6vw;align-self:start}
-.arcade .wave{width:110%;left:-5%}
+.game-facts{font-size:clamp(15px,1.2vw,18px);line-height:1.28;margin:14px 0 20px;background:#fffdf7;border:2px solid #25437b30;border-radius:18px;padding:5px 14px}
+.game-facts>div{display:grid;grid-template-columns:8.2em 1fr;gap:10px;padding:8px 0}
+.game-facts>div+div{border-top:1px dashed #25437b40}
+.game-facts dt,.inside .game-facts dt{font-size:1em;font-weight:700;margin:0;color:#25448a}
+.game-facts dd{margin:0;font-weight:500}
+@media(max-width:540px){.game-facts>div{display:block}.game-facts dt{margin-bottom:3px}}
+.inside .showcase{isolation:isolate;overflow:hidden;height:51vw;background:#12adff;text-align:left}
+.feature-art{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.showcase .brand{line-height:1}
+.showcase .brand small{display:block;letter-spacing:.015em;font-size:1.34vw;color:var(--ink);text-shadow:none;-webkit-text-stroke:0;margin:.35em 0 0 .16em}
+.feature-copy{position:absolute;top:24%;left:5%;width:41%;line-height:1.1}
+.feature-kind{font-size:1.8vw;font-weight:700;border-radius:2em;background:#fffefaed;padding:.25em .75em;display:inline-block;box-shadow:0 .22vw #186bab50}
+.feature-copy h1{position:relative;font-size:6.6vw;letter-spacing:-.025em;margin:1vw 0;text-shadow:0 .3vw white}
+.feature-copy h1:before{content:'';position:absolute;width:.58em;height:.85em;right:100%;top:-.12em;background:url(assets/island/rays.svg) center/contain no-repeat}
+.showcase[data-art=kitty] h1{font-size:4.8vw}
+.feature-copy p{font-size:2.25vw;line-height:1.2;font-weight:600;max-width:17em;text-wrap:pretty;text-shadow:0 1px 5px white}
+.feature-copy .gold{margin-top:1.8vw;font-size:2.25vw;border-width:.23vw}
+.lineup{position:absolute;bottom:5vw;left:0;width:100%;display:flex;justify-content:center;gap:1.2vw}
+.lineup button{display:flex;align-items:center;gap:.6vw;background:linear-gradient(white,#d5ecff);border:var(--line);box-shadow:0 .28vw var(--ink),inset 0 -.3vw #83bdf5;border-radius:4vw;font-size:1.7vw;line-height:1;font-weight:700;padding:.35vw 1.35vw .48vw .4vw}
+.lineup img{width:3.75vw;height:3.75vw;object-fit:cover;border-radius:50%;border:2px solid white;background:#fff}
+.lineup button[aria-pressed=true]{background:linear-gradient(#fffb73,#ffcf10);box-shadow:0 .28vw var(--ink),inset 0 -.3vw #ff9100}
+.showcase .sparkle{top:25%;left:87%;pointer-events:none}
+.showcase .star{top:60%;left:49%;animation-delay:-1.5s}
+.showcase .wave,.surf{width:110%;left:-5%;pointer-events:none}
+.surf{position:absolute;bottom:0;height:4.6vw;background:url(assets/island/foam.svg) center bottom/100% 100% no-repeat;z-index:-1}
+.showcase .motion-switch{bottom:5.2vw}
 @media(prefers-reduced-motion:no-preference){
- .arcade .wave{animation:swell 5s ease-in-out infinite alternate}
- .treasure i{animation:collect 3.8s ease-in-out infinite}
- .treasure i:nth-child(2){animation-delay:.17s}
- .treasure i:nth-child(3){animation-delay:.34s}
- .dock a{animation:deal-in .6s cubic-bezier(.18,.9,.27,1.2) var(--delay) backwards;transition:transform .2s ease,rotate .2s ease}
- .dock a:is(:focus-visible,:hover){transform:translateY(-.75vw) scale(1.06);rotate:0deg}
+ .showcase .wave{animation:tide 5s ease-in-out alternate infinite}
+ .surf{animation:tide 3.6s ease-in-out alternate-reverse infinite}
+ .feature-copy{animation:rise-in .55s ease-out}
+ .lineup button[aria-pressed=true] img{animation:cheer .5s ease-out}
+ .showcase.offscreen :is(.sparkle,.surf,.wave){animation-play-state:paused}
 }
-@keyframes collect{0%,42%,100%{transform:none}21%{transform:translateY(-.9vw) rotateY(180deg)}}
-@keyframes swell{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
-@keyframes deal-in{from{transform:translateY(3vw) scale(.8);opacity:0}}
+@keyframes tide{from{transform:translateX(-4%)}to{transform:translateX(4%)}}
+@keyframes rise-in{from{transform:translateY(20px);opacity:.3}}
+@keyframes cheer{50%{transform:rotate(-12deg) scale(1.13)}}
 @media(max-width:650px){
- .inside .arcade{height:104vw;background-image:linear-gradient(#16b8ff 0 46%,transparent 69%),url(assets/island/banner-mobile.webp)}
- .arcade nav{justify-content:center;gap:7vw}
- .arcade .heading{top:27%}
- .arcade .heading h1{font-size:10vw;margin-bottom:2vw}
- .arcade .heading .badge{font-size:4.4vw}
- .dock{top:51%;gap:1.5vw}
- .dock a{font-size:3.25vw;width:22vw;padding:.8vw .8vw 1.2vw;gap:1vw;border-radius:4.2vw;box-shadow:0 .65vw var(--ink),0 1.4vw #00337840}
- .dock img{height:15vw;border-radius:3.3vw}
- .treasure{top:83%;left:32%}
- .treasure.east{right:32%}
- .treasure i{width:4vw}
- .arcade .sparkle{top:83%;left:47%;width:6vw}
- .arcade .second{left:75%;top:43%}
+ .inside .showcase{height:122vw;background:linear-gradient(#07a7ff,#64dcff)}
+ .showcase .brand small{font-size:3vw}
+ .showcase nav{justify-content:center;gap:7vw}
+ .feature-art{inset:auto 0 0 0;height:69vw;object-position:right bottom}
+ .showcase:before{content:'';position:absolute;inset:50vw 0 auto;height:19vw;background:linear-gradient(#2ebdff 16%,transparent);z-index:-1}
+ .feature-copy{top:26vw;left:6%;width:88%;text-align:center}
+ .feature-kind{font-size:3.6vw}
+ .feature-copy h1,.showcase[data-art=kitty] h1{font-size:9.2vw;margin:1vw auto;width:fit-content}
+ .feature-copy p{font-size:4.35vw;margin:auto;max-width:20em;text-wrap:balance}
+ .feature-copy .gold{position:absolute;top:calc(100% + 8vw);left:-2vw;font-size:4vw;padding:.7em .65em;white-space:normal;max-width:34vw;border-width:2px;box-shadow:0 .65vw var(--ink),inset 0 -.7vw #ff9600}
+ .lineup{bottom:6vw;gap:1vw}
+ .lineup button{width:22.5vw;flex-direction:column;padding:1vw .3vw 1.5vw;font-size:3.25vw;border-radius:3.5vw;gap:.7vw;box-shadow:0 .55vw var(--ink),inset 0 -.6vw #83bdf5}
+ .lineup img{width:10vw;height:8vw;border-radius:2vw}
+ .showcase .motion-switch{bottom:25vw;left:5vw}
+ .showcase .star{top:61%;left:34%}
+ .showcase .sparkle:not(.star){top:52%}
 }
-.arcade.offscreen :is(.sparkle,.treasure i,.wave){animation-play-state:paused}
+.inside .mini-games p a{color:#ffdf39;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:651px){
+ .inside .showcase{height:54vw;background:#079ff8}
+ .feature-art{top:auto;height:51vw;mask-image:linear-gradient(transparent,#000 11%)}
+ .feature-copy p{max-width:16em}
+ .feature-copy{top:25%}
+}
+@media(max-width:650px){
+ .showcase:before{display:none}
+ .feature-art{mask-image:linear-gradient(transparent,#000 16%)}
+ .feature-copy .gold{font-size:3.65vw;max-width:35vw;padding:.9em .55em}
+}
