@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#16afff">
 <link rel="preload" href="assets/island/fredoka.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="shell.css?v=harbor4">
-<script defer src="inside.js?v=lagoon12"></script>
+<script defer src="inside.js?v=studio13"></script>
 <link rel="stylesheet" href="inside.css?v=lagoon12"><link rel="icon" href="/assets/island/pad.svg" type="image/svg+xml">
 <link rel="canonical" href="https://shailuharely.github.io/category-sort.html">
 <meta property="og:title" content="Category Sort Case Study — C Hemasailesh">
@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://shailuharely.github.io/category-sort.html">
 <meta property="og:image" content="https://shailuharely.github.io/assets/island/boat.webp">
 <script src="reef.js?v=lagoon12" defer></script>
-<link rel="stylesheet" href="lagoon.css?v=12"></head>
+<link rel="stylesheet" href="lagoon.css?v=13"></head>
 <body class="inside"><div class="reading" aria-hidden="true"></div>
 <a class="skip" href="#content">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -31,12 +31,12 @@
 <circle cx="76" cy="24" r="4" fill="#22c03f"/><circle cx="85" cy="30" r="4" fill="orange"/><circle cx="69" cy="32" r="4" fill="#006bff"/><circle cx="78" cy="38" r="4" fill="crimson"/></svg><span>C Hemasailesh<small>Mobile game designer</small></span></a>
 <nav aria-label="Main navigation"><a href="games.html">Game Lab</a><a href="index.html#about-me">About</a><a href="recruiter.html">Recruiter view</a><a class="gold" href="index.html#contact">Contact <svg><use href="#arrow"/></svg></a></nav>
 <button class="motion-switch" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" stroke="currentColor" stroke-width="5" d="M8 5v14M16 5v14"/><path class="resume-icon" fill="currentColor" d="M6 3l15 9-15 9Z"/></svg></button></header><div class="heading"><h1>Category Sort</h1><span class="badge">Amgo Games</span></div><span class="sparkle"></span><svg class="wave"><use href="#wave"/></svg></div><main id="content" class="case"><p class="case-back"><a href="index.html#work">← Back to projects</a></p>
-  <div class="case-intro"><span class="tag">Level &amp; feature design</span><h2>400 new levels in 24 days</h2><p>In Category Sort, players group picture cards by category. Our team grew the library from 300 to 700 levels. We needed to keep the puzzles varied and cut the time spent preparing artwork.</p><dl class="game-facts"><div><dt>Genre</dt><dd>Card sorting puzzle</dd></div><div><dt>Controls</dt><dd>Move each picture card into its matching category.</dd></div><div><dt>Theme</dt><dd>Everyday objects and visual word associations</dd></div><div><dt>Target audience</dt><dd>Players who enjoy finding connections between pictures.</dd></div></dl></div>
+  <div class="case-intro"><span class="tag">Level &amp; feature design</span><h2>400 new levels in 24 days</h2><p>I set difficulty standards, created level templates and reviewed new puzzles daily. Our team expanded the game from 300 to 700 levels while I worked with engineers to reduce artwork preparation time by over 80%.</p><details class="context"><summary>Game rules and audience</summary><dl class="game-facts"><div><dt>Genre</dt><dd>Card sorting puzzle</dd></div><div><dt>Controls</dt><dd>Move each picture card into its matching category.</dd></div><div><dt>Theme</dt><dd>Everyday objects and visual word associations</dd></div><div><dt>Target audience</dt><dd>Players who enjoy finding connections between pictures.</dd></div></dl></details></div>
   <figure class="bars"><div><b>Before</b><span><i></i></span><strong>300</strong></div><div><b>Day 24</b><span><i></i></span><strong>700</strong></div><figcaption>Number of levels in the game</figcaption></figure>
 
   <nav class="jump" aria-label="Case study sections">
-    <a href="#c1">01 Scaling</a>
-    <a href="#c2">02 Pipeline</a>
+    <a href="#c1">01 Levels</a>
+    <a href="#c2">02 Artwork</a>
     <a href="#c3">03 Features</a>
     <a href="#summary">Summary</a>
   </nav>
@@ -61,7 +61,7 @@
 <div class="choices"><button aria-pressed="true">Before</button><button aria-pressed="false">After</button></div>
 <div class="example-row" aria-label="Face-up cards"></div><div class="fruit-bin">Fruit tray</div><p role="status" class="feedback"></p>
 <p><strong>Design principle</strong> — Start with one clear match. Introduce competing choices once the player understands the tray. This comparison illustrates move availability, not a measured retention change.</p></div>
-<figure><img class="zoom" src="assets/mockups/level-editor.svg" alt="Illustrative mockup of a puzzle level editor with card stacks and category settings" width="1600" height="860" loading="lazy" decoding="async"><figcaption>Level editor: illustrative mockup, not the original tool.</figcaption></figure>
+<details class="context"><summary>View the illustrative tool layout</summary><figure><img class="zoom" src="assets/mockups/level-editor.svg" alt="Illustrative mockup of a puzzle level editor with card stacks and category settings" width="1600" height="860" loading="lazy" decoding="async"><figcaption>Level editor: illustrative mockup, not the original tool.</figcaption></figure></details>
     </article>
 
     <article class="challenge" id="c2">
@@ -86,12 +86,12 @@
       </ol>
       <p>I designed Rope, Infected and Screw cards. For each mechanic I documented the rules, edge cases, first encounter and difficulty progression, then worked with artists and developers to bring it into the game.</p><p class="result">Three new mechanics gave designers more ways to vary the puzzles.</p>
       <div class="rules bench"><span class="tag">Illustrative rule tests</span><h3>One card, three constraints</h3><p>These examples explore the design questions behind each obstacle. The examples use simplified rules for this page.</p><div class="choices"><button aria-pressed="true">Rope</button><button aria-pressed="false">Infected</button><button aria-pressed="false">Screw</button></div><div class="rule-demo"><button class="sample" aria-label="Try the selected rule">🍓</button><div><p class="explain"></p><button class="paper test-rule">Try a move</button></div></div><p class="rule-status" role="status"></p></div>
-<figure><img class="zoom" src="assets/mockups/card-mechanics.svg" alt="Illustrative mockup of a card inspector with obstacle toggles" width="1600" height="860" loading="lazy" decoding="async"><figcaption>Card mechanics: illustrative mockup, not the original tool.</figcaption></figure>
+<details class="context"><summary>View the illustrative tool layout</summary><figure><img class="zoom" src="assets/mockups/card-mechanics.svg" alt="Illustrative mockup of a card inspector with obstacle toggles" width="1600" height="860" loading="lazy" decoding="async"><figcaption>Card mechanics: illustrative mockup, not the original tool.</figcaption></figure></details>
     </article>
   </section>
 
   <section id="summary">
-    <h2>What I took away</h2><p>I started at Amgo in March 2025, balancing Category Sort levels. After working on Triple Category Match, I returned to lead level production. The biggest change was giving the team shared templates and a faster way to prepare assets. That left more time to review the puzzles themselves.</p><figure><img class="zoom" src="assets/mockups/team-celebration.svg" alt="Illustration of a celebration cake with confetti" width="960" height="481" loading="lazy" decoding="async"><figcaption>Celebration: illustration, not a photo from the event.</figcaption></figure>
+    <h2>What I took away</h2><p>I started at Amgo in March 2025, balancing Category Sort levels. After working on Triple Category Match, I returned to lead level production. The biggest change was giving the team shared templates and a faster way to prepare assets. That left more time to review the puzzles themselves.</p>
   </section>
 
   <aside class="next-step">

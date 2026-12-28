@@ -44,7 +44,7 @@ function display(category){
 }
 filters.forEach(btn=>btn.onclick=()=>display(btn.textContent));
 more.onclick=()=>display(expanded?'Latest':'All');
-display(expanded?'All':'Latest');
+display(new URLSearchParams(location.search).get('mode')==='playable'?'Playable':expanded?'All':'Latest');
 if(expanded&&location.hash==='#ai-games')addEventListener('load',()=>document.querySelector('.just-played')?.scrollIntoView({block:'center',behavior:'instant'}));
 const gamesInfo=[
  {id:'kitty',art:'boat',name:'Kitty Balance Sort',desc:'Sort kittens into matching trays<br>without tipping the boat.',note:'4 days from idea to launch',alt:'Three kittens sailing in a pink boat'},

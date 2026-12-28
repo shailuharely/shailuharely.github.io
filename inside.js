@@ -218,3 +218,56 @@ if(comparison){
    caption.textContent=i?'The colors swap sides below the gap. Both holes have to turn and cross the center to finish.':startText;
  });
 }
+
+const plot=document.querySelector('.plot');
+if(plot){
+ const results=[[4,6,2,14],[6,5,2,22],[6,7,4,48],[7,8,5,96],[7,10,6,136],[8,8,5,93],[9,8,6,108],[7,9,4,85],[8,9,6,76],[8,11,6,167],[8,13,8,155],[9,13,8,206],[8,10,6,102],[7,10,6,121],[8,13,6,255],[8,9,6,72],[9,13,5,211],[8,9,5,99],[8,12,7,245],[9,13,8,354],[8,9,6,80],[8,11,6,140],[8,12,6,179],[9,13,5,243],[9,11,6,288],[7,10,6,95],[8,12,7,169],[8,12,7,150],[8,13,7,136],[9,12,6,223],[9,13,8,141],[9,12,7,141],[8,9,6,86],[9,13,6,217],[9,12,7,295],[8,13,8,171],[9,13,8,160],[8,12,5,105],[8,10,6,134],[9,11,7,137],[9,13,8,207],[9,13,7,191],[8,13,8,175],[9,13,5,268],[9,13,8,307],[8,9,6,74],[9,12,7,126],[9,13,6,163],[8,12,7,111],[9,13,7,143],[9,11,5,187],[8,10,4,145],[8,10,4,120],[8,10,4,209],[9,11,7,147],[9,12,6,148],[9,13,8,139],[9,13,7,136],[8,13,8,134],[9,13,7,320],[8,9,6,63],[8,13,7,141],[9,13,8,119],[9,13,8,132],[9,13,8,317],[9,13,7,123],[8,13,8,178],[9,9,5,144],[9,13,7,109],[9,13,7,221],[9,10,5,158],[9,13,8,191],[9,13,8,204],[9,13,8,140],[9,13,7,298],[8,10,6,62],[9,13,8,156],[9,13,5,248],[9,13,5,132],[9,12,7,259],[9,13,8,183],[9,11,5,213],[9,13,8,163],[9,13,8,188],[9,13,8,308],[8,13,7,154],[9,11,5,191],[9,13,8,152],[9,13,8,183],[9,13,7,288],[8,9,6,70],[9,13,6,154],[9,13,7,150],[9,13,8,161],[9,13,7,158],[9,11,5,172],[9,13,7,182],[8,13,6,185],[9,12,6,91],[9,13,7,251]],buttons=[...plot.querySelectorAll('button')];
+ const choose=i=>{
+   const rows=results.slice(i*10,i*10+10),counts=rows.map(r=>r[3]);
+   const average=counts.reduce((n,v)=>n+v,0)/10;
+   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+   plot.querySelector('.plot-note').innerHTML='<strong>Levels '+(i*10+1)+'–'+(i*10+10)+'</strong><span>'+average+' steps on average</span><span>Range '+Math.min(...counts)+'–'+Math.max(...counts)+' steps</span>';
+ };
+ buttons.forEach((b,i)=>{
+  b.onclick=()=>choose(i);
+  b.onkeydown=e=>{
+   const direction={ArrowRight:1,ArrowLeft:-1}[e.key];
+   if(!direction)return;
+   e.preventDefault();const n=(i+direction+10)%10;buttons[n].focus();choose(n)
+  }
+ });
+ choose(1);
+}
+const aim=document.getElementById('aim');
+if(aim){
+ const bank=aim.closest('.bank'),line=bank.querySelector('.guide'),marker=bank.querySelector('.endpoint');
+ const pink=[...bank.querySelectorAll('.blocker')].map(g=>{const m=g.transform.baseVal[0].matrix;return [m.e,m.f]});
+ const surface=bank.querySelector('svg');
+ function moveAim(e){
+   const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(surface.getScreenCTM().inverse());
+   aim.value=Math.round(point.y);draw();
+ }
+ surface.onpointerdown=e=>{if(e.isPrimary){surface.setPointerCapture(e.pointerId);moveAim(e)}};
+ surface.onpointermove=e=>{if(surface.hasPointerCapture(e.pointerId))moveAim(e)};
+ function draw(){
+   const y=Number(aim.value),slope=(215-y)/156;
+   let end=Math.min(296,24+(y-44)/slope),height=y-(end-24)*slope,blocked=false;
+   for(const [x0,y0] of pink){
+     const px=24+(x0-24+(y-y0)*slope)/(1+slope*slope);
+     const distance=Math.hypot(px-x0,y-(px-24)*slope-y0);
+     if(distance>=23)continue;
+     const contact=px-Math.sqrt((529-distance*distance)/(1+slope*slope));
+     if(contact<end){end=contact;height=y-(end-24)*slope;blocked=true}
+   }
+   const match=!blocked&&Math.abs(end-217)<11;
+   line.setAttribute('d','M180 215L24 '+y+'L'+end+' '+height);
+   bank.dataset.hit=match?'yes':'no';bank.querySelector('.target-line').setAttribute('cy',y);marker.setAttribute('cx',end);marker.setAttribute('cy',height);
+   marker.setAttribute('fill',match?'#beff3d':'none');
+   const text=match?'Match! The shot reaches the green pair.':blocked?'Blocked by pink. Aim higher on the wall.':end<206?'Too far left. Aim lower on the wall.':'Too far right. Aim higher on the wall.';
+   bank.querySelector('output').textContent=text;
+   aim.setAttribute('aria-valuetext',text);
+ }
+ aim.oninput=draw;
+ document.getElementById('reset-aim').onclick=()=>{aim.value=116;draw();aim.focus()};
+ draw();
+}
