@@ -390,11 +390,33 @@
  .feature-art{mask-image:linear-gradient(transparent,#000 16%)}
  .feature-copy .gold{font-size:3.65vw;max-width:35vw;padding:.9em .55em}
 }
-.studio-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,1fr);align-items:end;gap:0;margin:0 0 42px;width:100%;aspect-ratio:3.6;overflow:hidden;border-radius:30px;box-shadow:0 5px #1369ac}
-.studio-map img{position:absolute;z-index:-1;bottom:0;width:100%;height:auto}
-.studio-map a{width:100%;height:100%;display:flex;justify-content:center;align-items:end;padding-bottom:2.6%;font-size:clamp(15px,2vw,25px);font-weight:700;line-height:1.15}
-.studio-map a:focus-visible{outline-offset:-6px}
-.studio-map a span{background:linear-gradient(#fff6ac,#ffc43c);padding:.32em .78em;border:2px solid #552710;border-radius:12px;box-shadow:0 3px #843d17,inset 0 3px #fff8d4}
+.studio-map{position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 42px;width:100%;overflow:hidden;border-radius:28px;box-shadow:0 5px #095da2;container-type:inline-size;background:linear-gradient(transparent 54%,#008fda 65%,#0057af)}
+.studio-map img{position:absolute;z-index:-1;top:-5.4cqw;width:100%;height:auto;mask-image:linear-gradient(#000 89%,transparent)}
+.studio-map a{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1cqw,13px);padding:22.6cqw 0 clamp(9px,1.2cqw,14px);font-size:clamp(11px,2.35cqw,25px);font-weight:700;line-height:1.15;white-space:nowrap}
+.studio-map a:focus-visible{outline-offset:-5px}
+.studio-map a>span{background:linear-gradient(#fff6ac,#ffc43c);padding:.32em .7em;border:2px solid #552710;border-radius:12px;box-shadow:0 3px #843d17,inset 0 3px #fff8d4}
+.studio-map small{font-size:clamp(11px,1.84cqw,20px);font-weight:600;letter-spacing:.01em;color:white;text-shadow:0 2px 1px #053772}
+.studio-map small span:last-child{display:none}
+.trip{position:absolute;top:13.2cqw;width:12cqw;height:6cqw;pointer-events:none;overflow:visible}
+.leg0{left:26.4%}
+.leg1{left:60.8%}
+.trip g{transform-box:fill-box;transform-origin:center}
+@container(max-width:610px){
+ .studio-map a{font-size:clamp(11px,3.1cqw,17px)}
+ .studio-map a>span{padding:.38em .32em;border-radius:9px}
+ .studio-map small{font-size:clamp(11px,2.95cqw,16px)}
+ .studio-map small span:first-child{display:none}
+ .studio-map small span:last-child{display:inline}
+ .trip g{scale:1.14}
+}
+@media(prefers-reduced-motion:no-preference){
+ .travelling .trip g{animation:hop-dot .45s ease-out calc(var(--beat)*.12s) backwards}
+ .travelling a>span{animation:land-sign .45s ease-out}
+ .travelling a:nth-of-type(2)>span{animation-delay:.96s}
+ .travelling a:nth-of-type(3)>span{animation-delay:1.92s}
+}
+@keyframes hop-dot{0%{opacity:.25;transform:scale(.65)}55%{opacity:1;transform:translateY(-5px) scale(1.3)}100%{transform:none}}
+@keyframes land-sign{45%{translate:0 -4px;scale:1.055}100%{translate:0;scale:1}}
 .inside .roles{gap:22px;margin-top:24px}
 .inside .roles li{display:grid;grid-template-columns:clamp(100px,15vw,170px) 1fr;gap:clamp(18px,3vw,38px);padding:clamp(16px,2.3vw,30px);font-size:clamp(16px,1.4vw,20px);background:linear-gradient(110deg,#bdefff,#f6fdff)}
 .inside .roles li:nth-child(2){background:linear-gradient(110deg,#dfceff,#fbf8ff)}
@@ -413,15 +435,11 @@
  .roles img{width:112px;height:58px;padding:8px 10px;border-radius:12px}
  .roles time{float:none;margin:0}
  .inside .grad-grid{grid-template-columns:1fr}
- .studio-map{aspect-ratio:2.65;border-radius:18px}
- .studio-map img{bottom:5%;width:104%;left:-2%}
- .studio-map{background:linear-gradient(transparent 80%,#018deb 80%)}
- .studio-map a{font-size:clamp(11px,2.75vw,18px)}
- .studio-map a span{padding:.38em .35em;border-radius:9px;white-space:nowrap}
+
 }
 @media(prefers-reduced-motion:no-preference){
- .studio-map a span{transition:transform .25s ease}
- .studio-map a:is(:hover,:focus-visible) span{transform:translateY(-5px) rotate(-3deg)}
+ .studio-map a>span{transition:transform .25s ease}
+ .studio-map a:is(:hover,:focus-visible)>span{transform:translateY(-5px) rotate(-3deg)}
  .roles li.reached img{animation:studio-arrival .56s ease-out}
 }
 @keyframes studio-arrival{from{transform:rotate(-6deg) scale(.85)}}

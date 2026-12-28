@@ -85,3 +85,12 @@ if(stage){
  const visibility=new IntersectionObserver(([entry])=>stage.classList.toggle('offscreen',!entry.isIntersecting));
  visibility.observe(stage);
 }
+const studioMap=document.querySelector('.studio-map');
+if(studioMap){
+ const arrival=new IntersectionObserver(([entry])=>{
+   if(entry.intersectionRatio<.35)return;
+   studioMap.classList.add('travelling');
+   arrival.disconnect();
+ },{threshold:.35});
+ arrival.observe(studioMap);
+}
