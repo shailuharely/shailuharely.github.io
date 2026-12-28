@@ -109,7 +109,7 @@ for(const btn of previews){
 }
 let openId;
 const find=id=>gamesInfo.find(g=>g.id===id&&summaries[id]);
-const linkFor=id=>new URL('index.html?project='+id+'#ai-games',location.href);
+const linkFor=id=>new URL('games.html?project='+id+'#ai-games',location.href);
 
 function project(info){
  openId=info.id;title.textContent=info.name;
@@ -174,6 +174,6 @@ document.addEventListener('motionchange',()=>{
  }
 });
 dialog.onclick=e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}};
-if(location.hash==='#about')location.replace('portfolio.html#about');
+if(location.hash==='#about')location.replace('index.html#about');
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('resting',!e.isIntersecting)));
 [hero,document.querySelector('#spotlight'),document.querySelector('.shore')].forEach(el=>observer.observe(el));

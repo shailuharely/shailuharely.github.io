@@ -16,7 +16,8 @@ h2{font-size:5.2vw;letter-spacing:-.02em}
 
 header,nav,.brand,.row,#filters,.contact-copy>div,small,#more{display:flex;align-items:center}
 header{padding:.7vw 3vw 0;justify-content:space-between}
-nav,.brand{color:white;font-weight:700;-webkit-text-stroke:.52vw var(--ink);paint-order:stroke fill;text-shadow:0 .25vw var(--ink)}
+.brand{color:white;font-weight:700;-webkit-text-stroke:.52vw var(--ink);paint-order:stroke fill;text-shadow:0 .25vw var(--ink)}
+header nav{font-weight:700}
 nav{gap:3.2vw;font-size:2.23vw}
 .brand{font-size:3.7vw;letter-spacing:-.02em;gap:.6vw;-webkit-text-stroke-width:.74vw}
 .brand svg{width:10.9vw;height:6.6vw}
@@ -54,7 +55,7 @@ html:has(dialog[open]){overflow:hidden}
  header{padding:2vw 4vw;flex-wrap:wrap}
  .brand{font-size:6vw;-webkit-text-stroke:1vw var(--ink);margin:auto}
  .brand svg{width:16vw;height:10vw}
- nav{width:100%;font-size:4.3vw;justify-content:space-between;-webkit-text-stroke:.9vw var(--ink);margin-top:1vw}
+ nav{width:100%;font-size:4.3vw;justify-content:space-between;margin-top:1vw}
  .banner .motion-switch{bottom:3vw;width:32px;height:32px;min-width:32px;min-height:32px}
 }
 @media(prefers-reduced-motion:no-preference){.banner .heading,dialog[open]{animation:arrive .38s ease-out}}
@@ -63,3 +64,9 @@ html:has(dialog[open]){overflow:hidden}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .sparkle,.motion-switch{display:none}
 }
+
+/* Keep link glyphs solid, including visited links and browser zoom. */
+header nav a:not(.gold),header nav a:not(.gold):visited{
+ color:#081644;-webkit-text-stroke:0;text-shadow:0 1px 1px #ffffff96;
+}
+header nav a:not(.gold):hover{text-shadow:none}

@@ -1,24 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>
+ // Preserve links from the original gallery and game return buttons.
+ const entry=new URL(location.href);
+ if(entry.hash==='#ai-games'||entry.searchParams.has('played')||entry.searchParams.has('project')){
+  location.replace('games.html'+entry.search+entry.hash);
+ }
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Work and experience · C Hemasailesh</title>
-<meta name="description" content="Explore my work at Amgo Games, the four-day Kitty Balance Sort launch and an interactive puzzle design exercise.">
+<meta name="description" content="Meet C Hemasailesh, a mobile game designer. Explore Category Sort at Amgo Games, Kitty Balance Sort and playable prototypes.">
 <meta name="theme-color" content="#16afff">
 <link rel="preload" href="assets/island/fredoka.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="shell.css?v=reef3">
-<script defer src="inside.js?v=reef3"></script>
-<link rel="stylesheet" href="inside.css?v=reef3"><link rel="icon" href="/assets/island/pad.svg" type="image/svg+xml">
-<link rel="canonical" href="https://shailuharely.github.io/portfolio.html">
+<link rel="stylesheet" href="shell.css?v=harbor4">
+<script defer src="inside.js?v=harbor4"></script>
+<link rel="stylesheet" href="inside.css?v=harbor4"><link rel="icon" href="/assets/island/pad.svg" type="image/svg+xml">
+<link rel="canonical" href="https://shailuharely.github.io/">
 <meta property="og:title" content="Work and experience · C Hemasailesh">
-<meta property="og:description" content="Explore my work at Amgo Games, the four-day Kitty Balance Sort launch and an interactive puzzle design exercise.">
-<meta property="og:url" content="https://shailuharely.github.io/portfolio.html">
+<meta property="og:description" content="Meet C Hemasailesh, a mobile game designer. Explore Category Sort at Amgo Games, Kitty Balance Sort and playable prototypes.">
+<meta property="og:url" content="https://shailuharely.github.io/">
 <meta property="og:image" content="https://shailuharely.github.io/assets/island/boat.webp">
-<script src="reef.js?v=3" defer></script>
+<script src="reef.js?v=4" defer></script>
 </head>
 <body class="inside"><div class="reading" aria-hidden="true"></div>
-<a class="skip" href="#content">Skip to games</a>
+<a class="skip" href="#content">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 6l13-1-1 13" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="wave" viewBox="0 0 887 50" preserveAspectRatio="none"><path fill="currentColor" d="M0 21Q85 -8 186 18T365 29C500 13 536 68 665 38S789 -2 887 15V51H0Z"/></symbol>
@@ -29,13 +36,23 @@
 <path d="M13 33 3 31M19 22l-9-8M29 14l-3-9" stroke="#ffd400" stroke-width="7" stroke-linecap="round"/>
 <g transform="rotate(-10 61 34)" stroke="#081640" stroke-width="4"><path d="M22 43Q27 6 47 13Q59 18 72 13Q93 8 98 44Q100 68 78 54L69 46H50L39 55Q17 67 22 43" fill="#fff" style="filter:drop-shadow(0 4px #35437c)"/><path d="M35 32h14m-7-7v14" stroke-linecap="round" stroke-width="6"/></g>
 <circle cx="76" cy="24" r="4" fill="#22c03f"/><circle cx="85" cy="30" r="4" fill="orange"/><circle cx="69" cy="32" r="4" fill="#006bff"/><circle cx="78" cy="38" r="4" fill="crimson"/></svg>C Hemasailesh</a>
-<nav aria-label="Main navigation"><a href="portfolio.html#work">Work</a><a href="index.html#ai-games">AI Games</a><a href="portfolio.html#about-me">About</a><a class="gold" href="portfolio.html#contact">Contact <svg><use href="#arrow"/></svg></a></nav>
-<button class="motion-switch" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" stroke="currentColor" stroke-width="5" d="M8 5v14M16 5v14"/><path class="resume-icon" fill="currentColor" d="M6 3l15 9-15 9Z"/></svg></button></header><div class="heading"><h1>C Hemasailesh</h1><span class="badge">Mobile game designer</span></div><span class="sparkle"></span><svg class="wave"><use href="#wave"/></svg></div><main id="content"><section class="intro"><div><h2>Levels, features and playable ideas</h2><p>I design mobile puzzles, build prototypes and lead level production. At Amgo Games, I worked on Category Sort, which reached 1M+ downloads.</p></div><a class="btn" href="assets/C-Hemasailesh-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a></section><section class="wrap stats" aria-label="Career highlights">
+<nav aria-label="Main navigation"><a href="#work">Work</a><a href="games.html">AI Games</a><a href="#about-me">About</a><a class="gold" href="#contact">Contact <svg><use href="#arrow"/></svg></a></nav>
+<button class="motion-switch" aria-label="Pause animations" title="Pause animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause-icon" stroke="currentColor" stroke-width="5" d="M8 5v14M16 5v14"/><path class="resume-icon" fill="currentColor" d="M6 3l15 9-15 9Z"/></svg></button></header><div class="heading"><h1>C Hemasailesh</h1><span class="badge">Mobile game designer</span></div><span class="sparkle"></span><svg class="wave"><use href="#wave"/></svg></div><main id="content">
+<div class="links" role="navigation" aria-label="Portfolio sections"><a href="#about-me">About</a><a href="#work">Work</a><a href="#about">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+<section id="about-me" class="bio" aria-labelledby="about-me-title">
+ <img class="portrait" src="assets/island/portrait.webp" alt="C Hemasailesh" width="420" height="420" decoding="async">
+ <div>
+  <h2 id="about-me-title">About me</h2>
+  <p>I design mobile puzzles, build prototypes and lead level production. At Amgo Games, I led four designers as we took Category Sort from 300 to 700 levels in 24 days.</p>
+  <div class="bio-actions"><a class="btn" href="assets/C-Hemasailesh-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a><a href="#work">See my work ↓</a><a href="#journey">Studio experience ↓</a></div>
+ </div>
+</section>
+<section class="wrap stats" aria-label="Career highlights">
     <div><strong data-count>4+</strong><span>Years of experience</span></div>
     <div><strong data-count>50+</strong><span>Projects completed</span></div>
     <div><strong data-count>4</strong><span>Designers led</span></div>
     <div><strong data-count>1M+</strong><span>Category Sort downloads</span></div>
-  </section><div class="links" role="navigation" aria-label="Portfolio sections"><a href="#work">Work</a><a href="#process">Process</a><a href="#about-me">About</a><a href="#about">Skills</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div><section id="work" class="spot"><div class="art-stack"><img src="assets/games/category-sort.webp" alt="Category Sort"></div><div><span class="tag">Amgo Games</span><h2>Category Sort</h2><p>I led four level designers as we grew the puzzle library from 300 to 700 levels in 24 days.</p><ul class="skills-row"><li>Level design</li><li>Production</li><li>Team leadership</li></ul><a class="btn" href="category-sort.html">Read the case study ↗</a></div></section><article id="kitty" class="kitty-launch" aria-labelledby="kitty-launch-title">
+  </section><section id="work" class="spot"><div class="art-stack"><img src="assets/games/category-sort.webp" alt="Category Sort"></div><div><span class="tag">Amgo Games</span><h2>Category Sort</h2><p>I created level templates, designed three card mechanics and helped automate artwork preparation for this sorting puzzle.</p><ul class="skills-row"><li>Level design</li><li>Production</li><li>Team leadership</li></ul><a class="btn" href="category-sort.html">Read the case study ↗</a></div></section><article id="kitty" class="kitty-launch" aria-labelledby="kitty-launch-title">
       <div class="kitty-launch-story">
         <img class="kitty-app-icon" src="assets/island/launch.webp" alt="" width="512" height="512" loading="lazy" decoding="async">
         <p class="kitty-launch-status">Released on Google Play</p>
@@ -56,34 +73,7 @@
 
         </div>
       </div>
-    </article><div class="mini-games"><div><strong>More experiments</strong><p>Four project previews and nine playable demos.</p></div><a href="index.html?project=aqua#ai-games"><img src="assets/island/shark-cover.webp" alt="Preview Aqua Race" loading="lazy"></a><a href="index.html?project=gecko#ai-games"><img src="assets/island/gecko-cover.webp" alt="Preview Gecko Hole" loading="lazy"></a><a class="btn" href="index.html#ai-games">AI Games ↗</a></div><section id="process" aria-labelledby="process-title">
- <h2 id="process-title">How I design</h2>
- <p class="process-intro">Here’s how I’d test a puzzle idea. Can you guide a pearl to its shell in three moves?</p>
- <div class="workbench" data-phase="0">
-  <div class="sea-board">
-   <div class="grid" role="img" aria-label="Four columns and three rows. Start at the bottom left. The shell is one tile up and two tiles right. Coral blocks the third tile at the bottom and the second tile at the top.">
-    <svg viewBox="0 0 300 225" aria-hidden="true">
-     <defs><pattern id="tiles" width="75" height="75" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="69" height="69" rx="16" fill="#087dba" stroke="#75dffa" stroke-width="2"/></pattern>
-      <radialGradient id="pearl" cx=".34" cy=".22" r=".87"><stop stop-color="white"/><stop offset=".5" stop-color="#fff1ff"/><stop offset=".84" stop-color="#dd95ec"/><stop offset="1" stop-color="#8e69e3"/></radialGradient>
-      <g id="coral"><path d="M-13 16c0-15-12-9-10-24q6-10 10 3l5 5q4 0 2-15q6-15 11 0l1 10q5 0 7-9q9-9 10 3q0 12-11 17l-2 10" stroke="#8f204d" stroke-width="3" fill="#ff6783"/><ellipse cy="17" rx="24" ry="6" fill="#ffb059"/></g>
-     </defs>
-     <rect width="300" height="225" fill="url(#tiles)"/>
-     <use href="#coral" x="112.5" y="37.5"/><use href="#coral" x="187.5" y="187.5"/>
-     <path class="trail" d="M37.5 187.5V112.5H187.5" pathLength="100" fill="none" stroke="#fff26b" stroke-linecap="round" stroke-width="7"/>
-     <g transform="translate(187.5 112.5)" stroke="#874119" stroke-width="2.5"><path d="M-9 18L-26-4Q-30-15-18-15Q-13-27-5-21Q0-28 7-21Q17-26 19-14Q32-12 25-2L9 18Z" fill="#ffd642"/><path d="M-18-15L-6 16M-5-21L-1 16M7-21L3 16M19-14L7 16" stroke="#ed8c15"/><rect x="-11" y="15" width="22" height="7" rx="3" fill="#ff9855"/></g>
-     <g class="orb"><circle cx="37.5" cy="187.5" r="22" stroke="#4d2da1" stroke-width="3" fill="url(#pearl)"/><ellipse cx="31" cy="179" rx="6" ry="4" fill="white"/></g>
-    </svg>
-   </div>
-   <div class="board-status" role="status">Sketch the winning path</div>
-  </div>
-  <div class="phase-copy">
-   <div class="phase-tabs" role="group" aria-label="Design stages"><button aria-pressed="true">Plan</button><button aria-pressed="false">Prototype</button><button aria-pressed="false">Playtest</button></div>
-   <div class="phase" aria-live="polite"><h3>Give the player one goal</h3><p>The pearl moves one tile at a time. I sketch the shortest route first, then add coral to block other paths.</p></div>
-   <div class="moves" hidden><button aria-label="Move left">←</button><button aria-label="Move up">↑</button><button aria-label="Move down">↓</button><button aria-label="Move right">→</button></div>
-   <div class="phase-actions"><button class="btn" id="advance">Watch prototype →</button><button id="pause-plan" hidden>Pause</button></div>
-  </div>
- </div>
-</section>
+    </article><div class="mini-games"><div><strong>More experiments</strong><p>Four project previews and nine playable demos.</p></div><a href="games.html?project=aqua#ai-games"><img src="assets/island/shark-cover.webp" alt="Preview Aqua Race" loading="lazy"></a><a href="games.html?project=gecko#ai-games"><img src="assets/island/gecko-cover.webp" alt="Preview Gecko Hole" loading="lazy"></a><a class="btn" href="games.html#ai-games">AI Games ↗</a></div>
 
   <section class="wrap logos" aria-label="Studios I have worked with">
     <img src="assets/logo-amgo.png" alt="Amgo Games">
@@ -92,10 +82,7 @@
     <img src="assets/logo-crazylabs.png" alt="CrazyLabs">
   </section>
 
-  <section class="wrap section" id="about-me" aria-labelledby="about-me-title">
-    <h2 id="about-me-title">About me</h2>
-    <div class="about-story"><img class="portrait" src="assets/island/portrait.webp" alt="C Hemasailesh" loading="lazy"><div><h3>From college prototypes to studio production</h3><p>While studying game design at ICAT, I joined the CrazyLabs accelerator and co-founded JustCrypto with my classmates. We tested prototypes across markets and used retention and cost per install to decide what to build next.</p><p>Today I work on mobile puzzles, from the first move a new player makes to the challenge of keeping hundreds of levels interesting.</p><a href="#journey">See my studio experience ↓</a></div></div>
-  </section>
+
 
   <section class="wrap section toolkit" id="about" aria-labelledby="toolkit-title">
     <h2 id="toolkit-title">Skills &amp; tools</h2>
@@ -153,7 +140,7 @@
 
   <section class="wrap section" id="journey">
     <p class="eyebrow">Career journey</p>
-    <h2>Studio experience</h2>
+    <h2>Studio experience</h2><p>While studying game design at ICAT, I joined the CrazyLabs accelerator and co-founded JustCrypto with my classmates. We used retention and cost per install to decide which prototypes to develop.</p>
     <ol class="timeline">
       <li id="amgo"><time>Mar 2025 – Present</time><b>Amgo Games</b><span>Game Designer</span><a href="category-sort.html">See Category Sort ↗</a></li>
       <li id="superhead"><time>May 2024 – Jan 2025</time><b>SuperHead LLP</b><span>Game Designer</span><a href="#testimonial">Read the testimonial ↓</a></li>
@@ -201,6 +188,6 @@
       </form>
     </div>
   </section>
-</main><div class="end"><a href="#content">↑ Back to top</a><a href="index.html">← Home</a><a href="index.html#ai-games">AI Games</a><a href="portfolio.html#contact">Contact ↗</a></div><dialog id="lightbox" aria-label="Enlarged image"><form method="dialog"><button class="btn ghost small">Close</button></form><img alt=""><div class="zoom-controls"><button type="button" data-dir="-1" aria-label="Previous image">←</button><output></output><button type="button" data-dir="1" aria-label="Next image">→</button></div><p class="caption"></p></dialog>
+</main><div class="end"><a href="#content">↑ Back to top</a><a href="games.html">Featured games</a><a href="games.html#ai-games">AI Games</a><a href="index.html#contact">Contact ↗</a></div><dialog id="lightbox" aria-label="Enlarged image"><form method="dialog"><button class="btn ghost small">Close</button></form><img alt=""><div class="zoom-controls"><button type="button" data-dir="-1" aria-label="Previous image">←</button><output></output><button type="button" data-dir="1" aria-label="Next image">→</button></div><p class="caption"></p></dialog>
 </body>
 </html>

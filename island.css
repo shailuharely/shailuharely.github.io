@@ -17,7 +17,8 @@ h2{font-size:5.2vw;letter-spacing:-.02em}
 .sea{position:absolute;inset:0;width:100%;height:100%;z-index:-1;}
 header,nav,.brand,.row,#filters,.contact-copy>div,small,#more{display:flex;align-items:center}
 header{padding:.7vw 3vw 0;justify-content:space-between}
-nav,.brand{color:white;font-weight:700;-webkit-text-stroke:.52vw var(--ink);paint-order:stroke fill;text-shadow:0 .25vw var(--ink)}
+.brand{color:white;font-weight:700;-webkit-text-stroke:.52vw var(--ink);paint-order:stroke fill;text-shadow:0 .25vw var(--ink)}
+header nav{font-weight:700}
 nav{gap:3.2vw;font-size:2.23vw}
 .brand{font-size:3.7vw;letter-spacing:-.02em;gap:.6vw;-webkit-text-stroke-width:.74vw}
 .brand svg{width:10.9vw;height:6.6vw}
@@ -71,7 +72,7 @@ footer b{background:var(--ink);color:white;padding:.05em .18em;border-radius:.16
 .spray i:nth-child(2){left:90%;animation-delay:-1.5s}
 .spray i:nth-child(3){left:94%;bottom:19%;animation-delay:-2.7s;width:1vw}
 .spray i:nth-child(4){left:43%;animation-delay:-.8s;width:.9vw}
-.shore i:first-child,.shore i:last-child{left:60%}
+
 @keyframes tide{to{transform:translateY(.55vw)}}
 @keyframes splash{0%,55%{opacity:0;transform:scale(.3)}65%{opacity:1}80%{transform:translate(-2vw,-6vw) rotate(50deg)}100%{opacity:0;transform:translate(-4vw,-2vw) scale(.6)}}
 @media(hover:hover){a:hover,button:hover{transform:translateY(-.25vw);filter:brightness(1.05)}.card:hover span:after{transform:translateX(.35vw)}}
@@ -91,7 +92,7 @@ dialog .gold{font-size:18px;border-width:2px}
  header{padding:2vw 4vw;flex-wrap:wrap}
  .brand{font-size:6vw;-webkit-text-stroke:1vw var(--ink);margin:auto}
  .brand svg{width:16vw;height:10vw}
- nav{width:100%;font-size:4.3vw;justify-content:space-between;-webkit-text-stroke:.9vw var(--ink);margin-top:1vw}
+ nav{width:100%;font-size:4.3vw;justify-content:space-between;margin-top:1vw}
  .pitch{top:25vw;left:0;width:100%;text-align:center}
  .pitch h2{font-size:6vw;margin:auto}
  h1.gold{font-size:8.3vw;margin:1.8vw 0}
@@ -265,10 +266,10 @@ footer picture{position:absolute;inset:0;z-index:-1}
 .islands .wake:nth-child(2){left:65%}
 .islands .glitter{width:26vw;left:7%;bottom:9%}
 .islands .glitter:last-child{left:69%;bottom:10%}
-footer .wake{left:52%;bottom:14%}
-footer .wake:nth-child(2){left:86%;bottom:33%}
-footer .glitter{left:54%;bottom:5%}
-footer .glitter:last-child{left:75%;bottom:5%}
+
+
+
+
 .hero[data-art="sky"] .water,.hero[data-art="sky"] .spray{display:none}
 .hero .wave{width:113%;left:-6%;height:4.4vw}
 .hero:after{content:'';position:absolute;inset:auto -9% -2px;height:5vw;background:url(assets/island/foam.svg) center bottom/100% 100% no-repeat;animation:foam 5s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
@@ -305,9 +306,9 @@ footer .glitter:last-child{left:75%;bottom:5%}
  .hero:after{height:6vw}
  .islands .wake{bottom:14%}
  .islands .glitter{bottom:7%}
- footer .wake{bottom:51%;left:51%}
- footer .wake:nth-child(2){bottom:56%}
- footer .glitter{display:none}
+
+
+
 }
 @media(prefers-reduced-motion:reduce){.water,.hero:after{display:none}}
 
@@ -442,3 +443,9 @@ a.card .kind{background:#006447}
  .hero .pitch small{top:calc(100% - 6.5vw)}
  .hero .launch-link{bottom:-6.2vw}
 }
+
+/* Keep link glyphs solid, including visited links and browser zoom. */
+header nav a:not(.gold),header nav a:not(.gold):visited{
+ color:#081644;-webkit-text-stroke:0;text-shadow:0 1px 1px #ffffff96;
+}
+header nav a:not(.gold):hover{text-shadow:none}

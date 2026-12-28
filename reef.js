@@ -26,7 +26,7 @@
        target.animate([{opacity:.65,transform:'translateY(14px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.8,.25,1)'});
    }
  },{threshold:.06});
- document.querySelectorAll('.studio-copy,.journey,.contact-copy,.stats,.bars,.workbench,.challenge,.grad,.toolkit-panel,.contact,.spot,.kitty-launch').forEach(el=>once.observe(el));
+ document.querySelectorAll('.studio-copy,.journey,.contact-copy,.stats,.bars,.challenge,.grad,.toolkit-panel,.contact,.spot,.kitty-launch').forEach(el=>once.observe(el));
  const menu=document.querySelector('.links,.jump');
  if(menu){
    const links=[...menu.querySelectorAll('a')], sections=links.map(a=>document.querySelector(a.hash));
