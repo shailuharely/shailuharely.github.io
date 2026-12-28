@@ -87,10 +87,54 @@ if(stage){
 }
 const studioMap=document.querySelector('.studio-map');
 if(studioMap){
- const arrival=new IntersectionObserver(([entry])=>{
-   if(entry.intersectionRatio<.35)return;
-   studioMap.classList.add('travelling');
-   arrival.disconnect();
- },{threshold:.35});
- arrival.observe(studioMap);
+ const boat=studioMap.querySelector('.voyager'),path=studioMap.querySelector('#sailing-line');
+ const signs=studioMap.querySelectorAll('a'),dots=studioMap.querySelectorAll('.trip g');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const length=path.getTotalLength();
+ let facing=1,visible=false,frame=0,last=0,current=0,target=0,dirty=true,port=-1,passed=0;
+ function stop(){
+   cancelAnimationFrame(frame);frame=last=0;
+ }
+ function schedule(){
+   dirty=true;
+   if(!frame&&visible&&!document.hidden&&!reduced.matches&&!document.documentElement.classList.contains('quiet')){
+     frame=requestAnimationFrame(move);
+   }
+ }
+ function move(now){
+   frame=0;
+   if(dirty){
+     const rect=studioMap.getBoundingClientRect();
+     const water=rect.top+rect.width*.21;
+     const progress=Math.min(1,Math.max(0,(.83-water/innerHeight)/.56));
+     // Hold the midpoint for the central ten percent of the scroll range.
+     target=progress<.45?progress/.9:progress>.55?(progress-.1)/.9:.5;
+     dirty=false;
+   }
+   const dt=last?Math.min(50,now-last):16;
+   current+=(target-current)*(1-Math.exp(-dt/88));
+   if(Math.abs(target-current)<.0004)current=target;
+   if(Math.abs(target-current)>.006)facing=Math.sign(target-current);
+   const d=current*length;
+   const point=path.getPointAtLength(d),ahead=path.getPointAtLength(d+3);
+   const tilt=(ahead.y-point.y)*3.6;
+   boat.setAttribute('transform','translate('+point.x+' '+point.y+') rotate('+tilt+') scale('+facing+' 1)');
+   while(passed<14&&point.x>=273+344*Math.floor(passed/7)+17*(passed%7))dots[passed++].classList.add('sailed');
+   while(passed>0&&point.x<273+344*Math.floor((passed-1)/7)+17*((passed-1)%7))dots[--passed].classList.remove('sailed');
+   const next=current<.08?0:current>.92?2:Math.abs(current-.5)<.065?1:-1;
+   if(port!==next){
+     if(port>=0)signs[port].classList.remove('docked');
+     if(next>=0)signs[next].classList.add('docked');
+     port=next;
+   }
+   if(current!==target){last=now;frame=requestAnimationFrame(move)}else last=0;
+ }
+ new IntersectionObserver(([entry])=>{
+   visible=entry.isIntersecting;
+   if(visible){window.addEventListener('scroll',schedule,{passive:true});schedule()}
+   else{window.removeEventListener('scroll',schedule);stop()}
+ }).observe(studioMap);
+ new ResizeObserver(schedule).observe(studioMap);
+ window.addEventListener('resize',schedule);
+ for(const event of ['motionchange','visibilitychange'])document.addEventListener(event,()=>{stop();schedule()});
 }

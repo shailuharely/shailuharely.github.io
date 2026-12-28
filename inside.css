@@ -409,12 +409,13 @@
  .studio-map small span:last-child{display:inline}
  .trip g{scale:1.14}
 }
+.crossing{position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;overflow:visible}
+@container(max-width:610px){.speedboat{transform:scale(1.24)}}
 @media(prefers-reduced-motion:no-preference){
- .travelling .trip g{animation:hop-dot .45s ease-out calc(var(--beat)*.12s) backwards}
- .travelling a>span{animation:land-sign .45s ease-out}
- .travelling a:nth-of-type(2)>span{animation-delay:.96s}
- .travelling a:nth-of-type(3)>span{animation-delay:1.92s}
+ .trip g.sailed{animation:hop-dot .38s ease-out}
+ .studio-map a.docked>span{animation:land-sign .45s ease-out}
 }
+
 @keyframes hop-dot{0%{opacity:.25;transform:scale(.65)}55%{opacity:1;transform:translateY(-5px) scale(1.3)}100%{transform:none}}
 @keyframes land-sign{45%{translate:0 -4px;scale:1.055}100%{translate:0;scale:1}}
 .inside .roles{gap:22px;margin-top:24px}
